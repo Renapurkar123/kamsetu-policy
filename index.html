@@ -95,3 +95,325 @@
   </script>
 </body>
 </html>
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>काम सेतू (KamSetu) — Policies, Pricing &amp; Terms | Krishna Infotech</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0ea5e9;
+      --border: #e2e8f0;
+      --ring: rgba(15, 76, 129, 0.16);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand-logo-img {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 19px;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+    .brand-tag {
+      font-size: 11px;
+      color: #0ea5e9;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+    nav a:hover, nav a.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .hero {
+      background: linear-gradient(135deg, #093256 0%, #0f4c81 55%, #0369a1 100%);
+      color: #fff;
+      padding: 48px 20px;
+      text-align: center;
+    }
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-logo-box {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-logo-img {
+      height: 90px;
+      width: auto;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.2;
+      font-weight: 700;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      max-width: 720px;
+      color: #e2e8f0;
+      font-size: 15.5px;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    main {
+      max-width: 1040px;
+      margin: -22px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      gap: 18px;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .price-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background: #f8fafc;
+    }
+    .price-card strong {
+      display: block;
+      font-size: 24px;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    section {
+      scroll-margin-top: 90px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    section.active-section {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--ring);
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mr-note {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f0f7ff;
+      border-left: 4px solid var(--primary);
+      color: #1e293b;
+      font-size: 14.5px;
+    }
+    footer {
+      max-width: 1040px;
+      margin: 0 auto 48px;
+      padding: 0 20px;
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#about">
+        <img class="brand-logo-img" src="logo.png" alt="काम सेतू">
+        <div class="brand-text">
+          <span class="brand-title">काम सेतू</span>
+          <span class="brand-tag">रोजगार युक्त महाराष्ट्र</span>
+        </div>
+      </a>
+      <nav id="top-nav">
+        <a href="#about">About</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#refund">Refund</a>
+        <a href="#terms">Terms</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-logo-box">
+        <img class="hero-logo-img" src="logo.png" alt="काम सेतू">
+      </div>
+      <div class="eyebrow">Krishna Infotech • Proprietorship • Hingoli, Maharashtra</div>
+      <h1>काम सेतू (KamSetu) — Policies, Pricing &amp; Compliance</h1>
+      <p>Transparent platform terms, privacy disclosures, refund rules, and grievance support for KamSetu users and payment partners.</p>
+      <div class="pills">
+        <span class="pill">Domain: kamsetu.online</span>
+        <span class="pill">Plans: ₹49 / ₹99 / ₹299</span>
+        <span class="pill">Facilitation Fee: Up to 10%</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>1. About KamSetu</h2>
+      <p>KamSetu is a digital discovery and service-connection platform operated by Krishna Infotech, helping users connect for work opportunities and local services.</p>
+      <div class="mr-note"><strong>मराठी सारांश:</strong> कृष्णा इन्फोटेकतर्फे चालवले जाणारे कामसेतू हे स्थानिक सेवा आणि रोजगार संधी जोडणारे डिजिटल माध्यम आहे.</div>
+    </section>
+
+    <section id="pricing">
+      <h2>2. Plans &amp; Service Commission</h2>
+      <div class="pricing-grid">
+        <div class="price-card"><strong>₹49</strong><span>Starter Access Plan</span></div>
+        <div class="price-card"><strong>₹99</strong><span>Standard Access Plan</span></div>
+        <div class="price-card"><strong>₹299</strong><span>Extended Access Plan</span></div>
+      </div>
+      <p>All plans are displayed transparently before checkout. Marketplace facilitation fee is up to 10% on applicable completed bookings, disclosed prior to payment.</p>
+      <div class="mr-note"><strong>मराठी सारांश:</strong> प्लॅनचे दर ₹49, ₹99 आणि ₹299 असून लागू सेवांवर कमाल 10% सुविधा शुल्क पेमेंटपूर्वी स्पष्ट दाखवले जाते.</div>
+    </section>
+
+    <section id="privacy">
+      <h2>3. Privacy Policy</h2>
+      <p>We collect basic contact, profile, and transaction details solely to deliver platform access, support, and payment confirmation. Card credentials and UPI PINs are handled by PCI-DSS compliant payment gateways and are not stored on our servers.</p>
+      <div class="mr-note"><strong>मराठी सारांश:</strong> सेवा व पेमेंट पुष्टीसाठी आवश्यक माहितीच घेतली जाते; कार्ड तपशील किंवा UPI PIN आमच्या सर्व्हरवर साठवले जात नाहीत.</div>
+    </section>
+
+    <section id="refund">
+      <h2>4. Refund, Cancellation &amp; Disputes</h2>
+      <p>Digital plan activations are generally final once delivered, except in cases of duplicate billing or failed fulfillment. Eligible refunds are processed back to the original payment method.</p>
+      <div class="mr-note"><strong>मराठी सारांश:</strong> दुबार पेमेंट किंवा सेवा अपूर्ण राहिल्यास पात्र परतावा मूळ पेमेंट माध्यमात परत केला जातो.</div>
+    </section>
+
+    <section id="terms">
+      <h2>5. Terms &amp; Conditions</h2>
+      <p>Users must provide accurate information and comply with applicable Indian laws. Account or data removal requests can be raised via our support desk.</p>
+      <div class="mr-note"><strong>मराठी सारांश:</strong> वापरकर्त्यांनी अचूक माहिती देणे व भारतीय कायद्यांचे पालन करणे आवश्यक आहे; डेटा हटवण्याची विनंती सपोर्टकडे करता येते.</div>
+    </section>
+
+    <section id="contact">
+      <h2>6. Grievance Officer &amp; Contact</h2>
+      <p><strong>Proprietor:</strong> Jagan Aban Wayandeshkar — Krishna Infotech, Shivaji Nagar, Hingoli, Maharashtra</p>
+      <p><strong>Email:</strong> support.kamsetu@gmail.com &nbsp;|&nbsp; <strong>Phone:</strong> 7620273910</p>
+      <div class="mr-note"><strong>मराठी सारांश:</strong> तक्रार निवारण व मदतीसाठी <strong>support.kamsetu@gmail.com</strong> किंवा <strong>7620273910</strong> वर संपर्क साधा.</div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Krishna Infotech (Proprietorship), Hingoli</span>
+    <span>काम सेतू • kamsetu.online • Static Compliance Portal</span>
+  </footer>
+
+  <script>
+    const links = document.querySelectorAll('#top-nav a');
+    const sections = document.querySelectorAll('section');
+    function syncState() {
+      const id = (location.hash || '#about').replace('#', '');
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+      sections.forEach(s => s.classList.toggle('active-section', s.id === id));
+    }
+    links.forEach(a => a.addEventListener('click', () => setTimeout(syncState, 20)));
+    window.addEventListener('hashchange', syncState);
+    syncState();
+  </script>
+</body>
+</html>
