@@ -1,23 +1,29 @@
 <!doctype html>
-<html lang="en">
+<html lang="mr">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>KamSetu — Privacy Policy, Terms & Pricing | Krishna Infotech</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 860px; margin: 32px auto; padding: 0 18px; color: #1f2937; }
-    header { border-bottom: 2px solid #e5e7eb; padding-bottom: 14px; margin-bottom: 24px; }
-    nav a { margin-right: 14px; color: #0f4c81; text-decoration: none; font-weight: 600; }
-    section { margin-bottom: 26px; }
-    h1, h2 { color: #111827; margin-bottom: 8px; }
-    .box { background: #f9fafb; border: 1px solid #e5e7eb; padding: 14px 16px; border-radius: 8px; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.65; max-width: 900px; margin: 28px auto; padding: 0 18px; color: #1f2937; background: #ffffff; }
+    header { position: sticky; top: 0; background: #ffffff; border-bottom: 2px solid #e5e7eb; padding: 14px 0; margin-bottom: 24px; z-index: 10; }
+    h1, h2 { color: #111827; margin: 0 0 8px; }
+    nav { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    nav a { color: #0f4c81; text-decoration: none; font-weight: 600; padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+    nav a.active { background: #0f4c81; color: #ffffff; border-color: #0f4c81; }
+    section { scroll-margin-top: 140px; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 20px; margin-bottom: 22px; background: #fafafa; transition: all 0.2s ease; }
+    section.active-section { border-color: #0f4c81; background: #f0f7ff; box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12); }
+    .mr { color: #374151; background: #ffffff; border-left: 4px solid #0f4c81; padding: 10px 12px; margin-top: 10px; border-radius: 4px; font-size: 15px; }
+    .box { background: #ffffff; border: 1px solid #dbeafe; padding: 12px 14px; border-radius: 8px; }
+    footer { margin-bottom: 120px; color: #6b7280; font-size: 14px; }
   </style>
 </head>
 <body>
   <header>
     <h1>KamSetu — Privacy Policy, Terms &amp; Pricing</h1>
-    <p><strong>Operated by:</strong> Krishna Infotech (Proprietorship), Shivaji Nagar, Hingoli, Maharashtra, India</p>
-    <nav>
+    <p style="margin:0;"><strong>Operated by:</strong> Krishna Infotech (Proprietorship), Shivaji Nagar, Hingoli, Maharashtra, India</p>
+    <nav id="top-nav">
       <a href="#about">About</a>
       <a href="#pricing">Pricing</a>
       <a href="#privacy">Privacy Policy</a>
@@ -30,6 +36,7 @@
   <section id="about">
     <h2>1. About KamSetu</h2>
     <p>KamSetu is a digital discovery and service-connection platform operated by Krishna Infotech, helping users connect for work opportunities and local services.</p>
+    <div class="mr"><strong>मराठी सारांश:</strong> कृष्णा इन्फोटेकतर्फे चालवले जाणारे कामसेतू हे स्थानिक सेवा आणि रोजगार संधी जोडणारे डिजिटल माध्यम आहे.</div>
   </section>
 
   <section id="pricing">
@@ -38,21 +45,25 @@
       <p><strong>Subscription / Access Plans:</strong> ₹49, ₹99, and ₹299 (displayed transparently before checkout).</p>
       <p><strong>Marketplace Commission:</strong> Up to 10% platform facilitation fee on applicable completed bookings, disclosed prior to payment.</p>
     </div>
+    <div class="mr"><strong>मराठी सारांश:</strong> प्लॅनचे दर ₹49, ₹99 आणि ₹299 असून लागू सेवांवर कमाल 10% सुविधा शुल्क पेमेंटपूर्वी स्पष्ट दाखवले जाते.</div>
   </section>
 
   <section id="privacy">
     <h2>3. Privacy Policy</h2>
     <p>We collect basic contact, profile, and transaction details solely to deliver platform access, support, and payment confirmation. Card credentials and UPI PINs are handled by PCI-DSS compliant payment gateways and are not stored on our servers.</p>
+    <div class="mr"><strong>मराठी सारांश:</strong> सेवा व पेमेंट पुष्टीसाठी आवश्यक माहितीच घेतली जाते; कार्ड तपशील किंवा UPI PIN आमच्या सर्व्हरवर साठवले जात नाहीत.</div>
   </section>
 
   <section id="refund">
     <h2>4. Refund, Cancellation &amp; Disputes</h2>
     <p>Digital plan activations are generally final once delivered, except in cases of duplicate billing or failed fulfillment. Eligible refunds are processed back to the original payment method.</p>
+    <div class="mr"><strong>मराठी सारांश:</strong> दुबार पेमेंट किंवा सेवा अपूर्ण राहिल्यास पात्र परतावा मूळ पेमेंट माध्यमात परत केला जातो.</div>
   </section>
 
   <section id="terms">
     <h2>5. Terms &amp; Conditions</h2>
     <p>Users must provide accurate information and comply with applicable Indian laws. Account or data removal requests can be raised via our support desk.</p>
+    <div class="mr"><strong>मराठी सारांश:</strong> वापरकर्त्यांनी अचूक माहिती देणे व भारतीय कायद्यांचे पालन करणे आवश्यक आहे; डेटा हटवण्याची विनंती सपोर्टकडे करता येते.</div>
   </section>
 
   <section id="contact">
@@ -60,6 +71,27 @@
     <p><strong>Proprietor:</strong> Jagan Aban Wayandeshkar — Krishna Infotech, Hingoli, Maharashtra</p>
     <p><strong>Email:</strong> support.kamsetu@gmail.com</p>
     <p><strong>Phone / Support:</strong> 7620273910</p>
+    <div class="mr"><strong>मराठी सारांश:</strong> तक्रार निवारण व मदतीसाठी <strong>support.kamsetu@gmail.com</strong> किंवा <strong>7620273910</strong> वर संपर्क साधा.</div>
   </section>
+
+  <footer>KamSetu (Krishna Infotech) — Static Compliance Page</footer>
+
+  <script>
+    const links = document.querySelectorAll('#top-nav a');
+    const sections = document.querySelectorAll('section');
+
+    function activateSection(hash) {
+      const targetId = (hash || '#about').replace('#', '');
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + targetId));
+      sections.forEach(sec => sec.classList.toggle('active-section', sec.id === targetId));
+    }
+
+    links.forEach(link => {
+      link.addEventListener('click', () => activateSection(link.getAttribute('href')));
+    });
+
+    window.addEventListener('hashchange', () => activateSection(location.hash));
+    activateSection(location.hash);
+  </script>
 </body>
 </html>
