@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Refund &amp; Cancellation — काम सेतू (KamSetu) | Krishna Infotech</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0ea5e9;
+      --border: #e2e8f0;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --warn-text: #78350f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .ticker-wrap {
+      background: var(--warn-bg);
+      border-bottom: 1px solid var(--warn-border);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .ticker-track {
+      display: inline-flex;
+      gap: 48px;
+      animation: scrollLeftToRight 26s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+    .ticker-item { color: var(--warn-text); font-size: 13.5px; font-weight: 600; }
+    @keyframes scrollLeftToRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(50%); }
+    }
+    .topbar {
+      position: sticky;
+      top: 37px;
+      z-index: 90;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-logo-img { height: 42px; width: auto; object-fit: contain; }
+    .brand-title { font-weight: 700; font-size: 19px; color: var(--primary-dark); line-height: 1.2; display: block; }
+    .brand-tag { font-size: 11px; color: var(--accent); font-weight: 600; display: block; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+    nav a:hover, nav a.active { background: var(--primary); color: #fff; }
+    .hero {
+      background: linear-gradient(135deg, #093256 0%, #0f4c81 55%, #0369a1 100%);
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 34px); }
+    .hero p { margin: 0 auto; max-width: 700px; color: #e2e8f0; }
+    main { max-width: 1040px; margin: 28px auto 48px; padding: 0 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      animation: fadeUp 0.45s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h2 { color: var(--primary-dark); font-size: 20px; margin: 22px 0 8px; }
+    h2:first-child { margin-top: 0; }
+    ul { padding-left: 20px; color: var(--muted); }
+    li { margin-bottom: 8px; }
+    .mr-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f0f7ff;
+      border-left: 4px solid var(--primary);
+      color: #1e293b;
+      font-size: 14.5px;
+    }
+    footer {
+      max-width: 1040px;
+      margin: 0 auto 40px;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-item">⚠️ सूचना: दुबार पेमेंट झाल्यास पुरावा (UTR/Transaction ID) सह तात्काळ संपर्क साधा.</span>
+      <span class="ticker-item">⚠️ परतावा: पात्र परतावा मूळ पेमेंट माध्यमात (UPI/Bank/Card) परत केला जातो.</span>
+      <span class="ticker-item">⚠️ हेल्पलाइन: 7620273910, 7709273910 | support.krishnainfotech@gmail.com</span>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo-img" src="logo.png" alt="काम सेतू">
+        <div>
+          <span class="brand-title">काम सेतू</span>
+          <span class="brand-tag">रोजगार युक्त महाराष्ट्र</span>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+        <a class="active" href="refund.html">Refund</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <h1>Refund, Cancellation &amp; Disputes</h1>
+    <p>प्लॅन अ‍ॅक्टिव्हेशन, रद्दीकरण आणि पेमेंट परताव्याबाबत स्पष्ट नियम.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>१. डिजिटल प्लॅन व परतावा पात्रता</h2>
+      <ul>
+        <li>₹49 / ₹99 / ₹299 प्लॅन एकदा यशस्वीरीत्या सक्रिय झाल्यास सर्वसाधारणपणे परतावा दिला जात नाही.</li>
+        <li>दुबार बिलिंग (Duplicate Payment), तांत्रिक बिघाड किंवा सेवा अपूर्ण राहिल्यास परतावा लागू होतो.</li>
+      </ul>
+
+      <h2>२. परताव्याचा कालावधी</h2>
+      <p>पात्र परतावा मंजूर झाल्यानंतर 5 ते 7 कामकाजी दिवसांत वापरकर्त्याच्या मूळ पेमेंट माध्यमात जमा केला जातो.</p>
+
+      <h2>३. तक्रार व विनंती प्रक्रिया</h2>
+      <p>Transaction ID, तारीख आणि रकमेसह <strong>support.krishnainfotech@gmail.com</strong> वर ईमेल करा किंवा <strong>7620273910</strong> वर संपर्क साधा.</p>
+
+      <div class="mr-note"><strong>मराठी सारांश:</strong> तांत्रिक त्रुटी किंवा दुबार पेमेंट असल्यास पात्र रक्कम मूळ खात्यात परत केली जाते.</div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Krishna Infotech (Proprietorship), Hingoli</span>
+    <span>kamsetu.online • Support: support.krishnainfotech@gmail.com</span>
+  </footer>
+</body>
+</html>
