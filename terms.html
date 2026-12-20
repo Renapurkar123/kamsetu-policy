@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms &amp; Conditions — काम सेतू (KamSetu) | Krishna Infotech</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0ea5e9;
+      --border: #e2e8f0;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --warn-text: #78350f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .ticker-wrap {
+      background: var(--warn-bg);
+      border-bottom: 1px solid var(--warn-border);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .ticker-track {
+      display: inline-flex;
+      gap: 48px;
+      animation: scrollLeftToRight 26s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+    .ticker-item { color: var(--warn-text); font-size: 13.5px; font-weight: 600; }
+    @keyframes scrollLeftToRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(50%); }
+    }
+    .topbar {
+      position: sticky;
+      top: 37px;
+      z-index: 90;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-logo-img { height: 42px; width: auto; object-fit: contain; }
+    .brand-title { font-weight: 700; font-size: 19px; color: var(--primary-dark); line-height: 1.2; display: block; }
+    .brand-tag { font-size: 11px; color: var(--accent); font-weight: 600; display: block; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+    nav a:hover, nav a.active { background: var(--primary); color: #fff; }
+    .hero {
+      background: linear-gradient(135deg, #093256 0%, #0f4c81 55%, #0369a1 100%);
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 34px); }
+    .hero p { margin: 0 auto; max-width: 700px; color: #e2e8f0; }
+    main { max-width: 1040px; margin: 28px auto 48px; padding: 0 20px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      animation: fadeUp 0.45s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h2 { color: var(--primary-dark); font-size: 20px; margin: 22px 0 8px; }
+    h2:first-child { margin-top: 0; }
+    ul { padding-left: 20px; color: var(--muted); }
+    li { margin-bottom: 8px; }
+    .mr-note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f0f7ff;
+      border-left: 4px solid var(--primary);
+      color: #1e293b;
+      font-size: 14.5px;
+    }
+    footer {
+      max-width: 1040px;
+      margin: 0 auto 40px;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13.5px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-item">⚠️ सूचना: काम सेतू वापरून तुम्ही लागू भारतीय कायदे व अटींचे पालन करण्यास संमती देता.</span>
+      <span class="ticker-item">⚠️ सेवा: कमाल 10% सुविधा शुल्क (लागू असल्यास) पेमेंटपूर्वी स्पष्ट दाखवले जाते.</span>
+      <span class="ticker-item">⚠️ कार्यक्षेत्र: हिंगोली, महाराष्ट्र (KRISHNA INFOTECH).</span>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo-img" src="logo.png" alt="काम सेतू">
+        <div>
+          <span class="brand-title">काम सेतू</span>
+          <span class="brand-tag">रोजगार युक्त महाराष्ट्र</span>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html">Refund</a>
+        <a class="active" href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <h1>Terms &amp; Conditions (अटी व शर्ती)</h1>
+    <p>KamSetu प्लॅटफॉर्म व kamsetu.online च्या वापरासाठी लागू नियम.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>१. प्लॅटफॉर्मची भूमिका</h2>
+      <p>KamSetu हे KRISHNA INFOTECH (Proprietorship) द्वारे संचलित माहिती व सेवा जोडणी माध्यम आहे. अंतिम व्यवहार किंवा करार पूर्ण करताना वापरकर्त्यांनी स्वतःची खात्री करणे आवश्यक आहे.</p>
+
+      <h2>२. वापरकर्त्याची जबाबदारी</h2>
+      <ul>
+        <li>अचूक आणि सत्य माहिती देणे बंधनकारक आहे.</li>
+        <li>बेकायदेशीर, दिशाभूल करणारी किंवा स्पॅम सामग्री पोस्ट करण्यास मनाई आहे.</li>
+      </ul>
+
+      <h2>३. अटीत बदल व कार्यक्षेत्र</h2>
+      <p>आवश्यकतेनुसार धोरण व अटी अद्ययावत करण्याचा अधिकार राखून ठेवला आहे. कोणत्याही विवादासाठी हिंगोली (महाराष्ट्र) न्यायक्षेत्र लागू राहील.</p>
+
+      <div class="mr-note"><strong>मराठी सारांश:</strong> अचूक माहिती व कायदेशीर वापराच्या अटींवर काम सेतू सेवा उपलब्ध राहतात.</div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© Krishna Infotech (Proprietorship), Hingoli</span>
+    <span>kamsetu.online • Support: support.krishnainfotech@gmail.com</span>
+  </footer>
+</body>
+</html>
