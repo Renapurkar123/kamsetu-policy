@@ -9,9 +9,7 @@
       --bg: #070d1a;
       --bg-soft: #0e182e;
       --surface: #111d36;
-      --surface-light: #ffffff;
       --ink: #f8fafc;
-      --ink-dark: #0f172a;
       --muted: #94a3b8;
       --primary: #2563eb;
       --primary-2: #0ea5e9;
@@ -283,9 +281,8 @@
     .card a { color: #7dd3fc; text-decoration: none; font-weight: 700; font-size: 0.92rem; }
     .card a:hover { text-decoration: underline; }
 
-    /* Reveal Animation */
-    .reveal { opacity: 0; transform: translateY(20px); transition: 0.65s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
+    /* Reveal Animation - Fixed so content is always visible */
+    .reveal { opacity: 1; transform: translateY(0); transition: 0.65s ease; }
 
     /* Footer */
     footer {
@@ -380,4 +377,156 @@
         <div class="badge">✔ Krishna Infotech • Hingoli, Maharashtra</div>
         <h1>काम सेतू (<span class="grad-text">KamSetu</span>) — आधुनिक सेवा व अनुपालन पोर्टल</h1>
         <p>
-          कृष्णा इन्फोटेकतर्फे संचलित काम सेतू हे स्थानिक सेवा, रोजगार संधी आणि
+          कृष्णा इन्फोटेकतर्फे संचलित काम सेतू हे स्थानिक सेवा, रोजगार संधी आणि पारदर्शक डिजिटल पेमेंट अनुभवासाठी तयार केलेले विश्वसनीय माध्यम आहे.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="pricing.html">प्लॅन्स व दर पहा</a>
+          <a class="btn btn-ghost" href="contact.html">संपर्क व तक्रार निवारण</a>
+        </div>
+      </div>
+
+      <aside class="spotlight">
+        <div class="hero-logo-box">
+          <img class="hero-logo-img" src="logo.png" alt="काम सेतू" />
+        </div>
+        <ul class="meta-list">
+          <li><span>Domain</span><strong>kamsetu.online</strong></li>
+          <li><span>Entity</span><strong>Krishna Infotech (Proprietorship)</strong></li>
+          <li><span>Proprietor</span><strong>Jagan Aban Wayandeshkar</strong></li>
+          <li><span>Location</span><strong>Shivaji Nagar, Hingoli</strong></li>
+          <li><span>Facilitation Fee</span><strong>Up to 10% (Disclosed)</strong></li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- Dynamic Plan Switcher -->
+    <section class="section reveal">
+      <div class="section-head">
+        <h2>त्वरित प्लॅन तपासणी (Interactive Preview)</h2>
+        <p>कोणत्याही प्लॅनवर क्लिक करून त्याचा तपशील पहा.</p>
+      </div>
+
+      <div class="switcher-box">
+        <div class="plan-tabs">
+          <button class="plan-tab active" data-plan="49">Starter — ₹49</button>
+          <button class="plan-tab" data-plan="99">Standard — ₹99</button>
+          <button class="plan-tab" data-plan="299">Extended — ₹299</button>
+        </div>
+
+        <div class="plan-detail">
+          <div>
+            <h3 id="planTitle">Starter Access Plan</h3>
+            <p id="planDesc">प्राथमिक प्लॅटफॉर्म प्रवेश आणि मूलभूत सेवा माहिती. लागू असल्यास कमाल 10% सुविधा शुल्क चेकआउटपूर्वी स्पष्ट दिसते.</p>
+          </div>
+          <div class="plan-price" id="planPrice">₹49</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Compliance & Pages -->
+    <section class="section reveal">
+      <div class="section-head">
+        <h2>अधिकृत धोरणे व स्वतंत्र पृष्ठे</h2>
+        <p>पेमेंट भागीदार आणि वापरकर्त्यांच्या सोयीसाठी सर्व धोरणे स्वतंत्र पानांवर उपलब्ध आहेत.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>Pricing &amp; Plans</h3>
+          <p>₹49, ₹99 आणि ₹299 प्लॅन्स तसेच कमाल 10% सुविधा शुल्काची सविस्तर माहिती.</p>
+          <a href="pricing.html">pricing.html उघडा →</a>
+        </article>
+        <article class="card">
+          <h3>Privacy Policy</h3>
+          <p>वापरकर्ता डेटा सुरक्षा, PCI-DSS पेमेंट गेटवे आणि गोपनीयता नियम.</p>
+          <a href="privacy.html">privacy.html उघडा →</a>
+        </article>
+        <article class="card">
+          <h3>Refund &amp; Cancellation</h3>
+          <p>दुबार पेमेंट, तांत्रिक त्रुटी आणि मूळ खात्यात परतावा मिळण्याची प्रक्रिया.</p>
+          <a href="refund.html">refund.html उघडा →</a>
+        </article>
+        <article class="card">
+          <h3>Terms &amp; Conditions</h3>
+          <p>कायदेशीर वापर, जबाबदाऱ्या आणि हिंगोली कार्यक्षेत्राचे नियम.</p>
+          <a href="terms.html">terms.html उघडा →</a>
+        </article>
+        <article class="card">
+          <h3>Grievance &amp; Contact</h3>
+          <p>तक्रार निवारण अधिकारी, पत्ता, ईमेल आणि हेल्पलाइन क्रमांक.</p>
+          <a href="contact.html">contact.html उघडा →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>Krishna Infotech</h4>
+        <p>Proprietor: Jagan Aban Wayandeshkar</p>
+        <p>Infront Abhijeet Plaza, Shivaji Nagar, Hingoli, Maharashtra</p>
+      </div>
+      <div>
+        <h4>धोरणे व दुवे</h4>
+        <a href="pricing.html">Pricing</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refund.html">Refund Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div>
+        <h4>सपोर्ट संपर्क</h4>
+        <p>Email: support.krishnainfotech@gmail.com</p>
+        <p>Phone: 7620273910, 7709273910</p>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© Krishna Infotech (Proprietorship), Hingoli</span>
+      <span>kamsetu.online • Designed &amp; Developed by Krishna Infotech</span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const mainNav = document.getElementById("mainNav");
+    menuBtn.addEventListener("click", () => mainNav.classList.toggle("open"));
+
+    // Plan Switcher
+    const plans = {
+      "49": {
+        title: "Starter Access Plan",
+        desc: "प्राथमिक प्लॅटफॉर्म प्रवेश आणि मूलभूत सेवा माहिती. लागू असल्यास कमाल 10% सुविधा शुल्क चेकआउटपूर्वी स्पष्ट दिसते.",
+        price: "₹49"
+      },
+      "99": {
+        title: "Standard Access Plan",
+        desc: "विस्तारित सेवा शोध आणि नियमित सपोर्ट प्रवेश. सर्व शुल्क पेमेंटपूर्वी पारदर्शकपणे दाखवले जाते.",
+        price: "₹99"
+      },
+      "299": {
+        title: "Extended Access Plan",
+        desc: "दीर्घकालीन प्रवेश आणि प्राधान्य सहाय्य. पात्र परतावा मूळ पेमेंट माध्यमात दिला जातो.",
+        price: "₹299"
+      }
+    };
+
+    const tabs = document.querySelectorAll(".plan-tab");
+    const planTitle = document.getElementById("planTitle");
+    const planDesc = document.getElementById("planDesc");
+    const planPrice = document.getElementById("planPrice");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const data = plans[tab.dataset.plan];
+        planTitle.textContent = data.title;
+        planDesc.textContent = data.desc;
+        planPrice.textContent = data.price;
+      });
+    });
+  </script>
+</body>
+</html>
