@@ -3,143 +3,405 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Contact &amp; Grievance — काम सेतू (KamSetu) | Krishna Infotech</title>
+  <title>Contact &amp; Grievance Officer — काम सेतू (KamSetu) | Krishna Infotech</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --primary: #0f4c81;
-      --primary-dark: #093256;
-      --accent: #0ea5e9;
-      --border: #e2e8f0;
-      --warn-bg: #fef3c7;
-      --warn-border: #f59e0b;
-      --warn-text: #78350f;
+      --bg: #050a14;
+      --surface: #0d172a;
+      --surface-2: #13223d;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-2: #0ea5e9;
+      --accent: #10b981;
+      --gold: #f59e0b;
+      --warn-bg: #1e1706;
+      --warn-text: #fde68a;
+      --border: rgba(148, 163, 184, 0.22);
+      --radius: 22px;
+      --shadow: 0 24px 70px rgba(2, 6, 23, 0.7);
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      margin: 0;
       font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.3), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.14), transparent 50%),
+        var(--bg);
       color: var(--ink);
-      line-height: 1.75;
+      line-height: 1.8;
+      overflow-x: hidden;
     }
-    .ticker-wrap {
-      background: var(--warn-bg);
-      border-bottom: 1px solid var(--warn-border);
+
+    /* ===== Flower Shower Layer ===== */
+    #petalLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 990;
       overflow: hidden;
-      white-space: nowrap;
-      padding: 8px 0;
+    }
+    .petal {
+      position: fixed;
+      top: -40px;
+      font-size: 20px;
+      opacity: 0.92;
+      animation: petalFall linear forwards;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.35));
+    }
+    @keyframes petalFall {
+      0% { transform: translate3d(0, -40px, 0) rotate(0deg) scale(0.85); opacity: 0; }
+      12% { opacity: 0.95; }
+      100% { transform: translate3d(var(--drift, 80px), 108vh, 0) rotate(540deg) scale(1.1); opacity: 0; }
+    }
+
+    /* ===== Welcome Toast Banner (Slide In & Out) ===== */
+    .welcome-toast {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      z-index: 1200;
+      max-width: 390px;
+      padding: 15px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(19, 34, 61, 0.97), rgba(14, 165, 233, 0.25));
+      border: 1px solid rgba(110, 231, 183, 0.6);
+      box-shadow: 0 20px 50px rgba(2, 6, 23, 0.85);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: toastInOut 7.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .welcome-toast.hide { opacity: 0; transform: translateY(30px) scale(0.95); pointer-events: none; transition: 0.4s ease; }
+    @keyframes toastInOut {
+      0% { opacity: 0; transform: translate3d(0, 48px, 0) scale(0.9); }
+      12% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      82% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(0, 42px, 0) scale(0.94); }
+    }
+    .toast-close {
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ===== JS-Driven Right-to-Left Ticker ===== */
+    .ticker-wrap {
+      background: linear-gradient(90deg, #2b1d04, var(--warn-bg), #2b1d04);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.45);
+      overflow: hidden;
+      padding: 9px 0;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 1000;
+      width: 100%;
     }
     .ticker-track {
-      display: inline-flex;
-      gap: 48px;
-      animation: scrollLeftToRight 26s linear infinite;
+      display: flex;
+      align-items: center;
+      width: max-content;
+      gap: 54px;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
-    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
-    .ticker-item { color: var(--warn-text); font-size: 13.5px; font-weight: 600; }
-    @keyframes scrollLeftToRight {
-      0% { transform: translateX(-50%); }
-      100% { transform: translateX(50%); }
+    .ticker-item {
+      color: var(--warn-text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-    .topbar {
+
+    /* ===== Navbar ===== */
+    header.topbar {
       position: sticky;
-      top: 37px;
-      z-index: 90;
-      backdrop-filter: blur(10px);
-      background: rgba(255, 255, 255, 0.95);
+      top: 41px;
+      z-index: 950;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 10, 20, 0.88);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1040px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 10px 20px;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .brand-logo-img { height: 42px; width: auto; object-fit: contain; }
-    .brand-title { font-weight: 700; font-size: 19px; color: var(--primary-dark); line-height: 1.2; display: block; }
-    .brand-tag { font-size: 11px; color: var(--accent); font-weight: 600; display: block; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .logo-frame {
+      background: #fff;
+      padding: 5px 8px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.25);
+    }
+    .brand-logo-img { height: 34px; width: auto; object-fit: contain; }
+    .brand-title { font-size: 1.18rem; font-weight: 800; display: block; line-height: 1.15; }
+    .brand-tag { font-size: 0.75rem; color: #7dd3fc; font-weight: 600; display: block; }
     nav { display: flex; flex-wrap: wrap; gap: 6px; }
     nav a {
       text-decoration: none;
       color: var(--muted);
-      font-size: 13.5px;
+      font-size: 0.9rem;
       font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.25s ease;
+    }
+    nav a:hover, nav a.active {
+      color: #fff;
+      background: rgba(37, 99, 235, 0.28);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+
+    /* ===== Hero with Rotating Circle & Zoom Animation ===== */
+    .container { max-width: 1180px; margin: 0 auto; padding: 40px 20px 24px; }
+    .hero-contact {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: center;
+      padding: 40px 34px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(19, 34, 61, 0.95), rgba(8, 15, 30, 0.98));
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+      animation: heroZoomCycle 8s ease-in-out infinite;
+    }
+    @keyframes heroZoomCycle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.012); }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      transition: all 0.2s ease;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
-    nav a:hover, nav a.active { background: var(--primary); color: #fff; }
-    .hero {
-      background: linear-gradient(135deg, #093256 0%, #0f4c81 55%, #0369a1 100%);
-      color: #fff;
-      padding: 40px 20px;
-      text-align: center;
+    .hero-contact h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff, #bae6fd 55%, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 34px); }
-    .hero p { margin: 0 auto; max-width: 700px; color: #e2e8f0; }
-    main { max-width: 1040px; margin: 28px auto 48px; padding: 0 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-      animation: fadeUp 0.45s ease both;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    h2 { color: var(--primary-dark); font-size: 20px; margin: 0 0 12px; }
-    p { margin: 0 0 10px; color: var(--muted); }
-    .mr-note {
+    .support-banner {
       margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #f0f7ff;
-      border-left: 4px solid var(--primary);
-      color: #1e293b;
-      font-size: 14.5px;
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      color: #e0f2fe;
+      font-weight: 700;
+      font-size: 0.94rem;
+      animation: bannerPulse 2.8s ease-in-out infinite;
     }
-    footer {
-      max-width: 1040px;
-      margin: 0 auto 40px;
-      padding: 20px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 13.5px;
+    @keyframes bannerPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* Rotating Orbit Circle */
+    .orbit-wrap {
+      display: grid;
+      place-items: center;
+      min-height: 220px;
+      position: relative;
+    }
+    .orbit-ring {
+      width: 196px;
+      height: 196px;
+      border-radius: 50%;
+      border: 2px dashed rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 36px rgba(14, 165, 233, 0.28), inset 0 0 26px rgba(16, 185, 129, 0.18);
+      animation: spinCircle 12s linear infinite;
+      position: relative;
+    }
+    .orbit-ring::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      margin-left: -7px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 16px #34d399;
+    }
+    @keyframes spinCircle {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .orbit-center {
+      position: absolute;
+      text-align: center;
+      padding: 16px;
+      border-radius: 50%;
+      background: rgba(5, 10, 20, 0.88);
+      width: 146px;
+      height: 146px;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .orbit-center strong { color: #34d399; font-size: 1.02rem; }
+    .orbit-center span { color: #cbd5e1; font-size: 0.78rem; margin-top: 4px; }
+
+    /* ===== Info Cards Grid (Zoom Hover) ===== */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .card {
+      background: linear-gradient(180deg, rgba(19, 34, 61, 0.93), rgba(10, 18, 36, 0.98));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .card:hover { transform: scale(1.025); border-color: rgba(56, 189, 248, 0.6); }
+    .card h2 { color: #7dd3fc; font-size: 1.28rem; margin-bottom: 14px; }
+    .info-row {
+      display: flex;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      font-size: 0.95rem;
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-k { color: var(--muted); }
+    .info-v { color: #fff; font-weight: 700; text-align: right; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      transition: 0.22s ease;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-alt {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
+    }
+
+    /* ===== Grievance Form ===== */
+    .form-card {
+      margin-top: 28px;
+      background: linear-gradient(180deg, rgba(19, 34, 61, 0.93), rgba(10, 18, 36, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #060d1c;
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 100px; margin-top: 14px; resize: vertical; }
+    .status-msg { margin-top: 12px; color: #6ee7b7; font-weight: 700; font-size: 0.92rem; }
+
+    .mr-note {
+      margin-top: 24px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.14);
+      border-left: 4px solid var(--accent);
+      color: #ecfdf5;
+    }
+
+    /* ===== Scroll Reveal ===== */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--border);
+      background: rgba(4, 8, 17, 0.96);
+      padding: 34px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: #7dd3fc; text-decoration: none; margin: 0 8px; }
+
+    @media (max-width: 900px) {
+      .hero-contact { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="ticker-wrap">
-    <div class="ticker-track">
-      <span class="ticker-item"> संपर्क: 7620273910, 7709273910 | support.krishnainfotech@gmail.com</span>
-      <span class="ticker-item"> पत्ता: अभिजीत प्लाझा समोर, शिवाजी नगर, हिंगोली, महाराष्ट्र</span>
-      <span class="ticker-item"> संस्था: KRISHNA INFOTECH (Proprietorship) • kamsetu.online</span>
+
+  <div id="petalLayer" aria-hidden="true"></div>
+
+  <!-- Welcome Slide-In / Slide-Out Toast -->
+  <div class="welcome-toast" id="welcomeToast" role="status">
+    <div>
+      <strong style="color:#6ee7b7; display:block;">Welcome to KamSetu!</strong>
+      <span style="color:#e2e8f0; font-size:0.88rem;">आम्ही आपल्या मदतीसाठी सदैव तत्पर — Krishna Infotech, हिंगोली.</span>
+    </div>
+    <button class="toast-close" id="closeToast" type="button" aria-label="बंद करा">✕</button>
+  </div>
+
+  <div class="ticker-wrap" id="tickerWrap">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item">Welcome • आम्ही आपल्या मदतीसाठी सदैव तत्पर — Krishna Infotech, हिंगोली</span>
+      <span class="ticker-item">तक्रार निवारण: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
+      <span class="ticker-item">पत्ता: Infront Abhijeet Plaza, Shivaji Nagar, Hingoli • kamsetu.online</span>
+      <span class="ticker-item">Welcome • आम्ही आपल्या मदतीसाठी सदैव तत्पर — Krishna Infotech, हिंगोली</span>
+      <span class="ticker-item">तक्रार निवारण: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
+      <span class="ticker-item">पत्ता: Infront Abhijeet Plaza, Shivaji Nagar, Hingoli • kamsetu.online</span>
     </div>
   </div>
 
-  <div class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">
-        <img class="brand-logo-img" src="logo.png" alt="काम सेतू">
+        <span class="logo-frame"><img class="brand-logo-img" src="logo.png" alt="काम सेतू"></span>
         <div>
           <span class="brand-title">काम सेतू</span>
           <span class="brand-tag">रोजगार युक्त महाराष्ट्र</span>
@@ -154,35 +416,183 @@
         <a class="active" href="contact.html">Contact</a>
       </nav>
     </div>
-  </div>
-
-  <header class="hero">
-    <h1>Contact &amp; Grievance Officer</h1>
-    <p>तक्रार निवारण, पेमेंट चौकशी आणि अधिकृत सपोर्टसाठी संपर्क तपशील.</p>
   </header>
 
-  <main>
-    <div class="grid">
-      <section class="card">
-        <h2>अधिकृत माहिती</h2>
-        <p><strong>Proprietor:</strong> Jagan Aban Wayandeshkar</p>
-        <p><strong>Business:</strong> Krishna Infotech (Proprietorship)</p>
-        <p><strong>Address:</strong> Infront Abhijeet Plaza, Shivaji Nagar, Hingoli, Maharashtra</p>
-        <p><strong>Domain:</strong> kamsetu.online</p>
-      </section>
+  <main class="container">
+    <section class="hero-contact reveal">
+      <div>
+        <div class="badge">✔ Grievance Redressal • अधिकृत संपर्क केंद्र</div>
+        <h1>Contact &amp; Grievance Officer</h1>
+        <p style="color:#cbd5e1;">
+          तक्रार निवारण, पेमेंट चौकशी आणि अधिकृत सपोर्टसाठी संपर्क तपशील.
+        </p>
+        <div class="support-banner">✨ आम्ही आपल्या मदतीसाठी सदैव तत्पर</div>
+        <div class="btn-row">
+          <button class="btn btn-alt" id="showerBtn" type="button">🌸 फुलांचा वर्षाव पुन्हा सुरू करा</button>
+          <button class="btn" id="replayToastBtn" type="button">Welcome संदेश पहा</button>
+        </div>
+      </div>
 
-      <section class="card">
+      <div class="orbit-wrap">
+        <div class="orbit-ring"></div>
+        <div class="orbit-center">
+          <strong>24–48 तास</strong>
+          <span>प्राथमिक प्रतिसाद</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2 reveal">
+      <article class="card">
+        <h2>अधिकृत माहिती</h2>
+        <div class="info-row"><span class="info-k">Proprietor</span><span class="info-v">Jagan Aban Wayandeshkar</span></div>
+        <div class="info-row"><span class="info-k">Business</span><span class="info-v">Krishna Infotech (Proprietorship)</span></div>
+        <div class="info-row"><span class="info-k">Address</span><span class="info-v">Infront Abhijeet Plaza, Shivaji Nagar, Hingoli, Maharashtra</span></div>
+        <div class="info-row"><span class="info-k">Domain</span><span class="info-v">kamsetu.online</span></div>
+      </article>
+
+      <article class="card">
         <h2>सपोर्ट व तक्रार निवारण</h2>
-        <p><strong>Email:</strong> support.krishnainfotech@gmail.com</p>
-        <p><strong>Phone:</strong> 7620273910, 7709273910</p>
-        <div class="mr-note"><strong>मराठी सारांश:</strong> पेमेंट किंवा खात्यासंबंधी तक्रारीसाठी वरील ईमेल किंवा फोनवर संपर्क साधा.</div>
-      </section>
+        <div class="info-row"><span class="info-k">Email</span><span class="info-v">support.krishnainfotech@gmail.com</span></div>
+        <div class="info-row"><span class="info-k">Phone</span><span class="info-v">7620273910, 7709273910</span></div>
+        <div class="btn-row">
+          <a class="btn" href="mailto:support.krishnainfotech@gmail.com?subject=KamSetu%20Support%20%2F%20Grievance">ईमेल पाठवा</a>
+          <button class="btn btn-alt" id="copyEmailBtn" type="button">ईमेल कॉपी करा</button>
+        </div>
+      </article>
     </div>
+
+    <section class="form-card reveal">
+      <h2 style="color:#7dd3fc; font-size:1.28rem;">तक्रार / पेमेंट चौकशी ड्राफ्ट तयार करा</h2>
+      <p style="color:var(--muted); font-size:0.92rem;">
+        Transaction ID आणि तपशील भरून थेट ईमेल अ‍ॅपमध्ये तयार तक्रार पाठवा.
+      </p>
+      <form id="grievanceForm">
+        <div class="form-grid">
+          <input type="text" id="gName" placeholder="तुमचे पूर्ण नाव" required />
+          <input type="tel" id="gPhone" placeholder="मोबाईल क्रमांक" required />
+          <input type="text" id="gTxn" placeholder="Transaction / Order ID (असल्यास)" />
+        </div>
+        <textarea id="gMsg" placeholder="तुमची तक्रार किंवा चौकशी सविस्तर लिहा..." required></textarea>
+        <div class="btn-row">
+          <button class="btn" type="submit">ईमेल ड्राफ्ट उघडा</button>
+        </div>
+        <div class="status-msg" id="gStatus"></div>
+      </form>
+
+      <div class="mr-note">
+        <strong>मराठी सारांश:</strong> पेमेंट किंवा खात्यासंबंधी तक्रारीसाठी वरील ईमेल किंवा फोनवर संपर्क साधा.
+      </div>
+    </section>
   </main>
 
   <footer>
-    <span>© Krishna Infotech (Proprietorship), Hingoli</span>
-    <span>kamsetu.online • Support: support.krishnainfotech@gmail.com</span>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="refund.html">Refund</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p style="margin-top:10px;">© Krishna Infotech (Proprietorship), Hingoli • kamsetu.online • Support: support.krishnainfotech@gmail.com</p>
   </footer>
+
+  <script>
+    // 1. JS-Driven Right-to-Left Ticker
+    (function () {
+      const wrap = document.getElementById("tickerWrap");
+      const track = document.getElementById("tickerTrack");
+      if (!wrap || !track) return;
+      let paused = false, pos = 0;
+      const speed = 1.15;
+      wrap.addEventListener("mouseenter", () => { paused = true; });
+      wrap.addEventListener("mouseleave", () => { paused = false; });
+      function step() {
+        if (!paused) {
+          pos -= speed;
+          const half = track.scrollWidth / 2;
+          if (half > 0 && Math.abs(pos) >= half) pos = 0;
+          track.style.transform = `translate3d(${pos}px, 0, 0)`;
+        }
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    })();
+
+    // 2. Flower Shower (फुलांचा वर्षाव)
+    function triggerFlowerShower(count = 28) {
+      const layer = document.getElementById("petalLayer");
+      if (!layer) return;
+      const flowers = ["🌸", "🌺", "🌼", "🌻", "✨"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "petal";
+        el.textContent = flowers[i % flowers.length];
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.setProperty("--drift", `${(Math.random() - 0.5) * 220}px`);
+        const dur = 4.2 + Math.random() * 3.5;
+        el.style.animationDuration = `${dur}s`;
+        el.style.animationDelay = `${Math.random() * 1.4}s`;
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), (dur + 1.8) * 1000);
+      }
+    }
+    triggerFlowerShower(28);
+    document.getElementById("showerBtn")?.addEventListener("click", () => triggerFlowerShower(30));
+
+    // 3. Welcome Toast Replay / Close
+    const toast = document.getElementById("welcomeToast");
+    document.getElementById("closeToast")?.addEventListener("click", () => toast?.classList.add("hide"));
+    document.getElementById("replayToastBtn")?.addEventListener("click", () => {
+      if (!toast) return;
+      toast.classList.remove("hide");
+      toast.style.animation = "none";
+      void toast.offsetWidth;
+      toast.style.animation = "toastInOut 7.5s cubic-bezier(0.22, 1, 0.36, 1) forwards";
+    });
+
+    // 4. Copy Email + Grievance Mailto Builder
+    document.getElementById("copyEmailBtn")?.addEventListener("click", async () => {
+      const email = "support.krishnainfotech@gmail.com";
+      const status = document.getElementById("gStatus");
+      try {
+        await navigator.clipboard.writeText(email);
+        if (status) status.textContent = "✔ ईमेल कॉपी झाला: " + email;
+      } catch {
+        if (status) status.textContent = "ईमेल: " + email;
+      }
+    });
+
+    document.getElementById("grievanceForm")?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("gName").value.trim();
+      const phone = document.getElementById("gPhone").value.trim();
+      const txn = document.getElementById("gTxn").value.trim();
+      const msg = document.getElementById("gMsg").value.trim();
+      const body = `Name: ${name}\nPhone: ${phone}\nTransaction ID: ${txn || "N/A"}\n\nDetails:\n${msg}`;
+      const url = `mailto:support.krishnainfotech@gmail.com?subject=${encodeURIComponent("KamSetu Grievance - " + name)}&body=${encodeURIComponent(body)}`;
+      document.getElementById("gStatus").textContent = "✔ ईमेल ड्राफ्ट तयार केला आहे.";
+      window.location.href = url;
+    });
+
+    // 5. Scroll Reveal
+    (function () {
+      const els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach((el) => io.observe(el));
+    })();
+  </script>
 </body>
 </html>
