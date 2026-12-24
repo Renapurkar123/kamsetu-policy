@@ -24,32 +24,37 @@
       font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.75;
+      line-height: 1.8;
+      overflow-x: hidden;
     }
     .ticker-wrap {
       background: var(--warn-bg);
       border-bottom: 1px solid var(--warn-border);
       overflow: hidden;
-      white-space: nowrap;
       padding: 8px 0;
       position: sticky;
       top: 0;
       z-index: 100;
+      width: 100%;
     }
     .ticker-track {
-      display: inline-flex;
+      display: flex;
+      align-items: center;
+      width: max-content;
       gap: 48px;
-      animation: scrollLeftToRight 26s linear infinite;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
-    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
-    .ticker-item { color: var(--warn-text); font-size: 13.5px; font-weight: 600; }
-    @keyframes scrollLeftToRight {
-      0% { transform: translateX(-50%); }
-      100% { transform: translateX(50%); }
+    .ticker-item {
+      color: var(--warn-text);
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .topbar {
       position: sticky;
-      top: 37px;
+      top: 39px;
       z-index: 90;
       backdrop-filter: blur(10px);
       background: rgba(255, 255, 255, 0.95);
@@ -87,26 +92,31 @@
       text-align: center;
     }
     .hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 34px); }
-    .hero p { margin: 0 auto; max-width: 700px; color: #e2e8f0; }
+    .hero p { margin: 0 auto; max-width: 740px; color: #e2e8f0; }
     main { max-width: 1040px; margin: 28px auto 48px; padding: 0 20px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 28px;
+      padding: 30px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-      animation: fadeUp 0.45s ease both;
     }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    h2 { color: var(--primary-dark); font-size: 20px; margin: 22px 0 8px; }
+    h2 { color: var(--primary-dark); font-size: 20px; margin: 26px 0 10px; }
     h2:first-child { margin-top: 0; }
-    ul { padding-left: 20px; color: var(--muted); }
+    p { margin: 0 0 12px; color: var(--ink); }
+    ul { padding-left: 22px; color: var(--muted); margin: 0 0 14px; }
     li { margin-bottom: 8px; }
+    .en-box {
+      margin-top: 24px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: #1e293b;
+      font-size: 14.5px;
+    }
     .mr-note {
-      margin-top: 16px;
+      margin-top: 18px;
       padding: 12px 14px;
       border-radius: 10px;
       background: #f0f7ff;
@@ -129,11 +139,14 @@
   </style>
 </head>
 <body>
-  <div class="ticker-wrap">
-    <div class="ticker-track">
-      <span class="ticker-item"> सूचना: काम सेतू वापरून तुम्ही लागू भारतीय कायदे व अटींचे पालन करण्यास संमती देता.</span>
-      <span class="ticker-item"> सेवा: कमाल 10% सुविधा शुल्क (लागू असल्यास) पेमेंटपूर्वी स्पष्ट दाखवले जाते.</span>
-      <span class="ticker-item"> कार्यक्षेत्र: हिंगोली, महाराष्ट्र (KRISHNA INFOTECH).</span>
+  <div class="ticker-wrap" id="tickerWrap">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item">वापराच्या अटी: kamsetu.online वरील सेवा KRISHNA INFOTECH (Proprietorship), हिंगोली द्वारे संचलित.</span>
+      <span class="ticker-item">प्लॅन्स: ₹49 / ₹99 / ₹299 • लागू असल्यास कमाल 10% सुविधा शुल्क पेमेंटपूर्वी स्पष्ट.</span>
+      <span class="ticker-item">संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
+      <span class="ticker-item">वापराच्या अटी: kamsetu.online वरील सेवा KRISHNA INFOTECH (Proprietorship), हिंगोली द्वारे संचलित.</span>
+      <span class="ticker-item">प्लॅन्स: ₹49 / ₹99 / ₹299 • लागू असल्यास कमाल 10% सुविधा शुल्क पेमेंटपूर्वी स्पष्ट.</span>
+      <span class="ticker-item">संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
     </div>
   </div>
 
@@ -158,25 +171,55 @@
   </div>
 
   <header class="hero">
-    <h1>Terms &amp; Conditions (अटी व शर्ती)</h1>
-    <p>KamSetu प्लॅटफॉर्म व kamsetu.online च्या वापरासाठी लागू नियम.</p>
+    <h1>Terms &amp; Conditions (वापराच्या अटी व शर्ती)</h1>
+    <p>kamsetu.online व KamSetu प्लॅटफॉर्म वापरण्यापूर्वी सर्व अटी व शर्ती काळजीपूर्वक वाचा.</p>
   </header>
 
   <main>
     <section class="card">
-      <h2>१. प्लॅटफॉर्मची भूमिका</h2>
-      <p>KamSetu हे KRISHNA INFOTECH (Proprietorship) द्वारे संचलित माहिती व सेवा जोडणी माध्यम आहे. अंतिम व्यवहार किंवा करार पूर्ण करताना वापरकर्त्यांनी स्वतःची खात्री करणे आवश्यक आहे.</p>
-
-      <h2>२. वापरकर्त्याची जबाबदारी</h2>
+      <h2>१. संस्थेची ओळख व प्लॅटफॉर्मची भूमिका</h2>
+      <p><strong>KamSetu (काम सेतू — kamsetu.online)</strong> हे <strong>KRISHNA INFOTECH (Proprietorship)</strong>, शिवाजी नगर, हिंगोली (महाराष्ट्र) द्वारे संचलित डिजिटल माहिती, शोध व सेवा जोडणी माध्यम आहे.</p>
       <ul>
-        <li>अचूक आणि सत्य माहिती देणे बंधनकारक आहे.</li>
-        <li>बेकायदेशीर, दिशाभूल करणारी किंवा स्पॅम सामग्री पोस्ट करण्यास मनाई आहे.</li>
+        <li>हे प्लॅटफॉर्म केवळ माहिती, शोध आणि ग्राहक सहाय्य (Support) पुरते मर्यादित आहे.</li>
+        <li>कोणतीही थेट <strong>सरकारी मंजुरी, नोकरीची हमी किंवा बँकिंग हमी</strong> या प्लॅटफॉर्मकडून दिली जात नाही.</li>
+        <li>अंतिम व्यवहार, करार किंवा संपर्क करण्यापूर्वी वापरकर्त्यांनी स्वतःची खात्री करणे आवश्यक आहे.</li>
       </ul>
 
-      <h2>३. अटीत बदल व कार्यक्षेत्र</h2>
-      <p>आवश्यकतेनुसार धोरण व अटी अद्ययावत करण्याचा अधिकार राखून ठेवला आहे. कोणत्याही विवादासाठी हिंगोली (महाराष्ट्र) न्यायक्षेत्र लागू राहील.</p>
+      <h2>२. प्लॅन्स, शुल्क व पेमेंट अटी</h2>
+      <ul>
+        <li>उपलब्ध प्रवेश प्लॅन्स (उदा. <strong>₹49 / ₹99 / ₹299</strong>) व लागू असल्यास कमाल <strong>10%</strong> सुविधा शुल्क चेकआउटपूर्वी स्पष्टपणे दाखवले जाते.</li>
+        <li>ऑनलाइन व्यवहार अधिकृत व सुरक्षित पेमेंट गेटवे (उदा. Easebuzz / Cashfree) मार्फत होतात; कार्ड तपशील किंवा UPI PIN आमच्या सर्व्हरवर साठवले जात नाहीत.</li>
+        <li>परतावा व रद्दीकरणासाठी आमचे <a href="refund.html">Refund &amp; Cancellation Policy</a> लागू राहील.</li>
+      </ul>
 
-      <div class="mr-note"><strong>मराठी सारांश:</strong> अचूक माहिती व कायदेशीर वापराच्या अटींवर काम सेतू सेवा उपलब्ध राहतात.</div>
+      <h2>३. वापरकर्त्याची जबाबदारी व प्रतिबंधित वापर</h2>
+      <ul>
+        <li>नोंदणी किंवा वापर करताना अचूक, सत्य आणि अद्ययावत माहिती देणे बंधनकारक आहे.</li>
+        <li>बेकायदेशीर, दिशाभूल करणारी, अपमानास्पद, कॉपीराइट भंग करणारी किंवा स्पॅम सामग्री पोस्ट करण्यास किंवा पाठवण्यास सक्त मनाई आहे.</li>
+        <li>प्लॅटफॉर्मच्या सुरक्षिततेला बाधा आणणे, अनधिकृत स्क्रॅपिंग करणे किंवा सिस्टमचा गैरवापर करणे अमान्य आहे.</li>
+      </ul>
+
+      <h2>४. बौद्धिक संपदा (Intellectual Property)</h2>
+      <p>काम सेतू नाव, लोगो, मजकूर, लेआउट आणि डिझाइनवरील सर्व हक्क <strong>KRISHNA INFOTECH</strong> कडे राखीव आहेत. पूर्वपरवानगीशिवाय व्यावसायिक पुनरुत्पादन किंवा वितरण करता येणार नाही.</p>
+
+      <h2>५. खाते निलंबन व मर्यादित जबाबदारी</h2>
+      <ul>
+        <li>अटींचा भंग झाल्यास किंवा कायदेशीर कारणास्तव प्रवेश मर्यादित किंवा निलंबित करण्याचा अधिकार राखून ठेवला आहे.</li>
+        <li>इंटरनेट खंडित होणे, तृतीय-पक्ष सेवांतील बिघाड किंवा अप्रत्यक्ष/परिणामी नुकसानीसाठी संस्थेची जबाबदारी कायद्याने परवानगी असलेल्या मर्यादेपुरती राहील.</li>
+      </ul>
+
+      <h2>६. अटीत बदल, तक्रार निवारण व कार्यक्षेत्र</h2>
+      <ul>
+        <li>कायदेशीर किंवा व्यावसायिक गरजेनुसार या अटी व धोरणांमध्ये वेळोवेळी बदल करण्याचा अधिकार राहील; अद्ययावत आवृत्ती प्रकाशनापासून लागू होईल.</li>
+        <li>कोणत्याही तक्रारीसाठी किंवा सहाय्यासाठी <strong>support.krishnainfotech@gmail.com</strong> किंवा <strong>7620273910, 7709273910</strong> वर संपर्क साधावा (प्राथमिक प्रतिसाद साधारणपणे २४–४८ कामकाजी तासांत).</li>
+        <li>कोणत्याही विवादासाठी <strong>हिंगोली (महाराष्ट्र)</strong> येथील सक्षम न्यायालयांचे न्यायक्षेत्र लागू राहील.</li>
+      </ul>
+
+      <div class="en-box">
+        <strong>English Summary:</strong> <strong>KamSetu (kamsetu.online)</strong> is operated by <strong>Krishna Infotech (Proprietorship), Hingoli, Maharashtra</strong> as an information, discovery, and support platform—not a government or banking guarantor. Plan pricing (₹49 / ₹99 / ₹299) and any applicable facilitation fee (up to <strong>10%</strong> on completed bookings) are disclosed prior to checkout. Users must provide accurate information and avoid unlawful or abusive use. Refunds follow the Refund Policy. Disputes are subject to the jurisdiction of <strong>Hingoli, Maharashtra</strong>. Support: <strong>support.krishnainfotech@gmail.com</strong> | <strong>7620273910, 7709273910</strong>.
+      </div>
+
+      <div class="mr-note"><strong>मराठी सारांश:</strong> पारदर्शक दर, कायदेशीर वापर, गोपनीयता आणि हिंगोली न्यायक्षेत्र या अटींवर काम सेतू सेवा उपलब्ध राहतात.</div>
     </section>
   </main>
 
@@ -184,5 +227,33 @@
     <span>© Krishna Infotech (Proprietorship), Hingoli</span>
     <span>kamsetu.online • Support: support.krishnainfotech@gmail.com</span>
   </footer>
+
+  <script>
+    (function () {
+      const wrap = document.getElementById("tickerWrap");
+      const track = document.getElementById("tickerTrack");
+      if (!wrap || !track) return;
+
+      let paused = false;
+      let pos = 0;
+      const speed = 1.1;
+
+      wrap.addEventListener("mouseenter", () => { paused = true; });
+      wrap.addEventListener("mouseleave", () => { paused = false; });
+
+      function step() {
+        if (!paused) {
+          pos -= speed;
+          const halfWidth = track.scrollWidth / 2;
+          if (halfWidth > 0 && Math.abs(pos) >= halfWidth) {
+            pos = 0;
+          }
+          track.style.transform = `translate3d(${pos}px, 0, 0)`;
+        }
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    })();
+  </script>
 </body>
 </html>
