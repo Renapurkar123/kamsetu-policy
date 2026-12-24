@@ -37,6 +37,88 @@
       overflow-x: hidden;
     }
 
+    /* ===== Computer-Origin Zoom-In & Zoom-Out Welcome Overlay ===== */
+    .pc-welcome-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2500;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(2, 6, 23, 0.55);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .pc-welcome-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .pc-welcome-card {
+      width: min(560px, 94vw);
+      padding: 32px 28px;
+      border-radius: 26px;
+      text-align: center;
+      color: #f8fafc;
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(30, 58, 138, 0.92));
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      box-shadow: 0 30px 90px rgba(2, 6, 23, 0.85), 0 0 40px rgba(14, 165, 233, 0.28);
+      transform-origin: 50% 78%;
+      transform: translate3d(0, 140px, 0) scale(0.18) rotateX(18deg);
+      opacity: 0;
+    }
+    .pc-welcome-card.anim-enter {
+      animation: pcZoomIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .pc-welcome-card.anim-exit {
+      animation: pcZoomOut 0.7s cubic-bezier(0.7, 0, 0.84, 0) forwards;
+    }
+    @keyframes pcZoomIn {
+      0% { opacity: 0; transform: translate3d(0, 140px, 0) scale(0.18) rotateX(18deg); }
+      65% { opacity: 1; transform: translate3d(0, -8px, 0) scale(1.04) rotateX(0deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotateX(0deg); }
+    }
+    @keyframes pcZoomOut {
+      0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      100% { opacity: 0; transform: translate3d(0, 120px, 0) scale(0.2); }
+    }
+    .pc-monitor-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      margin-bottom: 14px;
+    }
+    .pc-welcome-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.35rem, 3vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+    .pc-welcome-sub {
+      margin: 0;
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      color: #bae6fd;
+      font-weight: 600;
+    }
+    .pc-welcome-actions { margin-top: 22px; }
+    .pc-btn-close {
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .pc-btn-close:hover { background: rgba(255, 255, 255, 0.22); }
+
     /* ===== JS-Driven Right-to-Left Ticker ===== */
     .ticker-wrap {
       background: linear-gradient(90deg, #2b1d04, var(--warn-bg), #2b1d04);
@@ -127,8 +209,7 @@
       overflow: hidden;
       border-radius: 26px;
       padding: 40px 36px;
-      background:
-        linear-gradient(145deg, rgba(19, 34, 61, 0.94), rgba(9, 17, 34, 0.96));
+      background: linear-gradient(145deg, rgba(19, 34, 61, 0.94), rgba(9, 17, 34, 0.96));
       border: 1px solid rgba(125, 211, 252, 0.28);
       box-shadow: var(--shadow);
     }
@@ -172,6 +253,7 @@
     .hero p { color: #cbd5e1; font-size: 1.02rem; max-width: 620px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
     .btn {
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -180,6 +262,7 @@
       font-size: 0.95rem;
       padding: 12px 22px;
       border-radius: 14px;
+      border: none;
       transition: 0.25s ease;
     }
     .btn-primary {
@@ -380,6 +463,18 @@
 </head>
 <body>
 
+  <!-- Computer-Origin Zoom-In & Zoom-Out Welcome Overlay -->
+  <div class="pc-welcome-backdrop" id="pcWelcomeBackdrop" aria-live="polite">
+    <div class="pc-welcome-card" id="pcWelcomeCard">
+      <div class="pc-monitor-pill">💻 Krishna Infotech • Hingoli</div>
+      <p class="pc-welcome-title">कृष्णा इन्फोटेकमध्ये आपले सहर्ष स्वागत आहे!</p>
+      <p class="pc-welcome-sub">काम सेतू संदर्भात आम्ही आपली काय मदत करू शकतो?</p>
+      <div class="pc-welcome-actions">
+        <button type="button" class="pc-btn-close" id="pcCloseBtn">बंद करा</button>
+      </div>
+    </div>
+  </div>
+
   <div class="ticker-wrap" id="tickerWrap">
     <div class="ticker-track" id="tickerTrack">
       <span class="ticker-item">काम सेतू (KamSetu) — कृष्णा इन्फोटेक (Proprietorship), हिंगोली • kamsetu.online</span>
@@ -421,6 +516,7 @@
       <div class="cta-row">
         <a class="btn btn-primary" href="pricing.html">प्लॅन्स व दर पहा →</a>
         <a class="btn btn-ghost" href="contact.html">संपर्क व तक्रार निवारण</a>
+        <button class="btn btn-ghost" type="button" id="replayWelcomeBtn">स्वागत संदेश पहा</button>
       </div>
     </div>
 
@@ -563,6 +659,46 @@
   </footer>
 
   <script>
+    // 0. Computer-Origin Zoom-In & Zoom-Out Welcome
+    (function () {
+      const backdrop = document.getElementById("pcWelcomeBackdrop");
+      const card = document.getElementById("pcWelcomeCard");
+      const closeBtn = document.getElementById("pcCloseBtn");
+      const replayBtn = document.getElementById("replayWelcomeBtn");
+      if (!backdrop || !card) return;
+
+      let hideTimer = null, cleanupTimer = null;
+
+      function hidePcWelcome() {
+        clearTimeout(hideTimer);
+        clearTimeout(cleanupTimer);
+        card.classList.remove("anim-enter");
+        card.classList.add("anim-exit");
+        cleanupTimer = setTimeout(() => {
+          backdrop.classList.remove("is-open");
+          card.classList.remove("anim-exit");
+        }, 720);
+      }
+
+      function showPcWelcome(durationMs = 4500) {
+        clearTimeout(hideTimer);
+        clearTimeout(cleanupTimer);
+        card.classList.remove("anim-exit", "anim-enter");
+        backdrop.classList.add("is-open");
+        void card.offsetWidth;
+        card.classList.add("anim-enter");
+        hideTimer = setTimeout(hidePcWelcome, durationMs);
+      }
+
+      closeBtn?.addEventListener("click", hidePcWelcome);
+      replayBtn?.addEventListener("click", () => showPcWelcome(4500));
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) hidePcWelcome();
+      });
+
+      window.addEventListener("DOMContentLoaded", () => showPcWelcome(4500));
+    })();
+
     // 1. JS-Driven Right-to-Left Ticker
     (function () {
       const wrap = document.getElementById("tickerWrap");
