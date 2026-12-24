@@ -25,31 +25,47 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.75;
+      overflow-x: hidden;
     }
     .ticker-wrap {
       background: var(--warn-bg);
       border-bottom: 1px solid var(--warn-border);
       overflow: hidden;
-      white-space: nowrap;
       padding: 8px 0;
       position: sticky;
       top: 0;
       z-index: 100;
+      width: 100%;
     }
     .ticker-track {
-      display: inline-flex;
+      display: flex;
+      align-items: center;
+      width: max-content;
       gap: 48px;
+      will-change: transform;
       animation: scrollRightToLeft 26s linear infinite;
+      transform: translate3d(0, 0, 0);
     }
     .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
-    .ticker-item { color: var(--warn-text); font-size: 13.5px; font-weight: 600; }
-    @keyframes scrollLeftToRight {
-      0% { transform: translateX(-50%); }
-      100% { transform: translateX(50%); }
+    .ticker-item {
+      color: var(--warn-text);
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @keyframes scrollRightToLeft {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track {
+        animation: scrollRightToLeft 26s linear infinite;
+      }
     }
     .topbar {
       position: sticky;
-      top: 37px;
+      top: 39px;
       z-index: 90;
       backdrop-filter: blur(10px);
       background: rgba(255, 255, 255, 0.95);
@@ -131,9 +147,12 @@
 <body>
   <div class="ticker-wrap">
     <div class="ticker-track">
-      <span class="ticker-item"> सूचना: काम सेतू (KamSetu) वरील सर्व पेमेंट्स KRISHNA INFOTECH (Proprietary) अंतर्गत सुरक्षित आहेत.</span>
-      <span class="ticker-item"> गोपनीयता: कार्ड तपशील किंवा UPI PIN आमच्या सर्व्हरवर साठवले जात नाहीत.</span>
-      <span class="ticker-item"> संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
+      <span class="ticker-item">सूचना: काम सेतू (KamSetu) वरील सर्व पेमेंट्स KRISHNA INFOTECH (Proprietary) अंतर्गत सुरक्षित आहेत.</span>
+      <span class="ticker-item">गोपनीयता: कार्ड तपशील किंवा UPI PIN आमच्या सर्व्हरवर साठवले जात नाहीत.</span>
+      <span class="ticker-item">संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
+      <span class="ticker-item">सूचना: काम सेतू (KamSetu) वरील सर्व पेमेंट्स KRISHNA INFOTECH (Proprietary) अंतर्गत सुरक्षित आहेत.</span>
+      <span class="ticker-item">गोपनीयता: कार्ड तपशील किंवा UPI PIN आमच्या सर्व्हरवर साठवले जात नाहीत.</span>
+      <span class="ticker-item">संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
     </div>
   </div>
 
@@ -171,7 +190,7 @@
       </ul>
 
       <h2>२. पेमेंट व सुरक्षा</h2>
-      <p>सर्व ऑनलाइन व्यवहार अधिकृत व PCI-DSS सुसंगत पेमेंट गेटवे (उदा. Cashfree) मार्फत पूर्ण होतात. तुमच्या कार्डचा तपशील किंवा UPI PIN काम सेतूच्या सर्व्हरवर साठवला जात नाही.</p>
+      <p>सर्व ऑनलाइन व्यवहार अधिकृत व PCI-DSS सुसंगत पेमेंट गेटवे (उदा. Cashfree व Easebuzz) मार्फत पूर्ण होतात. तुमच्या कार्डचा तपशील किंवा UPI PIN काम सेतूच्या सर्व्हरवर साठवला जात नाही.</p>
 
       <h2>३. माहितीचा वापर व जतन</h2>
       <p>सेवा पुरवठा, तक्रार निवारण आणि कायदेशीर अनुपालनापुरताच माहितीचा वापर होतो. डेटा हटवण्याची किंवा दुरुस्तीची विनंती <strong>support.krishnainfotech@gmail.com</strong> वर पाठवता येते.</p>
