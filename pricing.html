@@ -6,38 +6,37 @@
   <title>Pricing &amp; Plans — काम सेतू (KamSetu) | Krishna Infotech</title>
   <style>
     :root {
-      --bg: #070d1a;
-      --surface: #111d36;
+      --bg: #050a14;
+      --surface: #0d172a;
+      --surface-2: #13223d;
       --ink: #f8fafc;
       --muted: #94a3b8;
       --primary: #2563eb;
       --primary-2: #0ea5e9;
       --accent: #10b981;
-      --border: rgba(148, 163, 184, 0.2);
       --warn-bg: #1e1706;
       --warn-text: #fde68a;
-      --radius: 18px;
-      --shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
+      --border: rgba(148, 163, 184, 0.2);
+      --radius: 20px;
+      --shadow: 0 24px 70px rgba(2, 6, 23, 0.65);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
       background:
-        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.24), transparent 42%),
-        radial-gradient(circle at 88% 4%, rgba(14, 165, 233, 0.18), transparent 38%),
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.20), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12), transparent 48%),
         var(--bg);
       color: var(--ink);
-      line-height: 1.7;
+      line-height: 1.75;
       overflow-x: hidden;
     }
 
-    /* ===== Top Ticker (Right to Left) ===== */
+    /* ===== JS-Driven Right-to-Left Ticker ===== */
     .ticker-wrap {
       background: linear-gradient(90deg, #2b1d04, var(--warn-bg), #2b1d04);
       border-bottom: 1px solid rgba(245, 158, 11, 0.45);
@@ -48,21 +47,14 @@
       z-index: 1000;
       width: 100%;
     }
-
     .ticker-track {
       display: flex;
       align-items: center;
       width: max-content;
       gap: 54px;
       will-change: transform;
-      animation: scrollRightToLeft 28s linear infinite;
       transform: translate3d(0, 0, 0);
     }
-
-    .ticker-wrap:hover .ticker-track {
-      animation-play-state: paused;
-    }
-
     .ticker-item {
       color: var(--warn-text);
       font-size: 0.9rem;
@@ -71,33 +63,17 @@
       flex-shrink: 0;
     }
 
-    @keyframes scrollRightToLeft {
-      0% {
-        transform: translate3d(0, 0, 0);
-      }
-      100% {
-        transform: translate3d(-50%, 0, 0);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .ticker-track {
-        animation: scrollRightToLeft 28s linear infinite;
-      }
-    }
-
-    /* ===== Header & Navbar ===== */
+    /* ===== Navbar ===== */
     header.topbar {
       position: sticky;
-      top: 42px;
+      top: 41px;
       z-index: 950;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 13, 26, 0.84);
+      backdrop-filter: blur(16px);
+      background: rgba(5, 10, 20, 0.85);
       border-bottom: 1px solid var(--border);
     }
-
     .topbar-inner {
-      max-width: 1140px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
@@ -106,49 +82,19 @@
       justify-content: space-between;
       gap: 14px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--ink);
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
     .logo-frame {
       background: #fff;
       padding: 5px 8px;
       border-radius: 12px;
       display: inline-flex;
       align-items: center;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.25);
     }
-
-    .brand-logo-img {
-      height: 34px;
-      width: auto;
-      object-fit: contain;
-    }
-
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      display: block;
-      line-height: 1.15;
-    }
-
-    .brand-tag {
-      font-size: 0.75rem;
-      color: #7dd3fc;
-      font-weight: 600;
-      display: block;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .brand-logo-img { height: 34px; width: auto; object-fit: contain; }
+    .brand-title { font-size: 1.18rem; font-weight: 800; display: block; line-height: 1.15; }
+    .brand-tag { font-size: 0.75rem; color: #7dd3fc; font-weight: 600; display: block; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; }
     nav a {
       text-decoration: none;
       color: var(--muted);
@@ -159,114 +105,229 @@
       border: 1px solid transparent;
       transition: 0.25s ease;
     }
-
-    nav a:hover,
-    nav a.active {
+    nav a:hover, nav a.active {
       color: #fff;
-      background: rgba(37, 99, 235, 0.26);
+      background: rgba(37, 99, 235, 0.28);
       border-color: rgba(125, 211, 252, 0.45);
     }
 
-    /* ===== Main Content ===== */
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 48px 20px;
-    }
-
+    /* ===== Hero Header ===== */
+    .container { max-width: 1180px; margin: 0 auto; padding: 44px 20px 20px; }
     .page-head {
+      position: relative;
+      overflow: hidden;
       text-align: center;
+      padding: 40px 28px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(19, 34, 61, 0.94), rgba(9, 17, 34, 0.97));
+      border: 1px solid rgba(125, 211, 252, 0.26);
+      box-shadow: var(--shadow);
       margin-bottom: 36px;
     }
-
+    .page-head::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      left: -80px;
+      bottom: -110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.22), transparent 70%);
+      pointer-events: none;
+      animation: floatGlow 6s ease-in-out infinite;
+    }
+    @keyframes floatGlow {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-14px) scale(1.08); }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
     .page-head h1 {
-      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff, #bae6fd 55%, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .page-head p { color: #cbd5e1; max-width: 740px; margin: 0 auto; font-size: 1rem; }
+
+    /* ===== Pricing Cards ===== */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+    .card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(19, 34, 61, 0.94), rgba(11, 20, 39, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px 26px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(56, 189, 248, 0.6);
+      box-shadow: 0 30px 80px rgba(2, 6, 23, 0.8);
+    }
+    .card.featured {
+      border-color: rgba(16, 185, 129, 0.65);
+      box-shadow: 0 24px 70px rgba(16, 185, 129, 0.14);
+    }
+    .plan-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
       margin-bottom: 10px;
     }
-
-    .page-head p {
-      color: #cbd5e1;
-      max-width: 680px;
-      margin: 0 auto;
+    .card.featured .plan-pill {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+    .card h3 { font-size: 1.3rem; color: #fff; }
+    .card-sub { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .price { font-size: 2.7rem; font-weight: 900; color: #34d399; margin: 14px 0 6px; line-height: 1.1; }
+    .price span { font-size: 0.95rem; color: var(--muted); font-weight: 600; }
+    ul.features { list-style: none; margin: 8px 0 0; display: grid; gap: 10px; color: #e2e8f0; font-size: 0.95rem; }
+    ul.features li::before { content: "✔ "; color: #34d399; font-weight: 800; }
+    .card-cta {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      transition: 0.25s ease;
+    }
+    .card.featured .card-cta, .card-cta:hover {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      border-color: transparent;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 22px;
-    }
-
-    .card {
-      background: linear-gradient(180deg, rgba(20, 33, 61, 0.92), rgba(13, 22, 42, 0.96));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
+    /* ===== Interactive Fee Calculator ===== */
+    .calc-box {
+      margin-top: 44px;
+      padding: 30px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(19, 34, 61, 0.92), rgba(10, 18, 36, 0.97));
+      border: 1px solid rgba(56, 189, 248, 0.32);
       box-shadow: var(--shadow);
-      transition: transform 0.25s ease, border-color 0.25s ease;
     }
-
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(56, 189, 248, 0.55);
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      margin-top: 18px;
     }
-
-    .card.featured {
-      border-color: rgba(16, 185, 129, 0.6);
+    .controls { display: grid; gap: 16px; }
+    label.field-label { display: block; font-size: 0.92rem; color: #cbd5e1; font-weight: 600; margin-bottom: 6px; }
+    select, input[type="range"] { width: 100%; }
+    select {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #071022;
+      color: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
     }
-
-    .price {
-      font-size: 2.5rem;
+    .summary-box {
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(5, 10, 20, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      display: grid;
+      gap: 10px;
+    }
+    .sum-row { display: flex; justify-content: space-between; font-size: 0.95rem; color: #cbd5e1; }
+    .sum-row.total {
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      font-size: 1.2rem;
       font-weight: 800;
       color: #34d399;
-      margin: 12px 0;
     }
 
-    .price span {
-      font-size: 0.95rem;
-      color: var(--muted);
-      font-weight: 500;
+    /* ===== Comparison Table ===== */
+    .table-wrap {
+      margin-top: 44px;
+      border-radius: 22px;
+      overflow-x: auto;
+      background: rgba(13, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
+    table { width: 100%; border-collapse: collapse; min-width: 640px; }
+    th, td { padding: 16px 18px; text-align: left; border-bottom: 1px solid rgba(148, 163, 184, 0.14); font-size: 0.94rem; }
+    th { background: rgba(37, 99, 235, 0.18); color: #fff; font-weight: 700; }
+    td { color: #cbd5e1; }
+    tr:last-child td { border-bottom: none; }
 
-    ul {
-      list-style: none;
-      margin: 16px 0 0;
-      display: grid;
-      gap: 8px;
-      color: #cbd5e1;
-      font-size: 0.95rem;
-    }
-
-    ul li::before {
-      content: "✔ ";
-      color: #34d399;
-      font-weight: 700;
-    }
-
+    /* ===== Note & FAQ ===== */
     .note-box {
       margin-top: 32px;
-      padding: 20px 24px;
-      background: rgba(37, 99, 235, 0.12);
+      padding: 22px 26px;
+      background: rgba(37, 99, 235, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 14px;
+      border-radius: 16px;
       color: #e2e8f0;
     }
+    .faq-grid { margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .faq-card {
+      padding: 22px;
+      border-radius: 18px;
+      background: rgba(13, 23, 42, 0.85);
+      border: 1px solid var(--border);
+    }
+    .faq-card h4 { color: #7dd3fc; margin-bottom: 8px; font-size: 1.02rem; }
+    .faq-card p { color: #cbd5e1; font-size: 0.92rem; }
+
+    /* ===== Scroll Reveal ===== */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* ===== Footer ===== */
     footer {
-      margin-top: 56px;
+      margin-top: 64px;
       border-top: 1px solid var(--border);
-      background: rgba(6, 11, 22, 0.95);
-      padding: 28px 20px;
+      background: rgba(4, 8, 17, 0.96);
+      padding: 34px 20px;
       text-align: center;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
+    }
+    footer a { color: #7dd3fc; text-decoration: none; margin: 0 8px; }
+
+    @media (max-width: 900px) {
+      .calc-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <div class="ticker-wrap">
-    <div class="ticker-track">
+  <div class="ticker-wrap" id="tickerWrap">
+    <div class="ticker-track" id="tickerTrack">
       <span class="ticker-item">पारदर्शकता: प्लॅन दर ₹49 / ₹99 / ₹299 व कमाल 10% सुविधा शुल्क (लागू असल्यास) पेमेंटपूर्वी स्पष्ट दाखवले जाते.</span>
       <span class="ticker-item">संस्था: Krishna Infotech (Proprietorship), हिंगोली • kamsetu.online</span>
       <span class="ticker-item">संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
@@ -297,16 +358,230 @@
   </header>
 
   <main class="container">
-    <div class="page-head">
+    <div class="page-head reveal">
+      <div class="badge">✔ Upfront Pricing • कोणतेही छुपे शुल्क नाही</div>
       <h1>Plans &amp; Service Commission (प्लॅन्स व दर)</h1>
-      <p>काम सेतू (KamSetu) वरील सर्व प्लॅनचे दर पेमेंटपूर्वी स्पष्ट दाखवले जातात.</p>
+      <p>
+        काम सेतू (KamSetu) वरील सर्व प्लॅनचे दर आणि लागू असल्यास कमाल <strong>10%</strong> सुविधा शुल्क पेमेंटपूर्वी स्पष्ट दाखवले जाते. सर्व व्यवहार <strong>Krishna Infotech (Proprietorship)</strong> अंतर्गत सुरक्षित पेमेंट गेटवेद्वारे होतात.
+      </p>
     </div>
 
-    <div class="grid-3">
+    <div class="grid-3 reveal">
       <div class="card">
-        <h3>Starter Access Plan</h3>
-        <div class="price">₹49 <span>/ प्लॅन</span></div>
-        <ul>
-          <li>प्राथमिक प्लॅटफॉर्म प्रवेश</li>
-          <li>मूलभूत सेवा शोध व माहिती</li>
-          <li>ऑनलाइन पावती व सपोर्ट</li>
+        <div>
+          <span class="plan-pill">सुरुवातीसाठी</span>
+          <h3>Starter Access Plan</h3>
+          <p class="card-sub">नवीन वापरकर्ते व प्राथमिक शोध</p>
+          <div class="price">₹49 <span>/ प्लॅन</span></div>
+          <ul class="features">
+            <li>प्राथमिक प्लॅटफॉर्म प्रवेश</li>
+            <li>मूलभूत सेवा शोध व माहिती</li>
+            <li>ऑनलाइन पावती व Reference ID</li>
+            <li>ईमेल व हेल्पलाइन सपोर्ट</li>
+          </ul>
+        </div>
+        <a class="card-cta" href="contact.html">Starter साठी चौकशी करा</a>
+      </div>
+
+      <div class="card featured">
+        <div>
+          <span class="plan-pill">सर्वाधिक लोकप्रिय</span>
+          <h3>Standard Access Plan</h3>
+          <p class="card-sub">नियमित सेवा व विस्तारित माहिती</p>
+          <div class="price">₹99 <span>/ प्लॅन</span></div>
+          <ul class="features">
+            <li>विस्तारित सेवा शोध प्रवेश</li>
+            <li>नियमित ग्राहक सहाय्य (24–48 तास)</li>
+            <li>पारदर्शक व्यवहार तपशील</li>
+            <li>पात्र परतावा संरक्षण नियम</li>
+          </ul>
+        </div>
+        <a class="card-cta" href="contact.html">Standard साठी चौकशी करा</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="plan-pill">दीर्घकालीन वापर</span>
+          <h3>Extended Access Plan</h3>
+          <p class="card-sub">प्राधान्य फॉलो-अप व दीर्घकालीन प्रवेश</p>
+          <div class="price">₹299 <span>/ प्लॅन</span></div>
+          <ul class="features">
+            <li>दीर्घकालीन प्लॅटफॉर्म प्रवेश</li>
+            <li>प्राधान्य सपोर्ट व फॉलो-अप</li>
+            <li>संपूर्ण व्यवहार इतिहास व पावती</li>
+            <li>पात्र परतावा संरक्षण नियम</li>
+          </ul>
+        </div>
+        <a class="card-cta" href="contact.html">Extended साठी चौकशी करा</a>
+      </div>
+    </div>
+
+    <!-- Interactive Fee Calculator -->
+    <section class="calc-box reveal">
+      <h2 style="font-size: 1.5rem; margin-bottom: 6px;">सुविधा शुल्क अंदाज कॅल्क्युलेटर (Facilitation Fee Preview)</h2>
+      <p style="color: var(--muted); font-size: 0.94rem;">
+        लागू पूर्ण झालेल्या बुकिंगवर कमाल <strong>10%</strong> पर्यंत सुविधा शुल्क कसे मोजले जाते ते तपासा.
+      </p>
+      <div class="calc-grid">
+        <div class="controls">
+          <div>
+            <label class="field-label" for="planSelect">प्लॅन निवडा</label>
+            <select id="planSelect">
+              <option value="49">Starter Access Plan — ₹49</option>
+              <option value="99" selected>Standard Access Plan — ₹99</option>
+              <option value="299">Extended Access Plan — ₹299</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="feeRange">लागू सुविधा शुल्क दर: <strong id="feeRateLabel">0%</strong> (कमाल 10%)</label>
+            <input id="feeRange" type="range" min="0" max="10" step="1" value="0" />
+          </div>
+        </div>
+        <div class="summary-box">
+          <div class="sum-row"><span>मूळ प्लॅन दर</span><strong id="baseAmt">₹99.00</strong></div>
+          <div class="sum-row"><span>अंदाजित सुविधा शुल्क</span><strong id="feeAmt">₹0.00</strong></div>
+          <div class="sum-row total"><span>अंदाजित एकूण रक्कम</span><span id="totalAmt">₹99.00</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>तपशील</th>
+            <th>Starter (₹49)</th>
+            <th>Standard (₹99)</th>
+            <th>Extended (₹299)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>सेवा शोध प्रवेश</td>
+            <td>मूलभूत</td>
+            <td>विस्तारित</td>
+            <td>पूर्ण व प्राधान्य</td>
+          </tr>
+          <tr>
+            <td>ग्राहक सहाय्य</td>
+            <td>मानक</td>
+            <td>नियमित</td>
+            <td>प्राधान्य फॉलो-अप</td>
+          </tr>
+          <tr>
+            <td>ऑनलाइन पावती</td>
+            <td>उपलब्ध</td>
+            <td>उपलब्ध</td>
+            <td>उपलब्ध</td>
+          </tr>
+          <tr>
+            <td>परतावा नियम</td>
+            <td><a href="refund.html" style="color:#7dd3fc;">Refund Policy नुसार</a></td>
+            <td><a href="refund.html" style="color:#7dd3fc;">Refund Policy नुसार</a></td>
+            <td><a href="refund.html" style="color:#7dd3fc;">Refund Policy नुसार</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="note-box reveal">
+      <strong>सुविधा शुल्क व कर सूचना:</strong> लागू पूर्ण झालेल्या बुकिंगवर कमाल <strong>10%</strong> सुविधा शुल्क आकारले जाऊ शकते, जे चेकआउटपूर्वी स्पष्टपणे दाखवले जाते. आमची संस्था <strong>Krishna Infotech (Proprietorship)</strong> असून वार्षिक उलाढाल करपात्र GST मर्यादेखाली असल्यास संबंधित घोषणा लागू राहते.
+    </div>
+
+    <section class="faq-grid reveal">
+      <div class="faq-card">
+        <h4>पेमेंट अयशस्वी झाल्यास काय होते?</h4>
+        <p>रक्कम कापली गेली नसेल तर व्यवहार रद्द मानला जातो. दुबार कपात झाल्यास <a href="refund.html" style="color:#7dd3fc;">Refund Policy</a> नुसार मूळ खात्यात परतावा प्रक्रिया होते.</p>
+      </div>
+      <div class="faq-card">
+        <h4>सरकारी किंवा बँकिंग हमी मिळते का?</h4>
+        <p>नाही. काम सेतू हे केवळ माहिती, शोध व ग्राहक सहाय्य माध्यम आहे; कोणतीही थेट सरकारी मंजुरी किंवा बँकिंग हमी दिली जात नाही.</p>
+      </div>
+      <div class="faq-card">
+        <h4>सपोर्ट संपर्क कुठे करायचा?</h4>
+        <p>ईमेल: <strong>support.krishnainfotech@gmail.com</strong> तसेच फोन: <strong>7620273910, 7709273910</strong>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="refund.html">Refund</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p style="margin-top: 10px;">© Krishna Infotech (Proprietorship), Hingoli • kamsetu.online • support.krishnainfotech@gmail.com</p>
+  </footer>
+
+  <script>
+    // 1. JS-Driven Right-to-Left Ticker
+    (function () {
+      const wrap = document.getElementById("tickerWrap");
+      const track = document.getElementById("tickerTrack");
+      if (!wrap || !track) return;
+      let paused = false, pos = 0;
+      const speed = 1.15;
+      wrap.addEventListener("mouseenter", () => { paused = true; });
+      wrap.addEventListener("mouseleave", () => { paused = false; });
+      function step() {
+        if (!paused) {
+          pos -= speed;
+          const half = track.scrollWidth / 2;
+          if (half > 0 && Math.abs(pos) >= half) pos = 0;
+          track.style.transform = `translate3d(${pos}px, 0, 0)`;
+        }
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    })();
+
+    // 2. Interactive Facilitation Fee Calculator
+    (function () {
+      const planSelect = document.getElementById("planSelect");
+      const feeRange = document.getElementById("feeRange");
+      const feeRateLabel = document.getElementById("feeRateLabel");
+      const baseAmt = document.getElementById("baseAmt");
+      const feeAmt = document.getElementById("feeAmt");
+      const totalAmt = document.getElementById("totalAmt");
+      if (!planSelect || !feeRange) return;
+
+      function updateCalc() {
+        const base = Number(planSelect.value) || 0;
+        const rate = Number(feeRange.value) || 0;
+        const fee = (base * rate) / 100;
+        const total = base + fee;
+
+        feeRateLabel.textContent = `${rate}%`;
+        baseAmt.textContent = `₹${base.toFixed(2)}`;
+        feeAmt.textContent = `₹${fee.toFixed(2)}`;
+        totalAmt.textContent = `₹${total.toFixed(2)}`;
+      }
+      planSelect.addEventListener("change", updateCalc);
+      feeRange.addEventListener("input", updateCalc);
+      updateCalc();
+    })();
+
+    // 3. Scroll Reveal
+    (function () {
+      const els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach((el) => io.observe(el));
+    })();
+  </script>
+</body>
+</html>
