@@ -43,17 +43,19 @@
     .ticker-track {
       display: inline-flex;
       gap: 54px;
+      width: max-content;
       animation: scrollRightToLeft 28s linear infinite;
+      will-change: transform;
     }
     .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
     .ticker-item { color: var(--warn-text); font-size: 0.9rem; font-weight: 600; }
-    @keyframes scrollLeftToRight {
-      0% { transform: translateX(-55%); }
-      100% { transform: translateX(55%); }
+    @keyframes scrollRightToLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
     }
     header.topbar {
       position: sticky;
-      top: 39px;
+      top: 41px;
       z-index: 950;
       backdrop-filter: blur(14px);
       background: rgba(7, 13, 26, 0.84);
@@ -131,9 +133,12 @@
 <body>
   <div class="ticker-wrap">
     <div class="ticker-track">
-      <span class="ticker-item"> पारदर्शकता: प्लॅन दर ₹49 / ₹99 / ₹299 व कमाल 10% सुविधा शुल्क (लागू असल्यास) पेमेंटपूर्वी स्पष्ट दाखवले जाते.</span>
-      <span class="ticker-item"> संस्था: Krishna Infotech (Proprietorship), हिंगोली • kamsetu.online</span>
-      <span class="ticker-item"> संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
+      <span class="ticker-item">पारदर्शकता: प्लॅन दर ₹49 / ₹99 / ₹299 व कमाल 10% सुविधा शुल्क (लागू असल्यास) पेमेंटपूर्वी स्पष्ट दाखवले जाते.</span>
+      <span class="ticker-item">संस्था: Krishna Infotech (Proprietorship), हिंगोली • kamsetu.online</span>
+      <span class="ticker-item">संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
+      <span class="ticker-item">पारदर्शकता: प्लॅन दर ₹49 / ₹99 / ₹299 व कमाल 10% सुविधा शुल्क (लागू असल्यास) पेमेंटपूर्वी स्पष्ट दाखवले जाते.</span>
+      <span class="ticker-item">संस्था: Krishna Infotech (Proprietorship), हिंगोली • kamsetu.online</span>
+      <span class="ticker-item">संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
     </div>
   </div>
 
@@ -196,12 +201,4 @@
     </div>
 
     <div class="note-box">
-      <strong>सुविधा शुल्क (Facilitation Fee):</strong> लागू पूर्ण झालेल्या बुकिंगवर कमाल <strong>10%</strong> सुविधा शुल्क आकारले जाऊ शकते, जे चेकआउटपूर्वी स्पष्टपणे दाखवले जाते.
-    </div>
-  </main>
-
-  <footer>
-    © Krishna Infotech (Proprietorship), Hingoli • kamsetu.online • support.krishnainfotech@gmail.com
-  </footer>
-</body>
-</html>
+      <strong>सुविधा शुल्क (Facilitation Fee):</strong> लागू पूर्ण झालेल्या बुकिंगवर कमाल <strong>10%</strong> सुविधा शुल्क आकारले जाऊ शकते, जे चेकआउटपूर्वी स्पष्टपणे दाखवले
