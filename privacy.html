@@ -43,25 +43,14 @@
       width: max-content;
       gap: 48px;
       will-change: transform;
-      animation: scrollRightToLeft 26s linear infinite;
       transform: translate3d(0, 0, 0);
     }
-    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
     .ticker-item {
       color: var(--warn-text);
       font-size: 13.5px;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
-    }
-    @keyframes scrollRightToLeft {
-      0% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(-50%, 0, 0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .ticker-track {
-        animation: scrollRightToLeft 26s linear infinite;
-      }
     }
     .topbar {
       position: sticky;
@@ -111,11 +100,6 @@
       border-radius: 16px;
       padding: 28px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-      animation: fadeUp 0.45s ease both;
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
     }
     h2 { color: var(--primary-dark); font-size: 20px; margin: 22px 0 8px; }
     h2:first-child { margin-top: 0; }
@@ -145,8 +129,8 @@
   </style>
 </head>
 <body>
-  <div class="ticker-wrap">
-    <div class="ticker-track">
+  <div class="ticker-wrap" id="tickerWrap">
+    <div class="ticker-track" id="tickerTrack">
       <span class="ticker-item">सूचना: काम सेतू (KamSetu) वरील सर्व पेमेंट्स KRISHNA INFOTECH (Proprietary) अंतर्गत सुरक्षित आहेत.</span>
       <span class="ticker-item">गोपनीयता: कार्ड तपशील किंवा UPI PIN आमच्या सर्व्हरवर साठवले जात नाहीत.</span>
       <span class="ticker-item">संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
@@ -203,5 +187,33 @@
     <span>© Krishna Infotech (Proprietorship), Hingoli</span>
     <span>kamsetu.online • Support: support.krishnainfotech@gmail.com</span>
   </footer>
+
+  <script>
+    (function () {
+      const wrap = document.getElementById("tickerWrap");
+      const track = document.getElementById("tickerTrack");
+      if (!wrap || !track) return;
+
+      let paused = false;
+      let pos = 0;
+      const speed = 1.1; // पिक्सेल प्रति फ्रेम (वेग हवा असल्यास वाढवा/कमी करा)
+
+      wrap.addEventListener("mouseenter", () => { paused = true; });
+      wrap.addEventListener("mouseleave", () => { paused = false; });
+
+      function step() {
+        if (!paused) {
+          pos -= speed;
+          const halfWidth = track.scrollWidth / 2;
+          if (halfWidth > 0 && Math.abs(pos) >= halfWidth) {
+            pos = 0;
+          }
+          track.style.transform = `translate3d(${pos}px, 0, 0)`;
+        }
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    })();
+  </script>
 </body>
 </html>
