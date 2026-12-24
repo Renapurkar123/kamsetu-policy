@@ -6,154 +6,288 @@
   <title>Terms &amp; Conditions — काम सेतू (KamSetu) | Krishna Infotech</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --primary: #0f4c81;
-      --primary-dark: #093256;
-      --accent: #0ea5e9;
-      --border: #e2e8f0;
-      --warn-bg: #fef3c7;
-      --warn-border: #f59e0b;
-      --warn-text: #78350f;
+      --bg: #050a14;
+      --surface: #0d172a;
+      --surface-2: #13223d;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-2: #0ea5e9;
+      --accent: #10b981;
+      --warn-bg: #1e1706;
+      --warn-text: #fde68a;
+      --border: rgba(148, 163, 184, 0.2);
+      --radius: 20px;
+      --shadow: 0 24px 70px rgba(2, 6, 23, 0.65);
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      margin: 0;
       font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.20), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12), transparent 48%),
+        var(--bg);
       color: var(--ink);
       line-height: 1.8;
       overflow-x: hidden;
     }
+
+    /* ===== JS-Driven Right-to-Left Ticker ===== */
     .ticker-wrap {
-      background: var(--warn-bg);
-      border-bottom: 1px solid var(--warn-border);
+      background: linear-gradient(90deg, #2b1d04, var(--warn-bg), #2b1d04);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.45);
       overflow: hidden;
-      padding: 8px 0;
+      padding: 9px 0;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 1000;
       width: 100%;
     }
     .ticker-track {
       display: flex;
       align-items: center;
       width: max-content;
-      gap: 48px;
+      gap: 54px;
       will-change: transform;
       transform: translate3d(0, 0, 0);
     }
     .ticker-item {
       color: var(--warn-text);
-      font-size: 13.5px;
+      font-size: 0.9rem;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .topbar {
+
+    /* ===== Navbar ===== */
+    header.topbar {
       position: sticky;
-      top: 39px;
-      z-index: 90;
-      backdrop-filter: blur(10px);
-      background: rgba(255, 255, 255, 0.95);
+      top: 41px;
+      z-index: 950;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 10, 20, 0.85);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1040px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 10px 20px;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .brand-logo-img { height: 42px; width: auto; object-fit: contain; }
-    .brand-title { font-weight: 700; font-size: 19px; color: var(--primary-dark); line-height: 1.2; display: block; }
-    .brand-tag { font-size: 11px; color: var(--accent); font-weight: 600; display: block; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .logo-frame {
+      background: #fff;
+      padding: 5px 8px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.25);
+    }
+    .brand-logo-img { height: 34px; width: auto; object-fit: contain; }
+    .brand-title { font-size: 1.18rem; font-weight: 800; display: block; line-height: 1.15; }
+    .brand-tag { font-size: 0.75rem; color: #7dd3fc; font-weight: 600; display: block; }
     nav { display: flex; flex-wrap: wrap; gap: 6px; }
     nav a {
       text-decoration: none;
       color: var(--muted);
-      font-size: 13.5px;
+      font-size: 0.9rem;
       font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.25s ease;
+    }
+    nav a:hover, nav a.active {
+      color: #fff;
+      background: rgba(37, 99, 235, 0.28);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+
+    /* ===== Hero ===== */
+    .container { max-width: 1180px; margin: 0 auto; padding: 44px 20px 24px; }
+    .page-head {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 42px 28px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(19, 34, 61, 0.94), rgba(9, 17, 34, 0.97));
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+    .page-head::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      right: -90px;
+      top: -110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25), transparent 70%);
+      pointer-events: none;
+      animation: pulseGlow 5.5s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      transition: all 0.2s ease;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
-    nav a:hover, nav a.active { background: var(--primary); color: #fff; }
-    .hero {
-      background: linear-gradient(135deg, #093256 0%, #0f4c81 55%, #0369a1 100%);
-      color: #fff;
-      padding: 40px 20px;
-      text-align: center;
+    .page-head h1 {
+      font-size: clamp(1.85rem, 3.7vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff, #bae6fd 55%, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 34px); }
-    .hero p { margin: 0 auto; max-width: 740px; color: #e2e8f0; }
-    main { max-width: 1040px; margin: 28px auto 48px; padding: 0 20px; }
-    .card {
-      background: var(--surface);
+    .page-head p { color: #cbd5e1; max-width: 760px; margin: 0 auto; font-size: 1rem; }
+
+    /* ===== Highlights Strip ===== */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .hl-card {
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(13, 23, 42, 0.88);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 30px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    h2 { color: var(--primary-dark); font-size: 20px; margin: 26px 0 10px; }
+    .hl-card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.5); }
+    .hl-card strong { display: block; color: #38bdf8; font-size: 1.03rem; margin-bottom: 4px; }
+    .hl-card span { color: var(--muted); font-size: 0.9rem; }
+
+    /* ===== Main Card ===== */
+    .card {
+      background: linear-gradient(180deg, rgba(19, 34, 61, 0.92), rgba(10, 18, 36, 0.97));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 30px;
+      box-shadow: var(--shadow);
+    }
+    h2 {
+      color: #7dd3fc;
+      font-size: 1.28rem;
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
     h2:first-child { margin-top: 0; }
-    p { margin: 0 0 12px; color: var(--ink); }
-    ul { padding-left: 22px; color: var(--muted); margin: 0 0 14px; }
-    li { margin-bottom: 8px; }
+    p { color: #e2e8f0; margin-bottom: 12px; }
+    ul { padding-left: 22px; color: #cbd5e1; margin-bottom: 14px; display: grid; gap: 8px; }
+    a.inline-link { color: #7dd3fc; text-decoration: none; font-weight: 600; }
+    a.inline-link:hover { text-decoration: underline; }
+
+    /* ===== Interactive Clause Switcher ===== */
+    .clause-box {
+      margin-top: 28px;
+      padding: 24px;
+      border-radius: 18px;
+      background: rgba(5, 10, 20, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .clause-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 16px; }
+    .clause-tab {
+      cursor: pointer;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.22s ease;
+    }
+    .clause-tab.active, .clause-tab:hover {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      border-color: transparent;
+    }
+    .clause-panel {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(19, 34, 61, 0.62);
+      color: #f1f5f9;
+      font-size: 0.95rem;
+    }
+
     .en-box {
       margin-top: 24px;
-      padding: 18px 20px;
-      border-radius: 12px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      color: #1e293b;
-      font-size: 14.5px;
+      padding: 18px 22px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #cbd5e1;
+      font-size: 0.93rem;
     }
     .mr-note {
       margin-top: 18px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #f0f7ff;
-      border-left: 4px solid var(--primary);
-      color: #1e293b;
-      font-size: 14.5px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.12);
+      border-left: 4px solid var(--accent);
+      color: #ecfdf5;
+      font-size: 0.96rem;
     }
+
+    /* ===== Scroll Reveal ===== */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== Footer ===== */
     footer {
-      max-width: 1040px;
-      margin: 0 auto 40px;
-      padding: 20px;
+      margin-top: 64px;
       border-top: 1px solid var(--border);
+      background: rgba(4, 8, 17, 0.96);
+      padding: 34px 20px;
+      text-align: center;
       color: var(--muted);
-      font-size: 13.5px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
+      font-size: 0.9rem;
     }
+    footer a { color: #7dd3fc; text-decoration: none; margin: 0 8px; }
   </style>
 </head>
 <body>
+
   <div class="ticker-wrap" id="tickerWrap">
     <div class="ticker-track" id="tickerTrack">
       <span class="ticker-item">वापराच्या अटी: kamsetu.online वरील सेवा KRISHNA INFOTECH (Proprietorship), हिंगोली द्वारे संचलित.</span>
-      <span class="ticker-item">प्लॅन्स: ₹49 / ₹99 / ₹299 • लागू असल्यास कमाल 10% सुविधा शुल्क पेमेंटपूर्वी स्पष्ट.</span>
+      <span class="ticker-item">प्लॅन्स: ₹49 / ₹99 / ₹299 • लागू असल्यास कमाल 10% सुविधा शुल्क चेकआउटपूर्वी स्पष्ट.</span>
       <span class="ticker-item">संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
       <span class="ticker-item">वापराच्या अटी: kamsetu.online वरील सेवा KRISHNA INFOTECH (Proprietorship), हिंगोली द्वारे संचलित.</span>
-      <span class="ticker-item">प्लॅन्स: ₹49 / ₹99 / ₹299 • लागू असल्यास कमाल 10% सुविधा शुल्क पेमेंटपूर्वी स्पष्ट.</span>
+      <span class="ticker-item">प्लॅन्स: ₹49 / ₹99 / ₹299 • लागू असल्यास कमाल 10% सुविधा शुल्क चेकआउटपूर्वी स्पष्ट.</span>
       <span class="ticker-item">संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
     </div>
   </div>
 
-  <div class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">
-        <img class="brand-logo-img" src="logo.png" alt="काम सेतू">
+        <span class="logo-frame"><img class="brand-logo-img" src="logo.png" alt="काम सेतू"></span>
         <div>
           <span class="brand-title">काम सेतू</span>
           <span class="brand-tag">रोजगार युक्त महाराष्ट्र</span>
@@ -168,28 +302,52 @@
         <a href="contact.html">Contact</a>
       </nav>
     </div>
-  </div>
-
-  <header class="hero">
-    <h1>Terms &amp; Conditions (वापराच्या अटी व शर्ती)</h1>
-    <p>kamsetu.online व KamSetu प्लॅटफॉर्म वापरण्यापूर्वी सर्व अटी व शर्ती काळजीपूर्वक वाचा.</p>
   </header>
 
-  <main>
-    <section class="card">
+  <main class="container">
+    <div class="page-head reveal">
+      <div class="badge">✔ Legal &amp; Compliance • Hingoli Jurisdiction</div>
+      <h1>Terms &amp; Conditions (वापराच्या अटी व शर्ती)</h1>
+      <p>
+        <strong>kamsetu.online</strong> व <strong>KamSetu</strong> प्लॅटफॉर्म वापरण्यापूर्वी सर्व अटी व शर्ती काळजीपूर्वक वाचा.
+      </p>
+    </div>
+
+    <div class="highlights-grid reveal">
+      <div class="hl-card">
+        <strong>प्लॅटफॉर्म भूमिका</strong>
+        <span>माहिती, शोध व सहाय्य माध्यम; सरकारी/बँकिंग हमी नाही.</span>
+      </div>
+      <div class="hl-card">
+        <strong>पारदर्शक शुल्क</strong>
+        <span>₹49 / ₹99 / ₹299 प्लॅन्स व कमाल 10% सुविधा शुल्क स्पष्ट.</span>
+      </div>
+      <div class="hl-card">
+        <strong>कायदेशीर वापर</strong>
+        <span>सत्य माहिती बंधनकारक; स्पॅम व गैरवापरास मनाई.</span>
+      </div>
+      <div class="hl-card">
+        <strong>न्यायक्षेत्र</strong>
+        <span>सर्व विवादांसाठी हिंगोली (महाराष्ट्र) कार्यक्षेत्र.</span>
+      </div>
+    </div>
+
+    <section class="card reveal">
       <h2>१. संस्थेची ओळख व प्लॅटफॉर्मची भूमिका</h2>
-      <p><strong>KamSetu (काम सेतू — kamsetu.online)</strong> हे <strong>KRISHNA INFOTECH (Proprietorship)</strong>, शिवाजी नगर, हिंगोली (महाराष्ट्र) द्वारे संचलित डिजिटल माहिती, शोध व सेवा जोडणी माध्यम आहे.</p>
+      <p>
+        <strong>KamSetu (काम सेतू — kamsetu.online)</strong> हे <strong>KRISHNA INFOTECH (Proprietorship)</strong>, शिवाजी नगर, हिंगोली (महाराष्ट्र) द्वारे संचलित डिजिटल माहिती, शोध व सेवा जोडणी माध्यम आहे.
+      </p>
       <ul>
         <li>हे प्लॅटफॉर्म केवळ माहिती, शोध आणि ग्राहक सहाय्य (Support) पुरते मर्यादित आहे.</li>
-        <li>कोणतीही थेट <strong>सरकारी मंजुरी, नोकरीची हमी किंवा बँकिंग हमी</strong> या प्लॅटफॉर्मकडून दिली जात नाही.</li>
+        <li>कोणतीही थेट सरकारी मंजुरी, नोकरीची हमी किंवा बँकिंग हमी या प्लॅटफॉर्मकडून दिली जात नाही.</li>
         <li>अंतिम व्यवहार, करार किंवा संपर्क करण्यापूर्वी वापरकर्त्यांनी स्वतःची खात्री करणे आवश्यक आहे.</li>
       </ul>
 
       <h2>२. प्लॅन्स, शुल्क व पेमेंट अटी</h2>
       <ul>
-        <li>उपलब्ध प्रवेश प्लॅन्स (उदा. <strong>₹49 / ₹99 / ₹299</strong>) व लागू असल्यास कमाल <strong>10%</strong> सुविधा शुल्क चेकआउटपूर्वी स्पष्टपणे दाखवले जाते.</li>
+        <li>उपलब्ध प्रवेश प्लॅन्स (उदा. ₹49 / ₹99 / ₹299) व लागू असल्यास कमाल 10% सुविधा शुल्क चेकआउटपूर्वी स्पष्टपणे दाखवले जाते.</li>
         <li>ऑनलाइन व्यवहार अधिकृत व सुरक्षित पेमेंट गेटवे (उदा. Easebuzz / Cashfree) मार्फत होतात; कार्ड तपशील किंवा UPI PIN आमच्या सर्व्हरवर साठवले जात नाहीत.</li>
-        <li>परतावा व रद्दीकरणासाठी आमचे <a href="refund.html">Refund &amp; Cancellation Policy</a> लागू राहील.</li>
+        <li>परतावा व रद्दीकरणासाठी आमचे <a class="inline-link" href="refund.html">Refund &amp; Cancellation Policy</a> लागू राहील.</li>
       </ul>
 
       <h2>३. वापरकर्त्याची जबाबदारी व प्रतिबंधित वापर</h2>
@@ -200,7 +358,9 @@
       </ul>
 
       <h2>४. बौद्धिक संपदा (Intellectual Property)</h2>
-      <p>काम सेतू नाव, लोगो, मजकूर, लेआउट आणि डिझाइनवरील सर्व हक्क <strong>KRISHNA INFOTECH</strong> कडे राखीव आहेत. पूर्वपरवानगीशिवाय व्यावसायिक पुनरुत्पादन किंवा वितरण करता येणार नाही.</p>
+      <p>
+        काम सेतू नाव, लोगो, मजकूर, लेआउट आणि डिझाइनवरील सर्व हक्क <strong>KRISHNA INFOTECH</strong> कडे राखीव आहेत. पूर्वपरवानगीशिवाय व्यावसायिक पुनरुत्पादन किंवा वितरण करता येणार नाही.
+      </p>
 
       <h2>५. खाते निलंबन व मर्यादित जबाबदारी</h2>
       <ul>
@@ -215,44 +375,97 @@
         <li>कोणत्याही विवादासाठी <strong>हिंगोली (महाराष्ट्र)</strong> येथील सक्षम न्यायालयांचे न्यायक्षेत्र लागू राहील.</li>
       </ul>
 
-      <div class="en-box">
-        <strong>English Summary:</strong> <strong>KamSetu (kamsetu.online)</strong> is operated by <strong>Krishna Infotech (Proprietorship), Hingoli, Maharashtra</strong> as an information, discovery, and support platform—not a government or banking guarantor. Plan pricing (₹49 / ₹99 / ₹299) and any applicable facilitation fee (up to <strong>10%</strong> on completed bookings) are disclosed prior to checkout. Users must provide accurate information and avoid unlawful or abusive use. Refunds follow the Refund Policy. Disputes are subject to the jurisdiction of <strong>Hingoli, Maharashtra</strong>. Support: <strong>support.krishnainfotech@gmail.com</strong> | <strong>7620273910, 7709273910</strong>.
+      <!-- Interactive Clause Quick View -->
+      <div class="clause-box">
+        <h3 style="font-size: 1.15rem; color: #fff;">महत्त्वाच्या अटींचा झटपट सारांश (Interactive Preview)</h3>
+        <div class="clause-tabs">
+          <button class="clause-tab active" data-clause="role" type="button">भूमिका व हमी</button>
+          <button class="clause-tab" data-clause="fees" type="button">शुल्क व गेटवे</button>
+          <button class="clause-tab" data-clause="jurisdiction" type="button">तक्रार व न्यायक्षेत्र</button>
+        </div>
+        <div class="clause-panel" id="clausePanel">
+          काम सेतू हे KRISHNA INFOTECH (Proprietorship) चे माहिती व जोडणी माध्यम आहे; कोणतीही सरकारी किंवा बँकिंग हमी दिली जात नाही.
+        </div>
       </div>
 
-      <div class="mr-note"><strong>मराठी सारांश:</strong> पारदर्शक दर, कायदेशीर वापर, गोपनीयता आणि हिंगोली न्यायक्षेत्र या अटींवर काम सेतू सेवा उपलब्ध राहतात.</div>
+      <div class="en-box">
+        <strong>English Summary:</strong> KamSetu (kamsetu.online) is operated by Krishna Infotech (Proprietorship), Hingoli, Maharashtra as an information, discovery, and support platform—not a government or banking guarantor. Plan pricing (₹49 / ₹99 / ₹299) and any applicable facilitation fee (up to 10% on completed bookings) are disclosed prior to checkout. Users must provide accurate information and avoid unlawful or abusive use. Refunds follow the Refund Policy. Disputes are subject to the jurisdiction of Hingoli, Maharashtra. Support: support.krishnainfotech@gmail.com | 7620273910, 7709273910.
+      </div>
+
+      <div class="mr-note">
+        <strong>मराठी सारांश:</strong> पारदर्शक दर, कायदेशीर वापर, गोपनीयता आणि हिंगोली न्यायक्षेत्र या अटींवर काम सेतू सेवा उपलब्ध राहतात.
+      </div>
     </section>
   </main>
 
   <footer>
-    <span>© Krishna Infotech (Proprietorship), Hingoli</span>
-    <span>kamsetu.online • Support: support.krishnainfotech@gmail.com</span>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="refund.html">Refund</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p style="margin-top: 10px;">© Krishna Infotech (Proprietorship), Hingoli • kamsetu.online • Support: support.krishnainfotech@gmail.com</p>
   </footer>
 
   <script>
+    // 1. JS-Driven Right-to-Left Ticker
     (function () {
       const wrap = document.getElementById("tickerWrap");
       const track = document.getElementById("tickerTrack");
       if (!wrap || !track) return;
-
-      let paused = false;
-      let pos = 0;
-      const speed = 1.1;
-
+      let paused = false, pos = 0;
+      const speed = 1.15;
       wrap.addEventListener("mouseenter", () => { paused = true; });
       wrap.addEventListener("mouseleave", () => { paused = false; });
-
       function step() {
         if (!paused) {
           pos -= speed;
-          const halfWidth = track.scrollWidth / 2;
-          if (halfWidth > 0 && Math.abs(pos) >= halfWidth) {
-            pos = 0;
-          }
+          const half = track.scrollWidth / 2;
+          if (half > 0 && Math.abs(pos) >= half) pos = 0;
           track.style.transform = `translate3d(${pos}px, 0, 0)`;
         }
         requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
+    })();
+
+    // 2. Interactive Clause Switcher
+    (function () {
+      const copy = {
+        role: "काम सेतू हे KRISHNA INFOTECH (Proprietorship) चे माहिती व जोडणी माध्यम आहे; कोणतीही सरकारी किंवा बँकिंग हमी दिली जात नाही.",
+        fees: "₹49 / ₹99 / ₹299 प्लॅन्स व लागू असल्यास कमाल 10% सुविधा शुल्क चेकआउटपूर्वी स्पष्ट दिसते; कार्ड/UPI PIN साठवले जात नाहीत.",
+        jurisdiction: "सपोर्टसाठी support.krishnainfotech@gmail.com किंवा 7620273910, 7709273910 वर संपर्क साधा; विवादांसाठी हिंगोली (महाराष्ट्र) न्यायक्षेत्र."
+      };
+      const tabs = document.querySelectorAll(".clause-tab");
+      const panel = document.getElementById("clausePanel");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          if (panel && copy[tab.dataset.clause]) panel.textContent = copy[tab.dataset.clause];
+        });
+      });
+    })();
+
+    // 3. Scroll Reveal
+    (function () {
+      const els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach((el) => io.observe(el));
     })();
   </script>
 </body>
