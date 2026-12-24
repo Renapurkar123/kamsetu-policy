@@ -6,144 +6,286 @@
   <title>Privacy Policy — काम सेतू (KamSetu) | Krishna Infotech</title>
   <style>
     :root {
-      --bg: #f4f7fb;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --primary: #0f4c81;
-      --primary-dark: #093256;
-      --accent: #0ea5e9;
-      --border: #e2e8f0;
-      --warn-bg: #fef3c7;
-      --warn-border: #f59e0b;
-      --warn-text: #78350f;
+      --bg: #050a14;
+      --surface: #0d172a;
+      --surface-2: #13223d;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-2: #0ea5e9;
+      --accent: #10b981;
+      --warn-bg: #1e1706;
+      --warn-text: #fde68a;
+      --border: rgba(148, 163, 184, 0.2);
+      --radius: 20px;
+      --shadow: 0 24px 70px rgba(2, 6, 23, 0.65);
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
     body {
-      margin: 0;
       font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.20), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12), transparent 48%),
+        var(--bg);
       color: var(--ink);
-      line-height: 1.75;
+      line-height: 1.8;
       overflow-x: hidden;
     }
+
+    /* ===== JS-Driven Right-to-Left Ticker ===== */
     .ticker-wrap {
-      background: var(--warn-bg);
-      border-bottom: 1px solid var(--warn-border);
+      background: linear-gradient(90deg, #2b1d04, var(--warn-bg), #2b1d04);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.45);
       overflow: hidden;
-      padding: 8px 0;
+      padding: 9px 0;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 1000;
       width: 100%;
     }
     .ticker-track {
       display: flex;
       align-items: center;
       width: max-content;
-      gap: 48px;
+      gap: 54px;
       will-change: transform;
       transform: translate3d(0, 0, 0);
     }
     .ticker-item {
       color: var(--warn-text);
-      font-size: 13.5px;
+      font-size: 0.9rem;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .topbar {
+
+    /* ===== Navbar ===== */
+    header.topbar {
       position: sticky;
-      top: 39px;
-      z-index: 90;
-      backdrop-filter: blur(10px);
-      background: rgba(255, 255, 255, 0.95);
+      top: 41px;
+      z-index: 950;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 10, 20, 0.85);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
-      max-width: 1040px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 10px 20px;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .brand-logo-img { height: 42px; width: auto; object-fit: contain; }
-    .brand-title { font-weight: 700; font-size: 19px; color: var(--primary-dark); line-height: 1.2; display: block; }
-    .brand-tag { font-size: 11px; color: var(--accent); font-weight: 600; display: block; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .logo-frame {
+      background: #fff;
+      padding: 5px 8px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.25);
+    }
+    .brand-logo-img { height: 34px; width: auto; object-fit: contain; }
+    .brand-title { font-size: 1.18rem; font-weight: 800; display: block; line-height: 1.15; }
+    .brand-tag { font-size: 0.75rem; color: #7dd3fc; font-weight: 600; display: block; }
     nav { display: flex; flex-wrap: wrap; gap: 6px; }
     nav a {
       text-decoration: none;
       color: var(--muted);
-      font-size: 13.5px;
+      font-size: 0.9rem;
       font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.25s ease;
+    }
+    nav a:hover, nav a.active {
+      color: #fff;
+      background: rgba(37, 99, 235, 0.28);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+
+    /* ===== Hero ===== */
+    .container { max-width: 1180px; margin: 0 auto; padding: 44px 20px 24px; }
+    .page-head {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 42px 28px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(19, 34, 61, 0.94), rgba(9, 17, 34, 0.97));
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+    }
+    .page-head::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      right: -90px;
+      top: -110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25), transparent 70%);
+      pointer-events: none;
+      animation: pulseGlow 5.5s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      transition: all 0.2s ease;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
-    nav a:hover, nav a.active { background: var(--primary); color: #fff; }
-    .hero {
-      background: linear-gradient(135deg, #093256 0%, #0f4c81 55%, #0369a1 100%);
-      color: #fff;
-      padding: 40px 20px;
-      text-align: center;
+    .page-head h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      line-height: 1.2;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff, #bae6fd 55%, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .hero h1 { margin: 0 0 8px; font-size: clamp(24px, 3.6vw, 34px); }
-    .hero p { margin: 0 auto; max-width: 700px; color: #e2e8f0; }
-    main { max-width: 1040px; margin: 28px auto 48px; padding: 0 20px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    .page-head p { color: #cbd5e1; max-width: 760px; margin: 0 auto; font-size: 1rem; }
+
+    /* ===== Trust Strip ===== */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
     }
-    h2 { color: var(--primary-dark); font-size: 20px; margin: 22px 0 8px; }
-    h2:first-child { margin-top: 0; }
-    ul { padding-left: 20px; color: var(--muted); }
-    li { margin-bottom: 8px; }
-    .mr-note {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #f0f7ff;
-      border-left: 4px solid var(--primary);
-      color: #1e293b;
-      font-size: 14.5px;
-    }
-    footer {
-      max-width: 1040px;
-      margin: 0 auto 40px;
+    .trust-item {
       padding: 20px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 13.5px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
+      border-radius: 18px;
+      background: rgba(13, 23, 42, 0.88);
+      border: 1px solid var(--border);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
+    .trust-item:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.5); }
+    .trust-item strong { display: block; color: #38bdf8; font-size: 1.05rem; margin-bottom: 4px; }
+    .trust-item span { color: var(--muted); font-size: 0.9rem; }
+
+    /* ===== Main Policy Card ===== */
+    .card {
+      background: linear-gradient(180deg, rgba(19, 34, 61, 0.92), rgba(10, 18, 36, 0.97));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 30px;
+      box-shadow: var(--shadow);
+    }
+    h2 {
+      color: #7dd3fc;
+      font-size: 1.28rem;
+      margin: 28px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    h2:first-child { margin-top: 0; }
+    p { color: #e2e8f0; margin-bottom: 12px; }
+    ul { padding-left: 22px; color: #cbd5e1; margin-bottom: 14px; display: grid; gap: 8px; }
+
+    /* ===== Interactive Rights Switcher ===== */
+    .rights-box {
+      margin-top: 28px;
+      padding: 24px;
+      border-radius: 18px;
+      background: rgba(5, 10, 20, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .right-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 16px; }
+    .right-tab {
+      cursor: pointer;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #cbd5e1;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.22s ease;
+    }
+    .right-tab.active, .right-tab:hover {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff;
+      border-color: transparent;
+    }
+    .right-panel {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(19, 34, 61, 0.6);
+      color: #f1f5f9;
+      font-size: 0.95rem;
+    }
+
+    .en-box {
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #cbd5e1;
+      font-size: 0.93rem;
+    }
+    .mr-note {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.12);
+      border-left: 4px solid var(--accent);
+      color: #ecfdf5;
+      font-size: 0.96rem;
+    }
+
+    /* ===== Scroll Reveal ===== */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== Footer ===== */
+    footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--border);
+      background: rgba(4, 8, 17, 0.96);
+      padding: 34px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: #7dd3fc; text-decoration: none; margin: 0 8px; }
   </style>
 </head>
 <body>
+
   <div class="ticker-wrap" id="tickerWrap">
     <div class="ticker-track" id="tickerTrack">
-      <span class="ticker-item">सूचना: काम सेतू (KamSetu) वरील सर्व पेमेंट्स KRISHNA INFOTECH (Proprietary) अंतर्गत सुरक्षित आहेत.</span>
+      <span class="ticker-item">सूचना: काम सेतू (KamSetu) वरील सर्व पेमेंट्स KRISHNA INFOTECH (Proprietorship) अंतर्गत सुरक्षित आहेत.</span>
       <span class="ticker-item">गोपनीयता: कार्ड तपशील किंवा UPI PIN आमच्या सर्व्हरवर साठवले जात नाहीत.</span>
       <span class="ticker-item">संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
-      <span class="ticker-item">सूचना: काम सेतू (KamSetu) वरील सर्व पेमेंट्स KRISHNA INFOTECH (Proprietary) अंतर्गत सुरक्षित आहेत.</span>
+      <span class="ticker-item">सूचना: काम सेतू (KamSetu) वरील सर्व पेमेंट्स KRISHNA INFOTECH (Proprietorship) अंतर्गत सुरक्षित आहेत.</span>
       <span class="ticker-item">गोपनीयता: कार्ड तपशील किंवा UPI PIN आमच्या सर्व्हरवर साठवले जात नाहीत.</span>
       <span class="ticker-item">संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
     </div>
   </div>
 
-  <div class="topbar">
+  <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">
-        <img class="brand-logo-img" src="logo.png" alt="काम सेतू">
+        <span class="logo-frame"><img class="brand-logo-img" src="logo.png" alt="काम सेतू"></span>
         <div>
           <span class="brand-title">काम सेतू</span>
           <span class="brand-tag">रोजगार युक्त महाराष्ट्र</span>
@@ -158,61 +300,161 @@
         <a href="contact.html">Contact</a>
       </nav>
     </div>
-  </div>
-
-  <header class="hero">
-    <h1>Privacy Policy (गोपनीयता धोरण)</h1>
-    <p>kamsetu.online व KamSetu प्लॅटफॉर्म वापरणाऱ्या वापरकर्त्यांची माहिती कशी संकलित व सुरक्षित ठेवली जाते.</p>
   </header>
 
-  <main>
-    <section class="card">
+  <main class="container">
+    <div class="page-head reveal">
+      <div class="badge">✔ Data Protection • Zero Card/PIN Storage</div>
+      <h1>Privacy Policy (गोपनीयता धोरण)</h1>
+      <p>
+        <strong>kamsetu.online</strong> व <strong>KamSetu</strong> प्लॅटफॉर्म वापरणाऱ्या वापरकर्त्यांची वैयक्तिक माहिती कशी संकलित, प्रक्रिया, सुरक्षित आणि जतन केली जाते याचा सविस्तर तपशील खाली दिला आहे.
+      </p>
+    </div>
+
+    <div class="trust-grid reveal">
+      <div class="trust-item">
+        <strong>अनधिकृत विक्री नाही</strong>
+        <span>वापरकर्त्यांचा डेटा कोणत्याही तिसऱ्या पक्षाला विकला जात नाही.</span>
+      </div>
+      <div class="trust-item">
+        <strong>PCI-DSS पेमेंट्स</strong>
+        <span>Easebuzz / Cashfree सारख्या अधिकृत गेटवेद्वारे सुरक्षित व्यवहार.</span>
+      </div>
+      <div class="trust-item">
+        <strong>मर्यादित जतन</strong>
+        <span>सेवा, पावती व कायदेशीर अनुपालनापुरतीच माहिती ठेवली जाते.</span>
+      </div>
+      <div class="trust-item">
+        <strong>थेट नियंत्रण</strong>
+        <span>ईमेलद्वारे दुरुस्ती किंवा हटवण्याची विनंती सहज करता येते.</span>
+      </div>
+    </div>
+
+    <section class="card reveal">
       <h2>१. कोणती माहिती संकलित केली जाते?</h2>
       <ul>
-        <li>नाव, मोबाईल क्रमांक, ईमेल आणि आवश्यक प्रोफाइल/सेवा तपशील.</li>
-        <li>पेमेंट संदर्भ क्रमांक, प्लॅन निवड आणि सपोर्ट तिकिटांची नोंद.</li>
+        <li><strong>ओळख व संपर्क तपशील:</strong> नाव, मोबाईल क्रमांक, ईमेल आणि आवश्यक प्रोफाइल/सेवा माहिती.</li>
+        <li><strong>व्यवहार व प्लॅन नोंदी:</strong> निवडलेला प्लॅन (₹49 / ₹99 / ₹299), पेमेंट संदर्भ क्रमांक (Order/UTR ID), लागू सुविधा शुल्क तपशील आणि पावती माहिती.</li>
+        <li><strong>सपोर्ट व तांत्रिक नोंदी:</strong> तक्रार/सपोर्ट तिकिटांचा मजकूर, ब्राउझर/डिव्हाइसची मूलभूत तांत्रिक माहिती व सुरक्षिततेसाठी आवश्यक लॉग्स.</li>
       </ul>
 
-      <h2>२. पेमेंट व सुरक्षा</h2>
-      <p>सर्व ऑनलाइन व्यवहार अधिकृत व PCI-DSS सुसंगत पेमेंट गेटवे (उदा. Cashfree व Easebuzz) मार्फत पूर्ण होतात. तुमच्या कार्डचा तपशील किंवा UPI PIN काम सेतूच्या सर्व्हरवर साठवला जात नाही.</p>
+      <h2>२. पेमेंट व सुरक्षा (Payment Gateway &amp; Encryption)</h2>
+      <p>
+        सर्व ऑनलाइन व्यवहार अधिकृत व PCI-DSS सुसंगत पेमेंट गेटवे (उदा. <strong>Easebuzz</strong> व <strong>Cashfree</strong>) मार्फत पूर्ण होतात. तुमच्या डेबिट/क्रेडिट कार्डचा तपशील, CVV किंवा UPI PIN काम सेतूच्या सर्व्हरवर साठवला जात नाही.
+      </p>
+      <ul>
+        <li>संवाद व व्यवहार सुरक्षित HTTPS/TLS एन्क्रिप्शनद्वारे संरक्षित राहतात.</li>
+        <li>प्रवेश नियंत्रणे आणि मर्यादित कर्मचारी प्रवेशाद्वारे डेटाची सुरक्षा राखली जाते.</li>
+      </ul>
 
-      <h2>३. माहितीचा वापर व जतन</h2>
-      <p>सेवा पुरवठा, तक्रार निवारण आणि कायदेशीर अनुपालनापुरताच माहितीचा वापर होतो. डेटा हटवण्याची किंवा दुरुस्तीची विनंती <strong>support.krishnainfotech@gmail.com</strong> वर पाठवता येते.</p>
+      <h2>३. माहितीचा वापर, शेअरिंग व जतन</h2>
+      <ul>
+        <li><strong>वापराचा उद्देश:</strong> सेवा प्रवेश देणे, व्यवहार पुष्टी करणे, पात्र परतावा/तक्रार निवारण आणि कायदेशीर अनुपालन.</li>
+        <li><strong>मर्यादित शेअरिंग:</strong> पेमेंट प्रक्रिया, होस्टिंग/तांत्रिक सेवा किंवा कायदेशीर आदेशापुरतीच माहिती संबंधित यंत्रणेशी शेअर होऊ शकते.</li>
+        <li><strong>जतन कालावधी:</strong> सेवा कालावधी, लेखा/ऑडिट आणि कायदेशीर गरजेनुसार माहिती ठेवली जाते; त्यानंतर सुरक्षितरीत्या हटवली किंवा निनावी केली जाते.</li>
+      </ul>
 
-      <div class="mr-note"><strong>मराठी सारांश:</strong> कृष्णा इन्फोटेक केवळ सेवा व पेमेंट पुष्टीसाठी आवश्यक माहिती वापरते; कोणतीही अनधिकृत विक्री केली जात नाही.</div>
+      <h2>४. कुकीज व स्थानिक संचयन (Cookies &amp; Local Storage)</h2>
+      <p>
+        पेज वेगवान ठेवणे, भाषा/प्लॅन निवड लक्षात ठेवणे आणि सत्राची स्थिरता राखण्यासाठी आवश्यक कुकीज किंवा ब्राउझर स्टोरेज वापरले जाऊ शकते. तुम्ही ब्राउझर सेटिंग्जमधून कुकीज नियंत्रित करू शकता.
+      </p>
+
+      <h2>५. लहान मुलांची गोपनीयता व धोरणातील बदल</h2>
+      <p>
+        प्लॅटफॉर्मवरील सेवा प्रौढ व पात्र वापरकर्त्यांसाठी आहेत. कायदेशीर किंवा तांत्रिक गरजेनुसार या धोरणात बदल झाल्यास या पानावर अद्ययावत तारीख व मजकूर प्रसिद्ध केला जाईल.
+      </p>
+
+      <!-- Interactive User Rights Preview -->
+      <div class="rights-box">
+        <h3 style="font-size: 1.15rem; color: #fff;">वापरकर्त्याचे हक्क (Interactive Guide)</h3>
+        <div class="right-tabs">
+          <button class="right-tab active" data-right="access" type="button">माहिती तपासणी</button>
+          <button class="right-tab" data-right="correct" type="button">दुरुस्ती विनंती</button>
+          <button class="right-tab" data-right="delete" type="button">डेटा हटवणे</button>
+        </div>
+        <div class="right-panel" id="rightPanel">
+          तुमच्या खात्याशी किंवा पेमेंट संदर्भाशी निगडित माहितीची पुष्टी करण्यासाठी <strong>support.krishnainfotech@gmail.com</strong> वर Order/Reference ID सह ईमेल पाठवा.
+        </div>
+      </div>
+
+      <div class="en-box">
+        <strong>English Summary:</strong> <strong>kamsetu.online</strong> (operated by <strong>Krishna Infotech</strong>, Proprietorship, Hingoli, Maharashtra) collects essential contact, plan, and transaction reference details solely for service delivery, support, and legal compliance. Payments are processed via PCI-DSS compliant gateways (such as Easebuzz / Cashfree); card details and UPI PINs are never stored on our servers. We do not sell user data. For access, correction, or deletion requests, contact <strong>support.krishnainfotech@gmail.com</strong> or <strong>7620273910, 7709273910</strong>.
+      </div>
+
+      <div class="mr-note">
+        <strong>मराठी सारांश:</strong> कृष्णा इन्फोटेक केवळ सेवा व पेमेंट पुष्टीसाठी आवश्यक माहिती वापरते; कोणतीही अनधिकृत विक्री केली जात नाही.
+      </div>
     </section>
   </main>
 
   <footer>
-    <span>© Krishna Infotech (Proprietorship), Hingoli</span>
-    <span>kamsetu.online • Support: support.krishnainfotech@gmail.com</span>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="refund.html">Refund</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p style="margin-top: 10px;">© Krishna Infotech (Proprietorship), Hingoli • kamsetu.online • support.krishnainfotech@gmail.com</p>
   </footer>
 
   <script>
+    // 1. JS-Driven Right-to-Left Ticker
     (function () {
       const wrap = document.getElementById("tickerWrap");
       const track = document.getElementById("tickerTrack");
       if (!wrap || !track) return;
-
-      let paused = false;
-      let pos = 0;
-      const speed = 1.1; // पिक्सेल प्रति फ्रेम (वेग हवा असल्यास वाढवा/कमी करा)
-
+      let paused = false, pos = 0;
+      const speed = 1.15;
       wrap.addEventListener("mouseenter", () => { paused = true; });
       wrap.addEventListener("mouseleave", () => { paused = false; });
-
       function step() {
         if (!paused) {
           pos -= speed;
-          const halfWidth = track.scrollWidth / 2;
-          if (halfWidth > 0 && Math.abs(pos) >= halfWidth) {
-            pos = 0;
-          }
+          const half = track.scrollWidth / 2;
+          if (half > 0 && Math.abs(pos) >= half) pos = 0;
           track.style.transform = `translate3d(${pos}px, 0, 0)`;
         }
         requestAnimationFrame(step);
       }
       requestAnimationFrame(step);
+    })();
+
+    // 2. Interactive User Rights Tabs
+    (function () {
+      const copy = {
+        access: "तुमच्या खात्याशी किंवा पेमेंट संदर्भाशी निगडित माहितीची पुष्टी करण्यासाठी <strong>support.krishnainfotech@gmail.com</strong> वर Order/Reference ID सह ईमेल पाठवा.",
+        correct: "नाव, ईमेल किंवा संपर्क तपशिलात बदल हवा असल्यास पडताळणीसह <strong>support.krishnainfotech@gmail.com</strong> वर विनंती पाठवा.",
+        delete: "कायदेशीर/लेखा नोंदींची मर्यादा वगळता वैयक्तिक डेटा हटवण्याची विनंती <strong>support.krishnainfotech@gmail.com</strong> वर करता येते."
+      };
+      const tabs = document.querySelectorAll(".right-tab");
+      const panel = document.getElementById("rightPanel");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          if (panel && copy[tab.dataset.right]) panel.innerHTML = copy[tab.dataset.right];
+        });
+      });
+    })();
+
+    // 3. Scroll Reveal
+    (function () {
+      const els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach((el) => io.observe(el));
     })();
   </script>
 </body>
