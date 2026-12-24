@@ -19,7 +19,13 @@
       --radius: 18px;
       --shadow: 0 24px 60px rgba(2, 6, 23, 0.55);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
       background:
@@ -30,37 +36,66 @@
       line-height: 1.7;
       overflow-x: hidden;
     }
+
+    /* ===== Top Ticker (Right to Left) ===== */
     .ticker-wrap {
       background: linear-gradient(90deg, #2b1d04, var(--warn-bg), #2b1d04);
       border-bottom: 1px solid rgba(245, 158, 11, 0.45);
       overflow: hidden;
-      white-space: nowrap;
       padding: 9px 0;
       position: sticky;
       top: 0;
       z-index: 1000;
+      width: 100%;
     }
+
     .ticker-track {
-      display: inline-flex;
-      gap: 54px;
+      display: flex;
+      align-items: center;
       width: max-content;
-      animation: scrollRightToLeft 28s linear infinite;
+      gap: 54px;
       will-change: transform;
+      animation: scrollRightToLeft 28s linear infinite;
+      transform: translate3d(0, 0, 0);
     }
-    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
-    .ticker-item { color: var(--warn-text); font-size: 0.9rem; font-weight: 600; }
+
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      color: var(--warn-text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     @keyframes scrollRightToLeft {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track {
+        animation: scrollRightToLeft 28s linear infinite;
+      }
+    }
+
+    /* ===== Header & Navbar ===== */
     header.topbar {
       position: sticky;
-      top: 41px;
+      top: 42px;
       z-index: 950;
       backdrop-filter: blur(14px);
       background: rgba(7, 13, 26, 0.84);
       border-bottom: 1px solid var(--border);
     }
+
     .topbar-inner {
       max-width: 1140px;
       margin: 0 auto;
@@ -71,12 +106,49 @@
       justify-content: space-between;
       gap: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-    .logo-frame { background: #fff; padding: 5px 8px; border-radius: 12px; display: inline-flex; }
-    .brand-logo-img { height: 34px; width: auto; object-fit: contain; }
-    .brand-title { font-size: 1.15rem; font-weight: 800; display: block; line-height: 1.15; }
-    .brand-tag { font-size: 0.75rem; color: #7dd3fc; font-weight: 600; display: block; }
-    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .logo-frame {
+      background: #fff;
+      padding: 5px 8px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .brand-logo-img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: block;
+      line-height: 1.15;
+    }
+
+    .brand-tag {
+      font-size: 0.75rem;
+      color: #7dd3fc;
+      font-weight: 600;
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
     nav a {
       text-decoration: none;
       color: var(--muted);
@@ -87,16 +159,43 @@
       border: 1px solid transparent;
       transition: 0.25s ease;
     }
-    nav a:hover, nav a.active {
+
+    nav a:hover,
+    nav a.active {
       color: #fff;
       background: rgba(37, 99, 235, 0.26);
       border-color: rgba(125, 211, 252, 0.45);
     }
-    .container { max-width: 1140px; margin: 0 auto; padding: 48px 20px; }
-    .page-head { text-align: center; margin-bottom: 36px; }
-    .page-head h1 { font-size: clamp(1.9rem, 3.8vw, 2.8rem); margin-bottom: 10px; }
-    .page-head p { color: #cbd5e1; max-width: 680px; margin: 0 auto; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+
+    /* ===== Main Content ===== */
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 48px 20px;
+    }
+
+    .page-head {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .page-head h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+      margin-bottom: 10px;
+    }
+
+    .page-head p {
+      color: #cbd5e1;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
     .card {
       background: linear-gradient(180deg, rgba(20, 33, 61, 0.92), rgba(13, 22, 42, 0.96));
       border: 1px solid var(--border);
@@ -105,12 +204,44 @@
       box-shadow: var(--shadow);
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .card:hover { transform: translateY(-6px); border-color: rgba(56, 189, 248, 0.55); }
-    .card.featured { border-color: rgba(16, 185, 129, 0.6); }
-    .price { font-size: 2.5rem; font-weight: 800; color: #34d399; margin: 12px 0; }
-    .price span { font-size: 0.95rem; color: var(--muted); font-weight: 500; }
-    ul { list-style: none; margin: 16px 0 0; display: grid; gap: 8px; color: #cbd5e1; font-size: 0.95rem; }
-    ul li::before { content: "✔ "; color: #34d399; font-weight: 700; }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .card.featured {
+      border-color: rgba(16, 185, 129, 0.6);
+    }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #34d399;
+      margin: 12px 0;
+    }
+
+    .price span {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    ul {
+      list-style: none;
+      margin: 16px 0 0;
+      display: grid;
+      gap: 8px;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    ul li::before {
+      content: "✔ ";
+      color: #34d399;
+      font-weight: 700;
+    }
+
     .note-box {
       margin-top: 32px;
       padding: 20px 24px;
@@ -119,6 +250,8 @@
       border-radius: 14px;
       color: #e2e8f0;
     }
+
+    /* ===== Footer ===== */
     footer {
       margin-top: 56px;
       border-top: 1px solid var(--border);
@@ -131,6 +264,7 @@
   </style>
 </head>
 <body>
+
   <div class="ticker-wrap">
     <div class="ticker-track">
       <span class="ticker-item">पारदर्शकता: प्लॅन दर ₹49 / ₹99 / ₹299 व कमाल 10% सुविधा शुल्क (लागू असल्यास) पेमेंटपूर्वी स्पष्ट दाखवले जाते.</span>
@@ -176,29 +310,3 @@
           <li>प्राथमिक प्लॅटफॉर्म प्रवेश</li>
           <li>मूलभूत सेवा शोध व माहिती</li>
           <li>ऑनलाइन पावती व सपोर्ट</li>
-        </ul>
-      </div>
-
-      <div class="card featured">
-        <h3>Standard Access Plan</h3>
-        <div class="price">₹99 <span>/ प्लॅन</span></div>
-        <ul>
-          <li>विस्तारित सेवा शोध प्रवेश</li>
-          <li>नियमित ग्राहक सहाय्य</li>
-          <li>पारदर्शक व्यवहार तपशील</li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>Extended Access Plan</h3>
-        <div class="price">₹299 <span>/ प्लॅन</span></div>
-        <ul>
-          <li>दीर्घकालीन प्लॅटफॉर्म प्रवेश</li>
-          <li>प्राधान्य सपोर्ट व फॉलो-अप</li>
-          <li>पात्र परतावा संरक्षण नियम</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="note-box">
-      <strong>सुविधा शुल्क (Facilitation Fee):</strong> लागू पूर्ण झालेल्या बुकिंगवर कमाल <strong>10%</strong> सुविधा शुल्क आकारले जाऊ शकते, जे चेकआउटपूर्वी स्पष्टपणे दाखवले
