@@ -14,6 +14,8 @@
       --primary: #2563eb;
       --primary-2: #0ea5e9;
       --accent: #10b981;
+      --wa-green: #25D366;
+      --wa-dark: #1ebc5a;
       --gold: #f59e0b;
       --warn-bg: #1e1706;
       --warn-text: #fde68a;
@@ -314,6 +316,9 @@
       color: #fff;
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
       transition: 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
     .btn-alt {
@@ -321,278 +326,43 @@
       border: 1px solid rgba(52, 211, 153, 0.55);
       color: #a7f3d0;
     }
-
-    /* ===== Grievance Form ===== */
-    .form-card {
-      margin-top: 28px;
-      background: linear-gradient(180deg, rgba(19, 34, 61, 0.93), rgba(10, 18, 36, 0.98));
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: var(--radius);
-      padding: 30px;
-      box-shadow: var(--shadow);
-    }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
-    input, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #060d1c;
-      border: 1px solid var(--border);
+    .btn-wa {
+      background: linear-gradient(135deg, #25D366, #128C7E);
       color: #fff;
-      font-size: 0.94rem;
-      font-family: inherit;
-    }
-    textarea { min-height: 100px; margin-top: 14px; resize: vertical; }
-    .status-msg { margin-top: 12px; color: #6ee7b7; font-weight: 700; font-size: 0.92rem; }
-
-    .mr-note {
-      margin-top: 24px;
-      padding: 15px 18px;
-      border-radius: 14px;
-      background: rgba(16, 185, 129, 0.14);
-      border-left: 4px solid var(--accent);
-      color: #ecfdf5;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
     }
 
-    /* ===== Scroll Reveal ===== */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    footer {
-      margin-top: 64px;
-      border-top: 1px solid var(--border);
-      background: rgba(4, 8, 17, 0.96);
-      padding: 34px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
+    /* ===== Floating WhatsApp Button (Bottom Left) ===== */
+    .wa-float {
+      position: fixed;
+      left: 20px;
+      bottom: 22px;
+      z-index: 1150;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(37, 211, 102, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    footer a { color: #7dd3fc; text-decoration: none; margin: 0 8px; }
-
-    @media (max-width: 900px) {
-      .hero-contact { grid-template-columns: 1fr; }
+    .wa-float:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 38px rgba(37, 211, 102, 0.6);
     }
-  </style>
-</head>
-<body>
 
-  <div id="petalLayer" aria-hidden="true"></div>
-
-  <!-- Welcome Slide-In / Slide-Out Toast -->
-  <div class="welcome-toast" id="welcomeToast" role="status">
-    <div>
-      <strong style="color:#6ee7b7; display:block;">Welcome to KamSetu!</strong>
-      <span style="color:#e2e8f0; font-size:0.88rem;">आम्ही आपल्या मदतीसाठी सदैव तत्पर — Krishna Infotech, हिंगोली.</span>
-    </div>
-    <button class="toast-close" id="closeToast" type="button" aria-label="बंद करा">✕</button>
-  </div>
-
-  <div class="ticker-wrap" id="tickerWrap">
-    <div class="ticker-track" id="tickerTrack">
-      <span class="ticker-item">Welcome • आम्ही आपल्या मदतीसाठी सदैव तत्पर — Krishna Infotech, हिंगोली</span>
-      <span class="ticker-item">तक्रार निवारण: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
-      <span class="ticker-item">पत्ता: Infront Abhijeet Plaza, Shivaji Nagar, Hingoli • kamsetu.online</span>
-      <span class="ticker-item">Welcome • आम्ही आपल्या मदतीसाठी सदैव तत्पर — Krishna Infotech, हिंगोली</span>
-      <span class="ticker-item">तक्रार निवारण: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
-      <span class="ticker-item">पत्ता: Infront Abhijeet Plaza, Shivaji Nagar, Hingoli • kamsetu.online</span>
-    </div>
-  </div>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-        <span class="logo-frame"><img class="brand-logo-img" src="logo.png" alt="काम सेतू"></span>
-        <div>
-          <span class="brand-title">काम सेतू</span>
-          <span class="brand-tag">रोजगार युक्त महाराष्ट्र</span>
-        </div>
-      </a>
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="refund.html">Refund</a>
-        <a href="terms.html">Terms</a>
-        <a class="active" href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="hero-contact reveal">
-      <div>
-        <div class="badge">✔ Grievance Redressal • अधिकृत संपर्क केंद्र</div>
-        <h1>Contact &amp; Grievance Officer</h1>
-        <p style="color:#cbd5e1;">
-          तक्रार निवारण, पेमेंट चौकशी आणि अधिकृत सपोर्टसाठी संपर्क तपशील.
-        </p>
-        <div class="support-banner">✨ आम्ही आपल्या मदतीसाठी सदैव तत्पर</div>
-        <div class="btn-row">
-          <button class="btn btn-alt" id="showerBtn" type="button">🌸 फुलांचा वर्षाव पुन्हा सुरू करा</button>
-          <button class="btn" id="replayToastBtn" type="button">Welcome संदेश पहा</button>
-        </div>
-      </div>
-
-      <div class="orbit-wrap">
-        <div class="orbit-ring"></div>
-        <div class="orbit-center">
-          <strong>24–48 तास</strong>
-          <span>प्राथमिक प्रतिसाद</span>
-        </div>
-      </div>
-    </section>
-
-    <div class="grid-2 reveal">
-      <article class="card">
-        <h2>अधिकृत माहिती</h2>
-        <div class="info-row"><span class="info-k">Proprietor</span><span class="info-v">Jagan Aban Wayandeshkar</span></div>
-        <div class="info-row"><span class="info-k">Business</span><span class="info-v">Krishna Infotech (Proprietorship)</span></div>
-        <div class="info-row"><span class="info-k">Address</span><span class="info-v">Infront Abhijeet Plaza, Shivaji Nagar, Hingoli, Maharashtra</span></div>
-        <div class="info-row"><span class="info-k">Domain</span><span class="info-v">kamsetu.online</span></div>
-      </article>
-
-      <article class="card">
-        <h2>सपोर्ट व तक्रार निवारण</h2>
-        <div class="info-row"><span class="info-k">Email</span><span class="info-v">support.krishnainfotech@gmail.com</span></div>
-        <div class="info-row"><span class="info-k">Phone</span><span class="info-v">7620273910, 7709273910</span></div>
-        <div class="btn-row">
-          <a class="btn" href="mailto:support.krishnainfotech@gmail.com?subject=KamSetu%20Support%20%2F%20Grievance">ईमेल पाठवा</a>
-          <button class="btn btn-alt" id="copyEmailBtn" type="button">ईमेल कॉपी करा</button>
-        </div>
-      </article>
-    </div>
-
-    <section class="form-card reveal">
-      <h2 style="color:#7dd3fc; font-size:1.28rem;">तक्रार / पेमेंट चौकशी ड्राफ्ट तयार करा</h2>
-      <p style="color:var(--muted); font-size:0.92rem;">
-        Transaction ID आणि तपशील भरून थेट ईमेल अ‍ॅपमध्ये तयार तक्रार पाठवा.
-      </p>
-      <form id="grievanceForm">
-        <div class="form-grid">
-          <input type="text" id="gName" placeholder="तुमचे पूर्ण नाव" required />
-          <input type="tel" id="gPhone" placeholder="मोबाईल क्रमांक" required />
-          <input type="text" id="gTxn" placeholder="Transaction / Order ID (असल्यास)" />
-        </div>
-        <textarea id="gMsg" placeholder="तुमची तक्रार किंवा चौकशी सविस्तर लिहा..." required></textarea>
-        <div class="btn-row">
-          <button class="btn" type="submit">ईमेल ड्राफ्ट उघडा</button>
-        </div>
-        <div class="status-msg" id="gStatus"></div>
-      </form>
-
-      <div class="mr-note">
-        <strong>मराठी सारांश:</strong> पेमेंट किंवा खात्यासंबंधी तक्रारीसाठी वरील ईमेल किंवा फोनवर संपर्क साधा.
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div>
-      <a href="index.html">Home</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="refund.html">Refund</a>
-      <a href="terms.html">Terms</a>
-      <a href="contact.html">Contact</a>
-    </div>
-    <p style="margin-top:10px;">© Krishna Infotech (Proprietorship), Hingoli • kamsetu.online • Support: support.krishnainfotech@gmail.com</p>
-  </footer>
-
-  <script>
-    // 1. JS-Driven Right-to-Left Ticker
-    (function () {
-      const wrap = document.getElementById("tickerWrap");
-      const track = document.getElementById("tickerTrack");
-      if (!wrap || !track) return;
-      let paused = false, pos = 0;
-      const speed = 1.15;
-      wrap.addEventListener("mouseenter", () => { paused = true; });
-      wrap.addEventListener("mouseleave", () => { paused = false; });
-      function step() {
-        if (!paused) {
-          pos -= speed;
-          const half = track.scrollWidth / 2;
-          if (half > 0 && Math.abs(pos) >= half) pos = 0;
-          track.style.transform = `translate3d(${pos}px, 0, 0)`;
-        }
-        requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    })();
-
-    // 2. Flower Shower (फुलांचा वर्षाव)
-    function triggerFlowerShower(count = 28) {
-      const layer = document.getElementById("petalLayer");
-      if (!layer) return;
-      const flowers = ["🌸", "🌺", "🌼", "🌻", "✨"];
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement("span");
-        el.className = "petal";
-        el.textContent = flowers[i % flowers.length];
-        el.style.left = `${Math.random() * 100}vw`;
-        el.style.setProperty("--drift", `${(Math.random() - 0.5) * 220}px`);
-        const dur = 4.2 + Math.random() * 3.5;
-        el.style.animationDuration = `${dur}s`;
-        el.style.animationDelay = `${Math.random() * 1.4}s`;
-        layer.appendChild(el);
-        setTimeout(() => el.remove(), (dur + 1.8) * 1000);
-      }
-    }
-    triggerFlowerShower(28);
-    document.getElementById("showerBtn")?.addEventListener("click", () => triggerFlowerShower(30));
-
-    // 3. Welcome Toast Replay / Close
-    const toast = document.getElementById("welcomeToast");
-    document.getElementById("closeToast")?.addEventListener("click", () => toast?.classList.add("hide"));
-    document.getElementById("replayToastBtn")?.addEventListener("click", () => {
-      if (!toast) return;
-      toast.classList.remove("hide");
-      toast.style.animation = "none";
-      void toast.offsetWidth;
-      toast.style.animation = "toastInOut 7.5s cubic-bezier(0.22, 1, 0.36, 1) forwards";
-    });
-
-    // 4. Copy Email + Grievance Mailto Builder
-    document.getElementById("copyEmailBtn")?.addEventListener("click", async () => {
-      const email = "support.krishnainfotech@gmail.com";
-      const status = document.getElementById("gStatus");
-      try {
-        await navigator.clipboard.writeText(email);
-        if (status) status.textContent = "✔ ईमेल कॉपी झाला: " + email;
-      } catch {
-        if (status) status.textContent = "ईमेल: " + email;
-      }
-    });
-
-    document.getElementById("grievanceForm")?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("gName").value.trim();
-      const phone = document.getElementById("gPhone").value.trim();
-      const txn = document.getElementById("gTxn").value.trim();
-      const msg = document.getElementById("gMsg").value.trim();
-      const body = `Name: ${name}\nPhone: ${phone}\nTransaction ID: ${txn || "N/A"}\n\nDetails:\n${msg}`;
-      const url = `mailto:support.krishnainfotech@gmail.com?subject=${encodeURIComponent("KamSetu Grievance - " + name)}&body=${encodeURIComponent(body)}`;
-      document.getElementById("gStatus").textContent = "✔ ईमेल ड्राफ्ट तयार केला आहे.";
-      window.location.href = url;
-    });
-
-    // 5. Scroll Reveal
-    (function () {
-      const els = document.querySelectorAll(".reveal");
-      if (!("IntersectionObserver" in window)) {
-        els.forEach((el) => el.classList.add("visible"));
-        return;
-      }
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      els.forEach((el) => io.observe(el));
-    })();
-  </script>
-</body>
-</html>
+    /* ===== WhatsApp Popup Modal ===== */
+    .wa-modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      inset: 0;
+      background-color: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      align
