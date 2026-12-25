@@ -15,7 +15,7 @@
       --primary-2: #0ea5e9;
       --accent: #10b981;
       --wa-green: #25D366;
-      --wa-dark: #1ebc5a;
+      --wa-dark: #128C7E;
       --gold: #f59e0b;
       --warn-bg: #1e1706;
       --warn-text: #fde68a;
@@ -29,14 +29,15 @@
 
     body {
       font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
-      background:
+      background-color: var(--bg);
+      background-image:
         radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.3), transparent 42%),
         radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.22), transparent 42%),
-        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.14), transparent 50%),
-        var(--bg);
+        radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.14), transparent 50%);
       color: var(--ink);
       line-height: 1.8;
       overflow-x: hidden;
+      min-height: 100vh;
     }
 
     /* ===== Flower Shower Layer ===== */
@@ -61,7 +62,7 @@
       100% { transform: translate3d(var(--drift, 80px), 108vh, 0) rotate(540deg) scale(1.1); opacity: 0; }
     }
 
-    /* ===== Welcome Toast Banner (Slide In & Out) ===== */
+    /* ===== Welcome Toast Banner ===== */
     .welcome-toast {
       position: fixed;
       right: 20px;
@@ -79,7 +80,12 @@
       gap: 12px;
       animation: toastInOut 7.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .welcome-toast.hide { opacity: 0; transform: translateY(30px) scale(0.95); pointer-events: none; transition: 0.4s ease; }
+    .welcome-toast.hide {
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      pointer-events: none;
+      transition: 0.4s ease;
+    }
     @keyframes toastInOut {
       0% { opacity: 0; transform: translate3d(0, 48px, 0) scale(0.9); }
       12% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
@@ -98,7 +104,7 @@
       flex-shrink: 0;
     }
 
-    /* ===== JS-Driven Right-to-Left Ticker ===== */
+    /* ===== Ticker ===== */
     .ticker-wrap {
       background: linear-gradient(90deg, #2b1d04, var(--warn-bg), #2b1d04);
       border-bottom: 1px solid rgba(245, 158, 11, 0.45);
@@ -173,8 +179,8 @@
       border-color: rgba(125, 211, 252, 0.45);
     }
 
-    /* ===== Hero with Rotating Circle & Zoom Animation ===== */
-    .container { max-width: 1180px; margin: 0 auto; padding: 40px 20px 24px; }
+    /* ===== Hero Section ===== */
+    .container { max-width: 1180px; margin: 0 auto; padding: 40px 20px 80px; }
     .hero-contact {
       position: relative;
       overflow: hidden;
@@ -232,7 +238,7 @@
       50% { transform: scale(1.03); }
     }
 
-    /* Rotating Orbit Circle */
+    /* Orbit Animation */
     .orbit-wrap {
       display: grid;
       place-items: center;
@@ -280,7 +286,7 @@
     .orbit-center strong { color: #34d399; font-size: 1.02rem; }
     .orbit-center span { color: #cbd5e1; font-size: 0.78rem; margin-top: 4px; }
 
-    /* ===== Info Cards Grid (Zoom Hover) ===== */
+    /* ===== Info Cards Grid ===== */
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
     .card {
       background: linear-gradient(180deg, rgba(19, 34, 61, 0.93), rgba(10, 18, 36, 0.98));
@@ -290,7 +296,7 @@
       box-shadow: var(--shadow);
       transition: transform 0.3s ease, border-color 0.3s ease;
     }
-    .card:hover { transform: scale(1.025); border-color: rgba(56, 189, 248, 0.6); }
+    .card:hover { transform: scale(1.02); border-color: rgba(56, 189, 248, 0.6); }
     .card h2 { color: #7dd3fc; font-size: 1.28rem; margin-bottom: 14px; }
     .info-row {
       display: flex;
@@ -304,6 +310,7 @@
     .info-k { color: var(--muted); }
     .info-v { color: #fff; font-weight: 700; text-align: right; }
 
+    /* ===== Buttons ===== */
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .btn {
       cursor: pointer;
@@ -318,6 +325,7 @@
       transition: 0.22s ease;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
     }
     .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
@@ -327,12 +335,12 @@
       color: #a7f3d0;
     }
     .btn-wa {
-      background: linear-gradient(135deg, #25D366, #128C7E);
+      background: linear-gradient(135deg, var(--wa-green), var(--wa-dark));
       color: #fff;
       box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
     }
 
-    /* ===== Floating WhatsApp Button (Bottom Left) ===== */
+    /* ===== Floating WhatsApp Button ===== */
     .wa-float {
       position: fixed;
       left: 20px;
@@ -341,7 +349,7 @@
       padding: 12px 18px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.22);
-      background: linear-gradient(135deg, #25D366, #128C7E);
+      background: linear-gradient(135deg, var(--wa-green), var(--wa-dark));
       color: #fff;
       font-weight: 700;
       font-size: 0.92rem;
@@ -365,4 +373,413 @@
       inset: 0;
       background-color: rgba(2, 6, 23, 0.78);
       backdrop-filter: blur(8px);
-      align
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .wa-modal.open {
+      display: flex;
+    }
+    .wa-modal-content {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      padding: 28px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(19, 34, 61, 0.98), rgba(8, 15, 30, 0.99));
+      border: 1px solid rgba(37, 211, 102, 0.5);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+    }
+    .wa-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wa-close:hover { background: rgba(239, 68, 68, 0.35); }
+    .wa-modal-content h3 { color: #6ee7b7; font-size: 1.25rem; margin-bottom: 4px; }
+    .wa-modal-content p { color: var(--muted); font-size: 0.88rem; margin-bottom: 16px; }
+    .wa-field { margin-bottom: 12px; }
+    .wa-field label {
+      display: block;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    /* ===== Grievance Form ===== */
+    .form-card {
+      margin-top: 28px;
+      background: linear-gradient(180deg, rgba(19, 34, 61, 0.93), rgba(10, 18, 36, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #060d1c;
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+    textarea { min-height: 100px; margin-top: 14px; resize: vertical; }
+    .wa-field textarea { margin-top: 0; min-height: 92px; }
+    .status-msg { margin-top: 12px; color: #6ee7b7; font-weight: 700; font-size: 0.92rem; }
+
+    .mr-note {
+      margin-top: 24px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.14);
+      border-left: 4px solid var(--accent);
+      color: #ecfdf5;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(4, 8, 17, 0.96);
+      padding: 34px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: #7dd3fc; text-decoration: none; margin: 0 8px; }
+
+    @media (max-width: 900px) {
+      .hero-contact { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wa-float { left: 14px; bottom: 14px; padding: 10px 14px; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="petalLayer" aria-hidden="true"></div>
+
+  <!-- Welcome Toast -->
+  <div class="welcome-toast" id="welcomeToast" role="status">
+    <div>
+      <strong style="color:#6ee7b7; display:block;">Welcome to KamSetu!</strong>
+      <span style="color:#e2e8f0; font-size:0.88rem;">आम्ही आपल्या मदतीसाठी सदैव तत्पर — Krishna Infotech, हिंगोली.</span>
+    </div>
+    <button class="toast-close" id="closeToast" type="button" aria-label="बंद करा">✕</button>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <button class="wa-float" id="openWaFloat" type="button" aria-label="WhatsApp वर संपर्क साधा">
+    <span>💬</span> WhatsApp सपोर्ट
+  </button>
+
+  <!-- WhatsApp Popup Form -->
+  <div id="waModal" class="wa-modal" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
+    <div class="wa-modal-content">
+      <button class="wa-close" id="closeWaBtn" type="button" aria-label="बंद करा">✕</button>
+      <h3 id="waModalTitle">💬 Contact us through WhatsApp</h3>
+      <p>तुमची माहिती भरा आणि थेट आमच्या Business WhatsApp वर संदेश पाठवा.</p>
+      <form id="waForm">
+        <div class="wa-field">
+          <label for="waName">तुमचे पूर्ण नाव *</label>
+          <input type="text" id="waName" required placeholder="उदा. राहुल पाटील" />
+        </div>
+        <div class="wa-field">
+          <label for="waPhone">मोबाईल नंबर *</label>
+          <input type="tel" id="waPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकी मोबाईल नंबर" />
+        </div>
+        <div class="wa-field">
+          <label for="waIssue">थोडक्यात समस्या / काम *</label>
+          <textarea id="waIssue" required placeholder="तुमची समस्या किंवा चौकशी थोडक्यात लिहा..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-wa" style="width:100%; padding:12px 16px;">
+          Submit &amp; Send on WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ticker -->
+  <div class="ticker-wrap" id="tickerWrap">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item">Welcome • आम्ही आपल्या मदतीसाठी सदैव तत्पर — Krishna Infotech, हिंगोली</span>
+      <span class="ticker-item">तक्रार निवारण: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
+      <span class="ticker-item">पत्ता: Infront Abhijeet Plaza, Shivaji Nagar, Hingoli • kamsetu.online</span>
+      <span class="ticker-item">Welcome • आम्ही आपल्या मदतीसाठी सदैव तत्पर — Krishna Infotech, हिंगोली</span>
+      <span class="ticker-item">तक्रार निवारण: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
+      <span class="ticker-item">पत्ता: Infront Abhijeet Plaza, Shivaji Nagar, Hingoli • kamsetu.online</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="logo-frame"><img class="brand-logo-img" src="logo.png" alt="काम सेतू" /></span>
+        <div>
+          <span class="brand-title">काम सेतू</span>
+          <span class="brand-tag">रोजगार युक्त महाराष्ट्र</span>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html">Refund</a>
+        <a href="terms.html">Terms</a>
+        <a class="active" href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section class="hero-contact">
+      <div>
+        <div class="badge">✔ Grievance Redressal • अधिकृत संपर्क केंद्र</div>
+        <h1>Contact &amp; Grievance Officer</h1>
+        <p style="color:#cbd5e1;">
+          तक्रार निवारण, पेमेंट चौकशी आणि अधिकृत सपोर्टसाठी संपर्क तपशील.
+        </p>
+        <div class="support-banner">✨ आम्ही आपल्या मदतीसाठी सदैव तत्पर</div>
+        <div class="btn-row">
+          <button class="btn btn-wa wa-open-trigger" type="button">💬 Contact us through WhatsApp</button>
+          <button class="btn btn-alt" id="showerBtn" type="button">🌸 फुलांचा वर्षाव पुन्हा सुरू करा</button>
+          <button class="btn" id="replayToastBtn" type="button">Welcome संदेश पहा</button>
+        </div>
+      </div>
+
+      <div class="orbit-wrap">
+        <div class="orbit-ring"></div>
+        <div class="orbit-center">
+          <strong>24–48 तास</strong>
+          <span>प्राथमिक प्रतिसाद</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <article class="card">
+        <h2>अधिकृत माहिती</h2>
+        <div class="info-row"><span class="info-k">Proprietor</span><span class="info-v">Jagan Aban Wayandeshkar</span></div>
+        <div class="info-row"><span class="info-k">Business</span><span class="info-v">Krishna Infotech (Proprietorship)</span></div>
+        <div class="info-row"><span class="info-k">Address</span><span class="info-v">Infront Abhijeet Plaza, Shivaji Nagar, Hingoli, Maharashtra</span></div>
+        <div class="info-row"><span class="info-k">Domain</span><span class="info-v">kamsetu.online</span></div>
+      </article>
+
+      <article class="card">
+        <h2>सपोर्ट व तक्रार निवारण</h2>
+        <div class="info-row"><span class="info-k">Email</span><span class="info-v">support.krishnainfotech@gmail.com</span></div>
+        <div class="info-row"><span class="info-k">Phone / WhatsApp</span><span class="info-v">7620273910, 7709273910</span></div>
+        <div class="btn-row">
+          <button class="btn btn-wa wa-open-trigger" type="button">💬 Contact us through WhatsApp</button>
+          <a class="btn" href="mailto:support.krishnainfotech@gmail.com?subject=KamSetu%20Support%20%2F%20Grievance">ईमेल पाठवा</a>
+          <button class="btn btn-alt" id="copyEmailBtn" type="button">ईमेल कॉपी करा</button>
+        </div>
+      </article>
+    </div>
+
+    <section class="form-card">
+      <h2 style="color:#7dd3fc; font-size:1.28rem;">तक्रार / पेमेंट चौकशी ड्राफ्ट तयार करा</h2>
+      <p style="color:var(--muted); font-size:0.92rem;">
+        Transaction ID आणि तपशील भरून थेट ईमेल अ‍ॅपमध्ये तयार तक्रार पाठवा.
+      </p>
+      <form id="grievanceForm">
+        <div class="form-grid">
+          <input type="text" id="gName" placeholder="तुमचे पूर्ण नाव" required />
+          <input type="tel" id="gPhone" placeholder="मोबाईल क्रमांक" required />
+          <input type="text" id="gTxn" placeholder="Transaction / Order ID (असल्यास)" />
+        </div>
+        <textarea id="gMsg" placeholder="तुमची तक्रार किंवा चौकशी सविस्तर लिहा..." required></textarea>
+        <div class="btn-row">
+          <button class="btn" type="submit">ईमेल ड्राफ्ट उघडा</button>
+        </div>
+        <div class="status-msg" id="gStatus"></div>
+      </form>
+
+      <div class="mr-note">
+        <strong>मराठी सारांश:</strong> पेमेंट किंवा खात्यासंबंधी तक्रारीसाठी वरील ईमेल, फोन किंवा WhatsApp वर संपर्क साधा.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="refund.html">Refund</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p style="margin-top:10px;">© Krishna Infotech (Proprietorship), Hingoli • kamsetu.online • Support: support.krishnainfotech@gmail.com</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      // 1. Ticker Animation
+      var wrap = document.getElementById("tickerWrap");
+      var track = document.getElementById("tickerTrack");
+      if (wrap && track) {
+        var paused = false;
+        var pos = 0;
+        var speed = 1.15;
+        wrap.addEventListener("mouseenter", function () { paused = true; });
+        wrap.addEventListener("mouseleave", function () { paused = false; });
+        function step() {
+          if (!paused) {
+            pos -= speed;
+            var half = track.scrollWidth / 2;
+            if (half > 0 && Math.abs(pos) >= half) pos = 0;
+            track.style.transform = "translate3d(" + pos + "px, 0, 0)";
+          }
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      // 2. Flower Shower
+      function triggerFlowerShower(count) {
+        var layer = document.getElementById("petalLayer");
+        if (!layer) return;
+        var flowers = ["🌸", "🌺", "🌼", "🌻", "✨"];
+        for (var i = 0; i < count; i++) {
+          var el = document.createElement("span");
+          el.className = "petal";
+          el.textContent = flowers[i % flowers.length];
+          el.style.left = (Math.random() * 100) + "vw";
+          el.style.setProperty("--drift", ((Math.random() - 0.5) * 220) + "px");
+          var dur = 4.2 + Math.random() * 3.5;
+          el.style.animationDuration = dur + "s";
+          el.style.animationDelay = (Math.random() * 1.4) + "s";
+          layer.appendChild(el);
+          (function (node, duration) {
+            setTimeout(function () {
+              if (node && node.parentNode) node.parentNode.removeChild(node);
+            }, (duration + 1.8) * 1000);
+          })(el, dur);
+        }
+      }
+      triggerFlowerShower(24);
+      var showerBtn = document.getElementById("showerBtn");
+      if (showerBtn) {
+        showerBtn.addEventListener("click", function () { triggerFlowerShower(28); });
+      }
+
+      // 3. Welcome Toast
+      var toast = document.getElementById("welcomeToast");
+      var closeToast = document.getElementById("closeToast");
+      var replayToastBtn = document.getElementById("replayToastBtn");
+      if (closeToast && toast) {
+        closeToast.addEventListener("click", function () { toast.classList.add("hide"); });
+      }
+      if (replayToastBtn && toast) {
+        replayToastBtn.addEventListener("click", function () {
+          toast.classList.remove("hide");
+          toast.style.animation = "none";
+          void toast.offsetWidth;
+          toast.style.animation = "toastInOut 7.5s cubic-bezier(0.22, 1, 0.36, 1) forwards";
+        });
+      }
+
+      // 4. Copy Email
+      var copyEmailBtn = document.getElementById("copyEmailBtn");
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener("click", function () {
+          var email = "support.krishnainfotech@gmail.com";
+          var status = document.getElementById("gStatus");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () {
+              if (status) status.textContent = "✔ ईमेल कॉपी झाला: " + email;
+            }).catch(function () {
+              if (status) status.textContent = "ईमेल: " + email;
+            });
+          } else if (status) {
+            status.textContent = "ईमेल: " + email;
+          }
+        });
+      }
+
+      // 5. Grievance Mailto Form
+      var grievanceForm = document.getElementById("grievanceForm");
+      if (grievanceForm) {
+        grievanceForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = document.getElementById("gName").value.trim();
+          var phone = document.getElementById("gPhone").value.trim();
+          var txn = document.getElementById("gTxn").value.trim();
+          var msg = document.getElementById("gMsg").value.trim();
+          var body = "Name: " + name + "\nPhone: " + phone + "\nTransaction ID: " + (txn || "N/A") + "\n\nDetails:\n" + msg;
+          var url = "mailto:support.krishnainfotech@gmail.com?subject=" + encodeURIComponent("KamSetu Grievance - " + name) + "&body=" + encodeURIComponent(body);
+          var status = document.getElementById("gStatus");
+          if (status) status.textContent = "✔ ईमेल ड्राफ्ट तयार केला आहे.";
+          window.location.href = url;
+        });
+      }
+
+      // 6. WhatsApp Modal Logic (Business WhatsApp: 917620273910)
+      var waModal = document.getElementById("waModal");
+      var closeWaBtn = document.getElementById("closeWaBtn");
+      var openWaFloat = document.getElementById("openWaFloat");
+      var waTriggers = document.querySelectorAll(".wa-open-trigger");
+      var waForm = document.getElementById("waForm");
+
+      function openWaModal() {
+        if (waModal) waModal.classList.add("open");
+      }
+      function closeWaModal() {
+        if (waModal) waModal.classList.remove("open");
+      }
+
+      if (openWaFloat) openWaFloat.addEventListener("click", openWaModal);
+      waTriggers.forEach(function (btn) {
+        btn.addEventListener("click", openWaModal);
+      });
+      if (closeWaBtn) closeWaBtn.addEventListener("click", closeWaModal);
+      if (waModal) {
+        waModal.addEventListener("click", function (e) {
+          if (e.target === waModal) closeWaModal();
+        });
+      }
+
+      if (waForm) {
+        waForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var myNumber = "917620273910";
+          var name = document.getElementById("waName").value.trim();
+          var phone = document.getElementById("waPhone").value.trim();
+          var issue = document.getElementById("waIssue").value.trim();
+
+          var message =
+            "नमस्कार KamSetu (Krishna Infotech), मला त्वरित मदत हवी आहे.%0A%0A" +
+            "*नाव:* " + encodeURIComponent(name) + "%0A" +
+            "*मोबाईल नंबर:* " + encodeURIComponent(phone) + "%0A" +
+            "*समस्या / काम:* " + encodeURIComponent(issue);
+
+          var url = "https://wa.me/" + myNumber + "?text=" + message;
+          window.open(url, "_blank");
+          waForm.reset();
+          closeWaModal();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
