@@ -181,7 +181,7 @@
     .card p:last-child { margin-bottom: 0; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
 
     /* ===== Highlight Box / Director Note ===== */
     .quote-box {
@@ -200,10 +200,7 @@
     }
 
     /* ===== Timeline / Journey ===== */
-    .timeline {
-      display: grid;
-      gap: 16px;
-    }
+    .timeline { display: grid; gap: 16px; }
     .timeline-item {
       display: grid;
       grid-template-columns: 110px 1fr;
@@ -247,29 +244,119 @@
       font-weight: 800;
     }
 
-    /* ===== Team Cards ===== */
+    /* ===== Animated Team Cards (Full Animation) ===== */
     .team-card {
+      position: relative;
       text-align: center;
-      padding: 26px 22px;
+      padding: 32px 24px;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
-    .avatar-circle {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 14px;
+    .team-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      border-color: rgba(56, 189, 248, 0.7);
+      box-shadow: 0 28px 75px rgba(14, 165, 233, 0.25), 0 0 26px rgba(16, 185, 129, 0.14);
+    }
+    .team-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -140%;
+      width: 110%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.75s ease;
+      pointer-events: none;
+    }
+    .team-card:hover::after { left: 150%; }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 146px;
+      height: 146px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+    .orbit-ring {
+      position: absolute;
+      inset: -8px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      display: grid;
-      place-items: center;
-      font-size: 1.6rem;
-      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.3);
+      border: 2px dashed rgba(56, 189, 248, 0.7);
+      animation: rotateOrbit 14s linear infinite;
     }
-    .team-role {
-      color: #6ee7b7;
-      font-size: 0.86rem;
+    .avatar-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary), var(--primary-2), var(--accent), var(--gold), var(--primary));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      padding: 3px;
+      transition: transform 0.5s ease;
+    }
+    .team-card:hover .avatar-wrapper::before { transform: rotate(180deg); }
+    @keyframes rotateOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .team-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 3px solid rgba(13, 23, 42, 0.95);
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.6);
+      transition: transform 0.35s ease;
+    }
+    .team-card:hover .team-img { transform: scale(1.06); }
+
+    .role-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
       font-weight: 700;
-      margin-bottom: 8px;
-      display: block;
+      margin-bottom: 10px;
     }
+    .role-ceo { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .role-ops { background: rgba(14, 165, 233, 0.16); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.45); }
+    .role-tech { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.45); }
+
+    .member-exp {
+      font-size: 0.84rem;
+      color: #94a3b8;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding-top: 12px;
+      margin-top: auto;
+    }
+    .spec-box {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+    }
+    .spec-label { color: var(--muted); display: block; font-size: 0.72rem; }
+    .spec-val { color: #f8fafc; font-weight: 700; }
+
+    /* ===== Scroll Reveal (with fallback) ===== */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
 
     /* ===== Buttons ===== */
     .btn-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
@@ -350,7 +437,7 @@
   <main class="container">
 
     <!-- Hero -->
-    <section class="hero-about">
+    <section class="hero-about reveal">
       <div class="badge">🏢 Krishna Infotech • Hingoli, Maharashtra</div>
       <h1>आमच्याबद्दल (About Us)</h1>
       <p>
@@ -361,7 +448,7 @@
     </section>
 
     <!-- 1. Background & App Purpose -->
-    <section class="section-block grid-2">
+    <section class="section-block grid-2 reveal">
       <article class="card">
         <h2>🏛️ Krishna Infotech ची पार्श्वभूमी</h2>
         <p>
@@ -392,7 +479,7 @@
     </section>
 
     <!-- 2. Mission, Vision & Goal -->
-    <section class="section-block">
+    <section class="section-block reveal">
       <h2 class="section-title">🎯 ध्येय, दृष्टीकोन व उद्दिष्टे (Mission, Vision &amp; Goals)</h2>
       <div class="grid-3">
         <article class="card">
@@ -421,7 +508,7 @@
     </section>
 
     <!-- 3. Director Profile & Message -->
-    <section class="section-block card">
+    <section class="section-block card reveal">
       <h2 class="section-title" style="margin-bottom: 12px;">👤 संचालकांचे मनोगत व माहिती</h2>
       <p style="color:#94a3b8; margin-bottom:14px;">
         <strong style="color:#fff;">Jagan Aban Wayandeshkar</strong> — Founder &amp; Proprietor, Krishna Infotech (Hingoli)
@@ -443,7 +530,7 @@
     </section>
 
     <!-- 4. Journey So Far -->
-    <section class="section-block card">
+    <section class="section-block card reveal">
       <h2 class="section-title">🛣️ आतापर्यंतचा प्रवास (Our Journey)</h2>
       <div class="timeline">
         <div class="timeline-item">
@@ -471,7 +558,7 @@
     </section>
 
     <!-- 5. Future Plans -->
-    <section class="section-block card">
+    <section class="section-block card reveal">
       <h2 class="section-title">🔮 भविष्यातील योजना (Future Plans)</h2>
       <p>
         <strong>Krishna Infotech</strong> चे पुढचे पाऊल म्हणजे एकाच ॲपपुरते मर्यादित न राहता, समाजातील
@@ -494,39 +581,88 @@
       </div>
     </section>
 
-    <!-- 6. Team Section -->
-    <section class="section-block">
+    <!-- 6. Animated Team Section -->
+    <section class="section-block reveal">
       <h2 class="section-title">👥 आमची टीम (Our Team)</h2>
       <div class="grid-3">
-        <article class="card team-card">
-          <div class="avatar-circle">👨‍💼</div>
-          <h3>Jagan Aban Wayandeshkar</h3>
-          <span class="team-role">Founder &amp; Director</span>
-          <p>दृष्टीकोन, धोरण आणि नागरिक-केंद्रित डिजिटल सेवांचे नेतृत्व.</p>
+
+        <!-- 1. Jagan A. Wayandeshkar -->
+        <article class="card team-card" data-tilt>
+          <div class="avatar-wrapper">
+            <div class="orbit-ring"></div>
+            <img class="team-img" src="team-jagan.jpg" alt="Jagan A. Wayandeshkar" />
+          </div>
+          <span class="role-badge role-ceo">Founder &amp; CEO</span>
+          <h3>Jagan A. Wayandeshkar</h3>
+          <div class="member-exp">मुख्य संचालक • १०+ वर्षे अनुभव</div>
+          <p>दृष्टीकोन, धोरण, CSC/BC सेवा व काम सेतू पोर्टलच्या कायदेशीर अनुपालनाचे नेतृत्व.</p>
+          <div class="spec-grid">
+            <div class="spec-box">
+              <span class="spec-label">CSC VLE ID</span>
+              <span class="spec-val">461232370017</span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">Bank BC ID</span>
+              <span class="spec-val">13330608</span>
+            </div>
+          </div>
         </article>
-        <article class="card team-card">
-          <div class="avatar-circle">💻</div>
-          <h3>Tech &amp; Development Team</h3>
-          <span class="team-role">App &amp; Platform Operations</span>
-          <p>काम सेतू आणि आगामी नवीन ॲप्सची सुरक्षा, डिझाइन आणि तांत्रिक विकास.</p>
+
+        <!-- 2. Vedant Wayandeshkar -->
+        <article class="card team-card" data-tilt>
+          <div class="avatar-wrapper">
+            <div class="orbit-ring"></div>
+            <img class="team-img" src="team-vedant.jpg" alt="Vedant Wayandeshkar" />
+          </div>
+          <span class="role-badge role-ops">Manager (Operation &amp; Support)</span>
+          <h3>Vedant Wayandeshkar</h3>
+          <div class="member-exp">ऑपरेशन्स व्यवस्थापक • ३+ वर्षे अनुभव</div>
+          <p>दैनिक सेवा समन्वय, पडताळणी आणि वापरकर्त्यांसाठी जलद ग्राहक सहाय्य व्यवस्थापन.</p>
+          <div class="spec-grid">
+            <div class="spec-box">
+              <span class="spec-label">विभाग</span>
+              <span class="spec-val">Operations</span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">सपोर्ट</span>
+              <span class="spec-val">Customer Success</span>
+            </div>
+          </div>
         </article>
-        <article class="card team-card">
-          <div class="avatar-circle">🎧</div>
-          <h3>Customer Support Team</h3>
-          <span class="team-role">Helpdesk &amp; Grievance Redressal</span>
-          <p>वापरकर्त्यांच्या शंका, तक्रारी व तांत्रिक अडचणींचे जलद आणि तत्पर निवारण.</p>
+
+        <!-- 3. Datta Mapari -->
+        <article class="card team-card" data-tilt>
+          <div class="avatar-wrapper">
+            <div class="orbit-ring"></div>
+            <img class="team-img" src="team-datta.jpg" alt="Datta Mapari" />
+          </div>
+          <span class="role-badge role-tech">Co-ordinator (Technical &amp; Support)</span>
+          <h3>Datta Mapari</h3>
+          <div class="member-exp">तांत्रिक समन्वयक • ४+ वर्षे अनुभव</div>
+          <p>पोर्टल तांत्रिक विकास, सुरक्षा, पेमेंट गेटवे समन्वय आणि तक्रार निवारण नियंत्रण.</p>
+          <div class="spec-grid">
+            <div class="spec-box">
+              <span class="spec-label">विभाग</span>
+              <span class="spec-val">Technical &amp; IT</span>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">कार्यक्षेत्र</span>
+              <span class="spec-val">Compliance</span>
+            </div>
+          </div>
         </article>
+
       </div>
     </section>
 
     <!-- Call to Action -->
-    <section class="section-block hero-about" style="padding: 34px 26px;">
+    <section class="section-block hero-about reveal" style="padding: 34px 26px;">
       <h2 style="color:#fff; margin-bottom:10px;">आमच्याशी संपर्क साधा</h2>
       <p style="margin-bottom:8px;">
         काही प्रश्न, सूचना किंवा व्यावसायिक सहकार्यासाठी आमच्याशी थेट संपर्क साधा.
       </p>
       <div class="btn-row">
-        <a class="btn btn-wa" href="https://wa.me/917620273910?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%20Krishna%20Infotech%20(KamSetu)%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%95%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank">
+        <a class="btn btn-wa" href="https://wa.me/917620273910?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%20Krishna%20Infotech%20(KamSetu)%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%95%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">
           💬 WhatsApp वर संपर्क साधा
         </a>
         <a class="btn" href="contact.html">Contact Us पेज पहा</a>
@@ -550,12 +686,11 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
+      // 1. Ticker
       var wrap = document.getElementById("tickerWrap");
       var track = document.getElementById("tickerTrack");
       if (wrap && track) {
-        var paused = false;
-        var pos = 0;
-        var speed = 1.1;
+        var paused = false, pos = 0, speed = 1.1;
         wrap.addEventListener("mouseenter", function () { paused = true; });
         wrap.addEventListener("mouseleave", function () { paused = false; });
         function step() {
@@ -568,6 +703,39 @@
           requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
+      }
+
+      // 2. Scroll Reveal with mobile fallback
+      var els = document.querySelectorAll(".reveal");
+      var showAll = function () { els.forEach(function (el) { el.classList.add("visible"); }); };
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        els.forEach(function (el) { io.observe(el); });
+        setTimeout(showAll, 1000);
+      } else {
+        showAll();
+      }
+
+      // 3. Subtle 3D Tilt on Desktop Team Cards
+      if (window.matchMedia("(pointer: fine)").matches) {
+        document.querySelectorAll("[data-tilt]").forEach(function (card) {
+          card.addEventListener("mousemove", function (e) {
+            var r = card.getBoundingClientRect();
+            var x = (e.clientX - r.left) / r.width - 0.5;
+            var y = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = "translateY(-10px) rotateX(" + (-y * 8).toFixed(2) + "deg) rotateY(" + (x * 8).toFixed(2) + "deg)";
+          });
+          card.addEventListener("mouseleave", function () {
+            card.style.transform = "";
+          });
+        });
       }
     });
   </script>
