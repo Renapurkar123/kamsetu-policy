@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us — काम सेतू (KamSetu) | Krishna Infotech</title>
+  <style>
+    :root {
+      --bg: #050a14;
+      --surface: #0d172a;
+      --surface-2: #13223d;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-2: #0ea5e9;
+      --accent: #10b981;
+      --wa-green: #25D366;
+      --wa-dark: #128C7E;
+      --gold: #f59e0b;
+      --warn-bg: #1e1706;
+      --warn-text: #fde68a;
+      --border: rgba(148, 163, 184, 0.22);
+      --radius: 22px;
+      --shadow: 0 24px 70px rgba(2, 6, 23, 0.7);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(37, 99, 235, 0.28), transparent 42%),
+        radial-gradient(circle at 90% 12%, rgba(14, 165, 233, 0.2), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.14), transparent 50%);
+      color: var(--ink);
+      line-height: 1.85;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ===== Ticker ===== */
+    .ticker-wrap {
+      background: linear-gradient(90deg, #2b1d04, var(--warn-bg), #2b1d04);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.45);
+      overflow: hidden;
+      padding: 9px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+    }
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      gap: 54px;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+    .ticker-item {
+      color: var(--warn-text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ===== Navbar ===== */
+    header.topbar {
+      position: sticky;
+      top: 41px;
+      z-index: 950;
+      backdrop-filter: blur(16px);
+      background: rgba(5, 10, 20, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .logo-frame {
+      background: #fff;
+      padding: 5px 8px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.25);
+    }
+    .brand-logo-img { height: 34px; width: auto; object-fit: contain; }
+    .brand-title { font-size: 1.18rem; font-weight: 800; display: block; line-height: 1.15; }
+    .brand-tag { font-size: 0.75rem; color: #7dd3fc; font-weight: 600; display: block; }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.25s ease;
+    }
+    nav a:hover, nav a.active {
+      color: #fff;
+      background: rgba(37, 99, 235, 0.28);
+      border-color: rgba(125, 211, 252, 0.45);
+    }
+
+    /* ===== Layout & Hero ===== */
+    .container { max-width: 1180px; margin: 0 auto; padding: 40px 20px 80px; }
+    .hero-about {
+      padding: 46px 36px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(19, 34, 61, 0.95), rgba(8, 15, 30, 0.98));
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      box-shadow: var(--shadow);
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero-about h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #ffffff, #bae6fd 55%, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-about p {
+      max-width: 820px;
+      margin: 0 auto;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+
+    /* ===== Cards & Grids ===== */
+    .section-block { margin-top: 32px; }
+    .section-title {
+      font-size: 1.55rem;
+      color: #e0f2fe;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(19, 34, 61, 0.93), rgba(10, 18, 36, 0.98));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+    .card h2, .card h3 { color: #7dd3fc; margin-bottom: 12px; }
+    .card p { color: #cbd5e1; margin-bottom: 12px; }
+    .card p:last-child { margin-bottom: 0; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+
+    /* ===== Highlight Box / Director Note ===== */
+    .quote-box {
+      border-left: 4px solid var(--accent);
+      background: rgba(16, 185, 129, 0.1);
+      padding: 22px 24px;
+      border-radius: 0 18px 18px 0;
+      margin-top: 14px;
+    }
+    .quote-box p { color: #ecfdf5; font-size: 1rem; }
+    .director-meta {
+      margin-top: 14px;
+      color: #6ee7b7;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    /* ===== Timeline / Journey ===== */
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 18px;
+      align-items: start;
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .t-badge {
+      background: rgba(37, 99, 235, 0.25);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #bae6fd;
+      text-align: center;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .timeline-item h4 { color: #fff; margin-bottom: 4px; font-size: 1.05rem; }
+    .timeline-item p { color: #cbd5e1; font-size: 0.94rem; margin: 0; }
+
+    /* ===== List Styling ===== */
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .feature-list li {
+      padding-left: 26px;
+      position: relative;
+      color: #cbd5e1;
+    }
+    .feature-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: #34d399;
+      font-weight: 800;
+    }
+
+    /* ===== Team Cards ===== */
+    .team-card {
+      text-align: center;
+      padding: 26px 22px;
+    }
+    .avatar-circle {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.3);
+    }
+    .team-role {
+      color: #6ee7b7;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* ===== Buttons ===== */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
+    .btn {
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      transition: 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-wa {
+      background: linear-gradient(135deg, var(--wa-green), var(--wa-dark));
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(4, 8, 17, 0.96);
+      padding: 34px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: #7dd3fc; text-decoration: none; margin: 0 8px; }
+
+    @media (max-width: 680px) {
+      .hero-about { padding: 32px 20px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 10px; }
+      .t-badge { width: fit-content; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ticker -->
+  <div class="ticker-wrap" id="tickerWrap">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item">Krishna Infotech, हिंगोली — डिजिटल सेवा व तंत्रज्ञानाच्या माध्यमातून लोकसेवा</span>
+      <span class="ticker-item">काम सेतू (KamSetu): रोजगार युक्त महाराष्ट्र • kamsetu.online</span>
+      <span class="ticker-item">संपर्क व WhatsApp सपोर्ट: 7620273910 • support.krishnainfotech@gmail.com</span>
+      <span class="ticker-item">Krishna Infotech, हिंगोली — डिजिटल सेवा व तंत्रज्ञानाच्या माध्यमातून लोकसेवा</span>
+      <span class="ticker-item">काम सेतू (KamSetu): रोजगार युक्त महाराष्ट्र • kamsetu.online</span>
+      <span class="ticker-item">संपर्क व WhatsApp सपोर्ट: 7620273910 • support.krishnainfotech@gmail.com</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="logo-frame"><img class="brand-logo-img" src="logo.png" alt="काम सेतू" /></span>
+        <div>
+          <span class="brand-title">काम सेतू</span>
+          <span class="brand-tag">रोजगार युक्त महाराष्ट्र</span>
+        </div>
+      </a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a class="active" href="about.html">About Us</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html">Refund</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero-about">
+      <div class="badge">🏢 Krishna Infotech • Hingoli, Maharashtra</div>
+      <h1>आमच्याबद्दल (About Us)</h1>
+      <p>
+        सामान्य नागरिक, शेतकरी, तरुण आणि छोटे उद्योजक यांच्या दैनंदिन अडचणी तंत्रज्ञानाच्या साहाय्याने सोप्या करणे आणि
+        प्रत्येक घरापर्यंत पारदर्शक, जलद व विश्वासार्ह ऑनलाइन सेवा पोहोचवणे हाच <strong>Krishna Infotech</strong> व
+        <strong>काम सेतू (KamSetu)</strong> चा मुख्य ध्यास आहे.
+      </p>
+    </section>
+
+    <!-- 1. Background & App Purpose -->
+    <section class="section-block grid-2">
+      <article class="card">
+        <h2>🏛️ Krishna Infotech ची पार्श्वभूमी</h2>
+        <p>
+          <strong>Krishna Infotech</strong> ही हिंगोली (शिवाजी नगर, अभिजीत प्लाझा समोर), महाराष्ट्र येथील एक विश्वासार्ह
+          डिजिटल व नागरिक सुविधा संस्था आहे. ऑनलाइन सेवा केंद्र (CSC), आधार व बँकिंग सेवांच्या माध्यमातून आम्ही गेल्या अनेक
+          वर्षांपासून हजारो नागरिकांना थेट सेवा देत आहोत.
+        </p>
+        <p>
+          प्रत्यक्ष काम करताना आम्हाला जाणवले की, अनेक लोकांना माहितीचा अभाव, कागदपत्रांची गुंतागुंत आणि योग्य प्लॅटफॉर्म
+          नसल्यामुळे वेळ व पैशांचा अपव्यय होतो. याच अनुभवातून तंत्रज्ञानावर आधारित सोप्या ऑनलाइन सेवा सुरू करण्याचा
+          निर्णय आम्ही घेतला.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>📱 काम सेतू (KamSetu) ॲपचा उद्देश</h2>
+        <p>
+          <strong>“रोजगार युक्त महाराष्ट्र”</strong> या संकल्पनेवर आधारित <strong>काम सेतू</strong> हा एक आधुनिक डिजिटल
+          प्लॅटफॉर्म आहे. महाराष्ट्रातील कुशल व अकुशल कामगार, युवक आणि गरजू नागरिकांना एकाच छताखाली जोडून कामाच्या
+          संधी सहज उपलब्ध करून देणे हा या ॲपचा मुख्य उद्देश आहे.
+        </p>
+        <ul class="feature-list">
+          <li>स्थानिक स्तरावर रोजगार व कामाच्या संधी थेट उपलब्ध करणे</li>
+          <li>कामगार आणि ग्राहक यांच्यात विश्वासार्ह डिजिटल सेतू तयार करणे</li>
+          <li>सोपी मराठी भाषा व वापरण्यास सुलभ (User-Friendly) अनुभव</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 2. Mission, Vision & Goal -->
+    <section class="section-block">
+      <h2 class="section-title">🎯 ध्येय, दृष्टीकोन व उद्दिष्टे (Mission, Vision &amp; Goals)</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3>🚀 Mission (ध्येय)</h3>
+          <p>
+            ग्रामीण आणि शहरी भागातील प्रत्येक नागरिकाच्या दैनंदिन समस्या ओळखून त्यांच्यासाठी सोपी, सुरक्षित आणि परवडणारी
+            ऑनलाइन ॲप्स व डिजिटल साधने उपलब्ध करून देणे.
+          </p>
+        </article>
+        <article class="card">
+          <h3>👁️ Vision (दृष्टीकोन)</h3>
+          <p>
+            महाराष्ट्रातील प्रत्येक गावात व शहरात डिजिटल साक्षरता आणि तंत्रज्ञानाच्या माध्यमातून स्वावलंबन व रोजगार निर्मिती
+            करणारे एक अग्रगण्य डिजिटल सेवा नेटवर्क उभारणे.
+          </p>
+        </article>
+        <article class="card">
+          <h3>🏆 Goals (उद्दिष्टे)</h3>
+          <ul class="feature-list">
+            <li>लाखो नागरिकांना थेट ऑनलाइन सेवा देणे</li>
+            <li>वेगवेगळ्या समस्यांसाठी स्वतंत्र व उपयुक्त ॲप्स तयार करणे</li>
+            <li>१००% पारदर्शक व विश्वासार्ह ग्राहक सपोर्ट राखणे</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Director Profile & Message -->
+    <section class="section-block card">
+      <h2 class="section-title" style="margin-bottom: 12px;">👤 संचालकांचे मनोगत व माहिती</h2>
+      <p style="color:#94a3b8; margin-bottom:14px;">
+        <strong style="color:#fff;">Jagan Aban Wayandeshkar</strong> — Founder &amp; Proprietor, Krishna Infotech (Hingoli)
+      </p>
+      <div class="quote-box">
+        <p>
+          “डिजिटल सेवा केंद्राच्या माध्यमातून रोज शेकडो नागरिक, शेतकरी आणि तरुणांशी संवाद साधताना मला एक गोष्ट प्रकर्षाने
+          जाणवली — लोकांना केवळ सेवा नको, तर योग्य मार्गदर्शन, वेळेत काम आणि विश्वासार्ह माध्यम हवे असते. आज तंत्रज्ञानाने
+          जग जवळ आणले आहे, पण त्याचा खरा फायदा तेव्हाच होतो जेव्हा ते सामान्य माणसाच्या भाषेत आणि त्याच्या खिशाला परवडणारे
+          असते.”
+        </p>
+        <p style="margin-top:12px;">
+          “<strong>काम सेतू (KamSetu)</strong> ही केवळ एक सुरुवात आहे. आम्हाला अशाच प्रकारे समाजातील प्रत्येक घटकाची सेवा
+          करायची आहे. भविष्यात आम्ही वेगवेगळ्या समस्यांवर आधारित स्वतंत्र डिजिटल ॲप्स तयार करून नागरिकांना घरबसल्या
+          ऑनलाइन सेवा देण्याचा संकल्प केला आहे. तुमचा विश्वास आणि सहकार्य हीच आमची खरी ताकद आहे.”
+        </p>
+        <div class="director-meta">— जगन आबन वायंदेशकर, संचालक, Krishna Infotech</div>
+      </div>
+    </section>
+
+    <!-- 4. Journey So Far -->
+    <section class="section-block card">
+      <h2 class="section-title">🛣️ आतापर्यंतचा प्रवास (Our Journey)</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="t-badge">सुरुवात</div>
+          <div>
+            <h4>Krishna Infotech ची स्थापना</h4>
+            <p>हिंगोली येथे ऑनलाइन सेवा केंद्र, कागदपत्र सहाय्य आणि नागरिक सुविधांच्या माध्यमातून लोकसेवेची सुरुवात.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-badge">विस्तार</div>
+          <div>
+            <h4>अधिकृत डिजिटल व बँकिंग सेवा</h4>
+            <p>CSC, आधार सेवा व बँकिंग सुविधा जोडून हजारो ग्रामीण व शहरी कुटुंबांना विश्वासार्ह सेवा प्रदान.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="t-badge">नवा टप्पा</div>
+          <div>
+            <h4>काम सेतू (KamSetu) चा जन्म</h4>
+            <p>स्थानिक रोजगार आणि सेवा देवाण-घेवाणीसाठी स्वतःचा डिजिटल प्लॅटफॉर्म (kamsetu.online) विकसित करून सर्वांसाठी खुला केला.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Future Plans -->
+    <section class="section-block card">
+      <h2 class="section-title">🔮 भविष्यातील योजना (Future Plans)</h2>
+      <p>
+        <strong>Krishna Infotech</strong> चे पुढचे पाऊल म्हणजे एकाच ॲपपुरते मर्यादित न राहता, समाजातील
+        <strong>वेगवेगळ्या समस्यांसाठी वेगवेगळे समर्पित (Dedicated) ॲप्स</strong> तयार करून नागरिकांना घरबसल्या
+        ऑनलाइन सेवा देणे:
+      </p>
+      <div class="grid-3" style="margin-top: 18px;">
+        <div class="timeline-item" style="grid-template-columns:1fr;">
+          <h4>💼 रोजगार व कौशल्य विस्तार</h4>
+          <p>काम सेतू ॲपच्या माध्यमातून तालुका व जिल्हा स्तरावर कुशल कामगार आणि स्थानिक उद्योगांना मोठ्या प्रमाणात जोडणे.</p>
+        </div>
+        <div class="timeline-item" style="grid-template-columns:1fr;">
+          <h4>🌾 शेतकरी व ग्रामीण सेवा ॲप्स</h4>
+          <p>सरकारी योजना, अर्ज प्रक्रिया आणि आवश्यक मार्गदर्शनासाठी सोपी व मराठी भाषेतील डिजिटल साधने तयार करणे.</p>
+        </div>
+        <div class="timeline-item" style="grid-template-columns:1fr;">
+          <h4>⚡ दैनंदिन ऑनलाइन सुविधा</h4>
+          <p>नागरिकांचे कागदपत्र, अर्ज आणि स्थानिक गरजा झटपट पूर्ण करण्यासाठी नवीन समस्या-आधारित ॲप्स लाँच करणे.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Team Section -->
+    <section class="section-block">
+      <h2 class="section-title">👥 आमची टीम (Our Team)</h2>
+      <div class="grid-3">
+        <article class="card team-card">
+          <div class="avatar-circle">👨‍💼</div>
+          <h3>Jagan Aban Wayandeshkar</h3>
+          <span class="team-role">Founder &amp; Director</span>
+          <p>दृष्टीकोन, धोरण आणि नागरिक-केंद्रित डिजिटल सेवांचे नेतृत्व.</p>
+        </article>
+        <article class="card team-card">
+          <div class="avatar-circle">💻</div>
+          <h3>Tech &amp; Development Team</h3>
+          <span class="team-role">App &amp; Platform Operations</span>
+          <p>काम सेतू आणि आगामी नवीन ॲप्सची सुरक्षा, डिझाइन आणि तांत्रिक विकास.</p>
+        </article>
+        <article class="card team-card">
+          <div class="avatar-circle">🎧</div>
+          <h3>Customer Support Team</h3>
+          <span class="team-role">Helpdesk &amp; Grievance Redressal</span>
+          <p>वापरकर्त्यांच्या शंका, तक्रारी व तांत्रिक अडचणींचे जलद आणि तत्पर निवारण.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section-block hero-about" style="padding: 34px 26px;">
+      <h2 style="color:#fff; margin-bottom:10px;">आमच्याशी संपर्क साधा</h2>
+      <p style="margin-bottom:8px;">
+        काही प्रश्न, सूचना किंवा व्यावसायिक सहकार्यासाठी आमच्याशी थेट संपर्क साधा.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-wa" href="https://wa.me/917620273910?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%20Krishna%20Infotech%20(KamSetu)%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%95%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank">
+          💬 WhatsApp वर संपर्क साधा
+        </a>
+        <a class="btn" href="contact.html">Contact Us पेज पहा</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="refund.html">Refund</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p style="margin-top:10px;">© Krishna Infotech (Proprietorship), Hingoli • kamsetu.online • Support: support.krishnainfotech@gmail.com</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var wrap = document.getElementById("tickerWrap");
+      var track = document.getElementById("tickerTrack");
+      if (wrap && track) {
+        var paused = false;
+        var pos = 0;
+        var speed = 1.1;
+        wrap.addEventListener("mouseenter", function () { paused = true; });
+        wrap.addEventListener("mouseleave", function () { paused = false; });
+        function step() {
+          if (!paused) {
+            pos -= speed;
+            var half = track.scrollWidth / 2;
+            if (half > 0 && Math.abs(pos) >= half) pos = 0;
+            track.style.transform = "translate3d(" + pos + "px, 0, 0)";
+          }
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    });
+  </script>
+</body>
+</html>
