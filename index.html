@@ -3,266 +3,750 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pricing &amp; Payments — KamSetu | Krishna Infotech</title>
+  <title>काम सेतू (KamSetu) — Krishna Infotech | Hingoli</title>
   <style>
     :root {
-      --bg: #f6f8fb;
-      --card: #ffffff;
-      --text: #16202a;
-      --muted: #52606d;
-      --accent: #0f52ba;
-      --accent-soft: #eaf1fc;
-      --border: #dce3ec;
+      --bg1: #070d1b;
+      --bg2: #111d3a;
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-strong: rgba(255, 255, 255, 0.14);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #34d399;
+      --gold: #fbbf24;
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
       color: var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      min-height: 100vh;
       line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
     }
-    .container {
-      max-width: 980px;
+
+    /* Floating Background Orbs */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.42;
+      animation: floatOrb 15s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 420px; height: 420px; background: var(--accent); top: -110px; left: -90px; }
+    .orb-2 { width: 460px; height: 460px; background: var(--accent-2); top: 15%; right: -120px; animation-delay: -5s; }
+    .orb-3 { width: 340px; height: 340px; background: var(--success); bottom: -90px; left: 30%; opacity: 0.25; animation-delay: -10s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(35px, 25px) scale(1.08); }
+      100% { transform: translate(-25px, -20px) scale(0.95); }
+    }
+
+    /* Sticky Glass Navbar (Top Right Menu) */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(7, 13, 27, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+      animation: slideDown 0.6s ease-out;
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .nav-inner {
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 32px 20px 56px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
-    header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px;
-      margin-bottom: 24px;
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 14px var(--success);
+      animation: pulseDot 2s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+    .brand span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-left: auto;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-2px);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.32);
+    }
+
+    /* Hero + Animated Circle Hub */
+    .hero {
+      padding: 42px 32px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 30px;
+      animation: fadeScale 0.75s ease-out;
+    }
+    @keyframes fadeScale {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-actions, .hero-meta { justify-content: center; }
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
       font-size: 13px;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
-    h1 { margin: 0 0 8px; font-size: 30px; }
-    h2 { margin: 0 0 12px; font-size: 20px; }
-    p { margin: 0 0 12px; color: var(--muted); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+    .hero h1 {
+      font-size: clamp(28px, 4.2vw, 44px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #fff, #bae6fd, #c7d2fe, #fff);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s linear infinite;
     }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
+    @keyframes shimmer { to { background-position: 220% center; } }
+    .hero p { color: var(--muted); font-size: 16px; margin-bottom: 22px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    .btn {
+      padding: 12px 22px;
       border-radius: 14px;
-      padding: 22px;
-    }
-    .price {
-      font-size: 28px;
+      text-decoration: none;
       font-weight: 700;
-      color: var(--text);
-      margin: 6px 0 10px;
+      font-size: 14.5px;
+      border: 1px solid var(--glass-border);
+      transition: all 0.25s ease;
+      cursor: pointer;
     }
-    ul { margin: 0; padding-left: 18px; color: var(--muted); }
-    li { margin-bottom: 6px; }
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #070d1b;
+      border: none;
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.35);
     }
-    .step {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-    }
-    .step-num {
-      display: inline-block;
-      width: 28px;
-      height: 28px;
-      line-height: 28px;
-      text-align: center;
-      border-radius: 50%;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 8px;
-    }
-    .table-wrap {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      overflow-x: auto;
-      margin-bottom: 24px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 660px;
-      font-size: 14px;
-    }
-    th, td {
-      text-align: left;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-    th { background: var(--bg); color: var(--text); }
-    .note {
-      background: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 14px 16px;
-      color: var(--text);
-      margin-bottom: 24px;
-      font-size: 14px;
-    }
-    footer {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      font-size: 14px;
+    .btn-primary:hover { transform: translateY(-3px) scale(1.02); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); transform: translateY(-3px); }
+
+    .hero-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
       color: var(--muted);
     }
-    footer a { color: var(--accent); text-decoration: none; margin-right: 12px; }
+    .meta-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Animated 4-Circle Feature Hub */
+    .circle-hub {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+    }
+    .orbit-ring {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      animation: spinSlow 24s linear infinite;
+    }
+    .orbit-ring-2 {
+      position: absolute;
+      inset: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      animation: spinReverse 18s linear infinite;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes spinReverse { to { transform: rotate(-360deg); } }
+
+    .center-circle {
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(129, 140, 248, 0.28));
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 2;
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.32);
+      animation: floatNode 4s ease-in-out infinite;
+    }
+    .center-circle strong { font-size: 16px; color: #fff; }
+    .center-circle small { font-size: 11.5px; color: #bae6fd; }
+
+    .node-circle {
+      position: absolute;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      z-index: 3;
+    }
+    .node-circle:hover {
+      transform: scale(1.12);
+      border-color: var(--accent);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+    }
+    .node-1 { top: 0; left: 50%; transform: translateX(-50%); animation: bob1 4.2s ease-in-out infinite; }
+    .node-2 { right: 0; top: 50%; transform: translateY(-50%); animation: bob2 4.6s ease-in-out infinite; }
+    .node-3 { bottom: 0; left: 50%; transform: translateX(-50%); animation: bob3 4.4s ease-in-out infinite; }
+    .node-4 { left: 0; top: 50%; transform: translateY(-50%); animation: bob4 4.8s ease-in-out infinite; }
+
+    @keyframes bob1 { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -6px); } }
+    @keyframes bob2 { 0%,100% { transform: translate(0, -50%); } 50% { transform: translate(6px, -50%); } }
+    @keyframes bob3 { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+    @keyframes bob4 { 0%,100% { transform: translate(0, -50%); } 50% { transform: translate(-6px, -50%); } }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .section-head h2 { font-size: 24px; font-weight: 800; }
+    .section-head p { color: var(--muted); font-size: 14.5px; }
+
+    /* Moving / Tilt Service Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .tilt-card {
+      padding: 24px;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .tilt-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, transparent 35%, rgba(255,255,255,0.12) 50%, transparent 65%);
+      transform: translateX(-120%);
+      transition: transform 0.65s ease;
+      pointer-events: none;
+    }
+    .tilt-card:hover::after { transform: translateX(120%); }
+    .tilt-card:hover { background: var(--glass-strong); border-color: rgba(56,189,248,0.5); }
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 14px;
+    }
+    .tilt-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .tilt-card p { color: var(--muted); font-size: 14.5px; }
+
+    /* Interactive Feature Box: Plan Tabs + Fee Calculator */
+    .feature-box {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      margin-bottom: 32px;
+    }
+    @media (max-width: 860px) { .feature-box { grid-template-columns: 1fr; } }
+
+    .plan-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #070d1b;
+      border-color: transparent;
+    }
+    .plan-preview {
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .plan-preview .amt { font-size: 30px; font-weight: 800; color: var(--accent); margin: 6px 0; }
+
+    .calc-panel label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+    .calc-panel input[type="range"] { width: 100%; accent-color: var(--accent); margin-bottom: 14px; }
+    .calc-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .stat-card {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      text-align: center;
+    }
+    .stat-card small { display: block; color: var(--muted); font-size: 12px; }
+    .stat-card strong { font-size: 18px; color: #fff; }
+
+    /* Running Partner Cards (Right to Left Marquee) */
+    .marquee-section {
+      padding: 26px 0;
+      margin-bottom: 32px;
+      overflow: hidden;
+    }
+    .marquee-head { padding: 0 24px 16px; }
+    .marquee-track {
+      display: flex;
+      gap: 18px;
+      width: max-content;
+      padding: 0 24px;
+      animation: moveRightToLeft 26s linear infinite;
+    }
+    .marquee-section:hover .marquee-track { animation-play-state: paused; }
+    @keyframes moveRightToLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .partner-card {
+      min-width: 245px;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(14px);
+      flex-shrink: 0;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .partner-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .partner-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .partner-card h4 { font-size: 16px; color: #fff; margin-bottom: 4px; }
+    .partner-card p { font-size: 13px; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      background: rgba(7, 13, 27, 0.82);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--glass-border);
+      padding: 40px 20px;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    footer h4 { color: #fff; font-size: 15px; margin-bottom: 10px; }
+    footer p, footer a {
+      color: var(--muted);
+      font-size: 14px;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 6px;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    footer a:hover { color: var(--accent); transform: translateX(4px); }
+    .copy {
+      max-width: 1180px;
+      margin: 26px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="badge">KamSetu • Transparent Pricing</span>
-      <h1>पारदर्शक दर व सुरक्षित पेमेंट (Pricing &amp; Payments)</h1>
-      <p>
-        कोणतेही छुपे शुल्क नाहीत. <strong>Krishna Infotech</strong> अंतर्गत <strong>KamSetu</strong>
-        (<code>kamsetu.online</code>) वर सेवा विनंती, प्लॅन प्रवेश आणि अधिकृत पेमेंट गेटवेद्वारे
-        (Easebuzz) स्पष्ट व्यवहार केले जातात.
-      </p>
-    </header>
 
-    <section class="grid" aria-label="Plans and Fees">
-      <article class="card">
-        <h2>नोंदणी व ब्राउझिंग</h2>
-        <div class="price">₹0 <span style="font-size:14px;font-weight:400;">/ कायम मोफत</span></div>
-        <ul>
-          <li>OTP द्वारे मोफत खाते नोंदणी</li>
-          <li>स्थानिक सेवा व कामांची यादी पाहणे</li>
-          <li>मासिक सबस्क्रिप्शन शुल्क नाही</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h2>प्रवेश प्लॅन्स (Optional)</h2>
-        <div class="price">₹49 – ₹299</div>
-        <ul>
-          <li>Starter — ₹49 (मूलभूत प्रवेश व पावती)</li>
-          <li>Standard — ₹99 (विस्तारित सेवा माहिती)</li>
-          <li>Extended — ₹299 (अधिकतम सुविधा दृश्यमानता)</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h2>पूर्ण कामावरील सुविधा शुल्क</h2>
-        <div class="price">कमाल 10%</div>
-        <ul>
-          <li>काम पूर्ण व पुष्टी झाल्यानंतरच लागू</li>
-          <li>लागू कर / GST (असल्यास) चेकआउटपूर्वी स्पष्ट</li>
-          <li>डिजिटल पावती व व्यवहार स्थिती उपलब्ध</li>
-        </ul>
-      </article>
-    </section>
-
-    <section class="steps" aria-label="Payment Flow">
-      <div class="step">
-        <div class="step-num">1</div>
-        <h2>सेवा / काम नोंदणी</h2>
-        <p>अंदाजित बजेटसह कामाची किंवा सेवेची विनंती नोंदवली जाते.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <h2>पेमेंट पुष्टी</h2>
-        <p>Easebuzz द्वारे (UPI, Card, Net Banking) अधिकृत पेमेंट पूर्ण होते.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <h2>निवड व अंमलबजावणी</h2>
-        <p>पात्र सेवा प्रदात्याची निवड होऊन काम पूर्ण केले जाते.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <h2>सेटलमेंट</h2>
-        <p>पुष्टीनंतर मान्य दराच्या 90% रक्कम प्रदात्यास व 10% प्लॅटफॉर्म शुल्क.</p>
-      </div>
-    </section>
-
-    <section class="table-wrap" aria-label="Sample Calculation">
-      <h2>नमुना गणना (Sample Calculation)</h2>
-      <p>टीप: खालील उदाहरणात <strong>मान्य दरावर (Accepted Bid)</strong> 10% शुल्क मोजले आहे; अतिरिक्त बजेट असल्यास त्यावर शुल्क आकारले जात नाही.</p>
-      <table>
-        <thead>
-          <tr>
-            <th>श्रेणी</th>
-            <th>अंदाजित बजेट</th>
-            <th>मान्य दर (Bid)</th>
-            <th>अतिरिक्त रक्कम (No Fee)</th>
-            <th>सुविधा शुल्क (10%)</th>
-            <th>प्रदात्यास रक्कम (90%)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Laptop Repair (Skilled)</td>
-            <td>₹1,000</td>
-            <td>₹500</td>
-            <td>₹500</td>
-            <td>₹50</td>
-            <td>₹450</td>
-          </tr>
-          <tr>
-            <td>AC Repair (Skilled)</td>
-            <td>₹5,000</td>
-            <td>₹4,000</td>
-            <td>₹1,000</td>
-            <td>₹400</td>
-            <td>₹3,600</td>
-          </tr>
-          <tr>
-            <td>Construction Helper (Unskilled)</td>
-            <td>₹2,000</td>
-            <td>₹2,000</td>
-            <td>₹0</td>
-            <td>₹200</td>
-            <td>₹1,800</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <div class="note">
-      <strong>Integration Status:</strong> KamSetu चे पेमेंट फ्लो Easebuzz सोबत अंतिम चाचणी व
-      डिप्लॉयमेंट पडताळणीच्या टप्प्यात आहे. कोणताही प्रत्यक्ष व्यवहार करण्यापूर्वी अंतिम दर व
-      परतावा नियम चेकआउट स्क्रीनवर दाखवले जातात.
-    </div>
-
-    <footer>
-      <p><strong>Krishna Infotech</strong> (Proprietor: Jagan Aban Wayandeshkar)</p>
-      <p>Opposite Abhijeet Plaza, Near Old Panchayat Samiti, Shivaji Nagar, Hingoli, Maharashtra</p>
-      <p>
-        Email: <code>support.krishnainfotech@gmail.com</code> •
-        Phone: <strong>7620273910</strong>, <strong>7058987821</strong>
-      </p>
-      <div>
-        <a href="/privacy.html">Privacy Policy</a>
-        <a href="/terms.html">Terms &amp; Conditions</a>
-        <a href="/refund.html">Refund Policy</a>
-        <a href="/index.html">Home</a>
-      </div>
-      <p style="margin-top:10px;">© 2026 Krishna Infotech (KamSetu). All rights reserved.</p>
-    </footer>
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
   </div>
+
+  <!-- Top Navigation (Right Aligned) -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span>
+        काम सेतू • <span>KamSetu</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html">Refund</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero + 4-Circle Feature Hub -->
+    <section class="glass hero">
+      <div>
+        <span class="pill">Krishna Infotech • Hingoli</span>
+        <h1>काम सेतू — पारदर्शक सेवा व डिजिटल पेमेंट पोर्टल</h1>
+        <p>
+          स्थानिक सेवा, रोजगार संधी, नागरिक सहाय्य आणि सुरक्षित ऑनलाइन व्यवहार एकाच ठिकाणी.
+          सर्व दर, <strong>कमाल 10% सुविधा शुल्क</strong> व परतावा नियम पेमेंटपूर्वी स्पष्ट.
+        </p>
+        <div class="hero-actions">
+          <a href="pricing.html" class="btn btn-primary">प्लॅन्स व दर पहा</a>
+          <a href="contact.html" class="btn btn-ghost">संपर्क साधा</a>
+        </div>
+        <div class="hero-meta">
+          <span class="meta-chip">Domain: kamsetu.online</span>
+          <span class="meta-chip">Plans: ₹49 – ₹299</span>
+          <span class="meta-chip">Refund: 5–7 दिवस</span>
+        </div>
+      </div>
+
+      <div class="circle-hub" aria-label="KamSetu Circle Features">
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring-2"></div>
+        <div class="center-circle">
+          <strong>KamSetu</strong>
+          <small>≤ 10% Fee</small>
+        </div>
+        <button type="button" class="node-circle node-1" onclick="selectPlan('starter')">₹49<br>Starter</button>
+        <button type="button" class="node-circle node-2" onclick="selectPlan('standard')">₹99<br>Standard</button>
+        <button type="button" class="node-circle node-3" onclick="selectPlan('extended')">₹299<br>Extended</button>
+        <button type="button" class="node-circle node-4" onclick="location.href='pricing.html'">Easebuzz<br>PG</button>
+      </div>
+    </section>
+
+    <!-- Moving / Tilt Cards -->
+    <div class="section-head reveal">
+      <div>
+        <h2>प्रमुख वैशिष्ट्ये</h2>
+        <p>कार्डवर माउस हलवा — प्रत्येक विभागात पारदर्शकता व सुरक्षितता.</p>
+      </div>
+    </div>
+    <section class="grid-3">
+      <article class="glass tilt-card reveal">
+        <div class="icon-badge">⚡</div>
+        <h3>त्वरित सेवा जोडणी</h3>
+        <p>कुशल व अकुशल कामगार, स्थानिक सेवा आणि ग्राहकांमध्ये थेट व स्पष्ट संवाद.</p>
+      </article>
+      <article class="glass tilt-card reveal">
+        <div class="icon-badge">🛡️</div>
+        <h3>अनुपालन व सुरक्षा</h3>
+        <p>Privacy, Refund, Terms आणि Grievance संपर्क सर्व पानांवर स्वतंत्रपणे उपलब्ध.</p>
+      </article>
+      <article class="glass tilt-card reveal">
+        <div class="icon-badge">💳</div>
+        <h3>स्पष्ट सेटलमेंट</h3>
+        <p>काम पूर्ण व पुष्टी झाल्यानंतरच लागू शुल्क व डिजिटल पावतीची खात्री.</p>
+      </article>
+    </section>
+
+    <!-- Interactive Plan Tabs + Live Commission Calculator -->
+    <section class="glass feature-box reveal">
+      <div>
+        <h2 style="font-size:20px;margin-bottom:10px;">त्वरित प्लॅन तपासणी</h2>
+        <div class="plan-tabs">
+          <button type="button" class="tab-btn active" data-plan="starter" onclick="selectPlan('starter')">Starter ₹49</button>
+          <button type="button" class="tab-btn" data-plan="standard" onclick="selectPlan('standard')">Standard ₹99</button>
+          <button type="button" class="tab-btn" data-plan="extended" onclick="selectPlan('extended')">Extended ₹299</button>
+        </div>
+        <div class="plan-preview" id="planPreview">
+          <strong style="color:#fff;">Starter Access Plan</strong>
+          <div class="amt">₹49 <span style="font-size:13px;color:var(--muted);">/ प्लॅन</span></div>
+          <p style="color:var(--muted);font-size:14px;">प्राथमिक प्लॅटफॉर्म प्रवेश आणि ऑनलाइन पावती. लागू असल्यास कमाल 10% सुविधा शुल्क स्पष्ट.</p>
+        </div>
+      </div>
+
+      <div class="calc-panel">
+        <h2 style="font-size:20px;margin-bottom:10px;">10% सुविधा शुल्क कॅल्क्युलेटर</h2>
+        <label for="bidRange">मान्य कामाची रक्कम (Accepted Bid): <strong id="bidLabel">₹2,000</strong></label>
+        <input type="range" id="bidRange" min="500" max="10000" step="100" value="2000" oninput="updateCalc()" />
+        <div class="calc-stats">
+          <div class="stat-card">
+            <small>सुविधा शुल्क (10%)</small>
+            <strong id="feeVal">₹200</strong>
+          </div>
+          <div class="stat-card">
+            <small>प्रदात्यास (90%)</small>
+            <strong id="payoutVal">₹1,800</strong>
+          </div>
+          <div class="stat-card">
+            <small>परतावा कालावधी</small>
+            <strong>5–7 दिवस</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Running Partner Cards (Right to Left) -->
+    <section class="glass marquee-section reveal" aria-label="Partner Services">
+      <div class="marquee-head">
+        <h2 style="font-size:21px;">सेवा व भागीदार नेटवर्क (Right to Left)</h2>
+        <p style="color:var(--muted);font-size:13.5px;">कार्डवर माउस नेल्यास स्क्रोल थांबेल.</p>
+      </div>
+      <div class="marquee-track">
+        <!-- Set 1 -->
+        <div class="partner-card"><span class="partner-tag">CSC</span><h4>CSC Services</h4><p>नागरिक व डिजिटल केंद्र सेवा</p></div>
+        <div class="partner-card"><span class="partner-tag">Banking</span><h4>Bank BC</h4><p>अधिकृत बँकिंग प्रतिनिधी सहाय्य</p></div>
+        <div class="partner-card"><span class="partner-tag">Protection</span><h4>Insurance Services</h4><p>विमा माहिती व सहाय्य</p></div>
+        <div class="partner-card"><span class="partner-tag">Identity</span><h4>Aadhaar Services</h4><p>पडताळणी व सहाय्य मार्गदर्शन</p></div>
+        <div class="partner-card"><span class="partner-tag">PAN</span><h4>Aadiyogi Fintech PAN</h4><p>आदियोगी फिनटेक पॅन सेवा</p></div>
+        <div class="partner-card"><span class="partner-tag">PAN</span><h4>UTI PAN Seva</h4><p>UTI पॅन कार्ड सेवा सहाय्य</p></div>
+        <div class="partner-card"><span class="partner-tag">Gateway</span><h4>Easebuzz PG</h4><p>सुरक्षित ऑनलाइन पेमेंट गेटवे</p></div>
+
+        <!-- Set 2 (Seamless Loop) -->
+        <div class="partner-card"><span class="partner-tag">CSC</span><h4>CSC Services</h4><p>नागरिक व डिजिटल केंद्र सेवा</p></div>
+        <div class="partner-card"><span class="partner-tag">Banking</span><h4>Bank BC</h4><p>अधिकृत बँकिंग प्रतिनिधी सहाय्य</p></div>
+        <div class="partner-card"><span class="partner-tag">Protection</span><h4>Insurance Services</h4><p>विमा माहिती व सहाय्य</p></div>
+        <div class="partner-card"><span class="partner-tag">Identity</span><h4>Aadhaar Services</h4><p>पडताळणी व सहाय्य मार्गदर्शन</p></div>
+        <div class="partner-card"><span class="partner-tag">PAN</span><h4>Aadiyogi Fintech PAN</h4><p>आदियोगी फिनटेक पॅन सेवा</p></div>
+        <div class="partner-card"><span class="partner-tag">PAN</span><h4>UTI PAN Seva</h4><p>UTI पॅन कार्ड सेवा सहाय्य</p></div>
+        <div class="partner-card"><span class="partner-tag">Gateway</span><h4>Easebuzz PG</h4><p>सुरक्षित ऑनलाइन पेमेंट गेटवे</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with All Page Links -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>Krishna Infotech</h4>
+        <p>Proprietor: Jagan Aban Wayandeshkar</p>
+        <p>Opposite Abhijeet Plaza, Near Old Panchayat Samiti, Shivaji Nagar, Hingoli, Maharashtra</p>
+      </div>
+      <div>
+        <h4>महत्त्वाची पृष्ठे</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="pricing.html">Pricing &amp; Plans</a>
+        <a href="contact.html">Contact Us</a>
+      </div>
+      <div>
+        <h4>धोरणे व अनुपालन</h4>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refund.html">Refund &amp; Cancellation</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+      <div>
+        <h4>सपोर्ट संपर्क</h4>
+        <a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a>
+        <a href="tel:+917620273910">Phone: 7620273910</a>
+        <a href="tel:+917058987821">Phone: 7058987821</a>
+      </div>
+    </div>
+    <div class="copy">
+      © 2026 Krishna Infotech (KamSetu — kamsetu.online). All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    const plans = {
+      starter: {
+        title: 'Starter Access Plan',
+        price: '₹49',
+        desc: 'प्राथमिक प्लॅटफॉर्म प्रवेश आणि ऑनलाइन पावती. लागू असल्यास कमाल 10% सुविधा शुल्क स्पष्ट.'
+      },
+      standard: {
+        title: 'Standard Access Plan',
+        price: '₹99',
+        desc: 'विस्तारित सेवा माहिती, जलद शोध आणि पारदर्शक व्यवहार स्थिती.'
+      },
+      extended: {
+        title: 'Extended Access Plan',
+        price: '₹299',
+        desc: 'अधिकतम सुविधा दृश्यमानता, प्राधान्य सहाय्य व संपूर्ण तपशीलवार पावती.'
+      }
+    };
+
+    function selectPlan(key) {
+      const p = plans[key];
+      if (!p) return;
+      document.getElementById('planPreview').innerHTML = `
+        <strong style="color:#fff;">${p.title}</strong>
+        <div class="amt">${p.price} <span style="font-size:13px;color:var(--muted);">/ प्लॅन</span></div>
+        <p style="color:var(--muted);font-size:14px;">${p.desc}</p>
+      `;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.plan === key);
+      });
+    }
+
+    function updateCalc() {
+      const bid = Number(document.getElementById('bidRange').value);
+      const fee = Math.round(bid * 0.10);
+      const payout = bid - fee;
+      document.getElementById('bidLabel').textContent = '₹' + bid.toLocaleString('en-IN');
+      document.getElementById('feeVal').textContent = '₹' + fee.toLocaleString('en-IN');
+      document.getElementById('payoutVal').textContent = '₹' + payout.toLocaleString('en-IN');
+    }
+
+    // Card Tilt on Mouse Move
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(800px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 65);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    updateCalc();
+  </script>
 </body>
 </html>
