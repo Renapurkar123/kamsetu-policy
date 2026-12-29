@@ -1,825 +1,268 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="mr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>काम सेतू (KamSetu) — आधुनिक सेवा व अनुपालन पोर्टल | Krishna Infotech</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing &amp; Payments — KamSetu | Krishna Infotech</title>
   <style>
     :root {
-      --bg: #050a14;
-      --surface: #0d172a;
-      --surface-2: #13223d;
-      --ink: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #2563eb;
-      --primary-2: #0ea5e9;
-      --accent: #10b981;
-      --gold: #f59e0b;
-      --warn-bg: #1e1706;
-      --warn-text: #fde68a;
-      --border: rgba(148, 163, 184, 0.2);
-      --radius: 20px;
-      --shadow: 0 24px 70px rgba(2, 6, 23, 0.65);
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #16202a;
+      --muted: #52606d;
+      --accent: #0f52ba;
+      --accent-soft: #eaf1fc;
+      --border: #dce3ec;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.28), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.20), transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12), transparent 48%),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.75;
-      overflow-x: hidden;
-    }
-
-    /* ===== Computer-Origin Zoom-In & Zoom-Out Welcome Overlay ===== */
-    .pc-welcome-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 2500;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background: rgba(2, 6, 23, 0.62);
-      backdrop-filter: blur(8px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.35s ease;
-    }
-    .pc-welcome-backdrop.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .pc-welcome-card {
-      width: min(560px, 94vw);
-      padding: 32px 28px;
-      border-radius: 26px;
-      text-align: center;
-      color: #f8fafc;
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(30, 58, 138, 0.94));
-      border: 1px solid rgba(125, 211, 252, 0.55);
-      box-shadow: 0 30px 90px rgba(2, 6, 23, 0.85), 0 0 40px rgba(14, 165, 233, 0.28);
-      transform-origin: 50% 78%;
-      transform: translate3d(0, 140px, 0) scale(0.18) rotateX(18deg);
-      opacity: 0;
-    }
-    .pc-welcome-card.anim-enter {
-      animation: pcZoomIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    .pc-welcome-card.anim-exit {
-      animation: pcZoomOut 0.7s cubic-bezier(0.7, 0, 0.84, 0) forwards;
-    }
-    @keyframes pcZoomIn {
-      0% { opacity: 0; transform: translate3d(0, 140px, 0) scale(0.18) rotateX(18deg); }
-      65% { opacity: 1; transform: translate3d(0, -8px, 0) scale(1.04) rotateX(0deg); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotateX(0deg); }
-    }
-    @keyframes pcZoomOut {
-      0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-      100% { opacity: 0; transform: translate3d(0, 120px, 0) scale(0.2); }
-    }
-    .pc-monitor-pill {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.16);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      margin-bottom: 14px;
-    }
-    .pc-welcome-title {
-      margin: 0 0 10px;
-      font-size: clamp(1.35rem, 3vw, 1.95rem);
-      font-weight: 800;
-      line-height: 1.3;
-      color: #ffffff;
-    }
-    .pc-welcome-sub {
       margin: 0;
-      font-size: clamp(1rem, 2.2vw, 1.2rem);
-      color: #bae6fd;
-      font-weight: 600;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
     }
-    .pc-welcome-actions { margin-top: 22px; }
-    .pc-btn-close {
-      cursor: pointer;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      padding: 8px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-    .pc-btn-close:hover { background: rgba(255, 255, 255, 0.22); }
-
-    /* ===== JS-Driven Right-to-Left Ticker ===== */
-    .ticker-wrap {
-      background: linear-gradient(90deg, #2b1d04, var(--warn-bg), #2b1d04);
-      border-bottom: 1px solid rgba(245, 158, 11, 0.45);
-      overflow: hidden;
-      padding: 9px 0;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      width: 100%;
-    }
-    .ticker-track {
-      display: flex;
-      align-items: center;
-      width: max-content;
-      gap: 54px;
-      will-change: transform;
-      transform: translate3d(0, 0, 0);
-    }
-    .ticker-item {
-      color: var(--warn-text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* ===== Navbar ===== */
-    header.topbar {
-      position: sticky;
-      top: 41px;
-      z-index: 950;
-      backdrop-filter: blur(16px);
-      background: rgba(5, 10, 20, 0.85);
-      border-bottom: 1px solid var(--border);
-    }
-    .topbar-inner {
-      max-width: 1180px;
+    .container {
+      max-width: 980px;
       margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      padding: 32px 20px 56px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
-    .logo-frame {
-      background: #fff;
-      padding: 5px 8px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.25);
-    }
-    .brand-logo-img { height: 34px; width: auto; object-fit: contain; }
-    .brand-title { font-size: 1.18rem; font-weight: 800; display: block; line-height: 1.15; }
-    .brand-tag { font-size: 0.75rem; color: #7dd3fc; font-weight: 600; display: block; }
-    nav { display: flex; flex-wrap: wrap; gap: 6px; }
-    nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      transition: 0.25s ease;
-    }
-    nav a:hover, nav a.active {
-      color: #fff;
-      background: rgba(37, 99, 235, 0.28);
-      border-color: rgba(125, 211, 252, 0.45);
-    }
-
-    /* ===== Jabardast Animated Buttons ===== */
-    .anim-btn {
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.95rem;
-      padding: 12px 22px;
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
-      isolation: isolate;
-    }
-    .anim-btn::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      left: -130%;
-      width: 110%;
-      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.36) 50%, transparent 80%);
-      transform: skewX(-20deg);
-      transition: left 0.6s ease;
-      z-index: -1;
-    }
-    .anim-btn:hover::before { left: 140%; }
-    .anim-btn:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 16px 34px rgba(14, 165, 233, 0.38);
-      border-color: rgba(110, 231, 183, 0.8);
-    }
-    .anim-btn:active { transform: translateY(0) scale(0.97); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #fff;
-      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.42);
-    }
-    .btn-ghost {
-      color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.07);
-    }
-    .btn-emerald {
-      background: linear-gradient(135deg, #059669, #10b981);
-      color: #fff;
-      border-color: rgba(167, 243, 208, 0.5);
-      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.32);
-    }
-    .btn-indigo {
-      background: linear-gradient(135deg, #4f46e5, #0ea5e9);
-      color: #fff;
-      border-color: rgba(165, 243, 252, 0.45);
-    }
-    .btn-amber {
-      background: linear-gradient(135deg, #d97706, #f59e0b);
-      color: #091122;
-      border-color: rgba(254, 243, 199, 0.65);
-    }
-    .btn-cyan {
-      background: linear-gradient(135deg, #0284c7, #22d3ee);
-      color: #041322;
-      border-color: rgba(207, 250, 254, 0.7);
-    }
-
-    /* ===== Hero Section ===== */
-    .hero {
-      max-width: 1180px;
-      margin: 34px auto 0;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 28px;
-      align-items: stretch;
-    }
-    .hero-main {
-      position: relative;
-      overflow: hidden;
-      border-radius: 26px;
-      padding: 40px 36px;
-      background: linear-gradient(145deg, rgba(19, 34, 61, 0.94), rgba(9, 17, 34, 0.96));
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      box-shadow: var(--shadow);
-    }
-    .hero-main::after {
-      content: "";
-      position: absolute;
-      width: 320px;
-      height: 320px;
-      right: -90px;
-      top: -90px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 70%);
-      pointer-events: none;
-      animation: pulseGlow 5s ease-in-out infinite;
-    }
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); opacity: 0.7; }
-      50% { transform: scale(1.14); opacity: 1; }
+      padding: 28px;
+      margin-bottom: 24px;
     }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: #6ee7b7;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 3.05rem);
-      line-height: 1.18;
-      margin-bottom: 14px;
-      background: linear-gradient(90deg, #ffffff, #bae6fd 55%, #6ee7b7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero p { color: #cbd5e1; font-size: 1.02rem; max-width: 620px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
-
-    /* ===== Entity Summary Card ===== */
-    .entity-card {
-      border-radius: 26px;
-      padding: 28px;
-      background: linear-gradient(180deg, rgba(16, 29, 54, 0.95), rgba(8, 15, 30, 0.98));
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .entity-head { display: flex; justify-content: space-between; align-items: center; }
-    .entity-head h2 { font-size: 1.25rem; color: #fff; }
-    .live-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
-      color: #34d399;
-      font-weight: 700;
-    }
-    .live-dot::before {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 10px #10b981;
-    }
-    .meta-grid { display: grid; gap: 10px; }
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(148, 163, 184, 0.12);
-      font-size: 0.9rem;
-    }
-    .meta-label { color: var(--muted); }
-    .meta-val { color: #f8fafc; font-weight: 700; text-align: right; }
-
-    /* ===== Stats Strip ===== */
-    .stats-strip {
-      max-width: 1180px;
-      margin: 26px auto 0;
-      padding: 0 20px;
+    h1 { margin: 0 0 8px; font-size: 30px; }
+    h2 { margin: 0 0 12px; font-size: 20px; }
+    p { margin: 0 0 12px; color: var(--muted); }
+    .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
+      margin-bottom: 24px;
     }
-    .stat-box {
-      padding: 20px 22px;
-      border-radius: 18px;
-      background: rgba(13, 23, 42, 0.85);
-      border: 1px solid var(--border);
-    }
-    .stat-num { font-size: 1.55rem; font-weight: 800; color: #38bdf8; }
-    .stat-txt { color: var(--muted); font-size: 0.88rem; }
-
-    /* ===== Sections ===== */
-    .container { max-width: 1180px; margin: 0 auto; padding: 54px 20px 16px; }
-    .section-head { margin-bottom: 24px; }
-    .section-head h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin-bottom: 6px; }
-    .section-head p { color: var(--muted); max-width: 720px; }
-
-    /* ===== Interactive Plan Preview ===== */
-    .preview-box {
-      background: linear-gradient(180deg, rgba(19, 34, 61, 0.92), rgba(10, 18, 36, 0.96));
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-    }
-    .plan-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 22px; }
-    .plan-tab {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: #cbd5e1;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      transition: 0.22s ease;
-    }
-    .plan-tab.active, .plan-tab:hover {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #fff;
-      border-color: transparent;
-      transform: translateY(-1px);
-    }
-    .preview-panel {
-      display: grid;
-      grid-template-columns: 1.4fr 0.6fr;
-      gap: 20px;
-      align-items: center;
-      padding: 22px;
-      border-radius: 18px;
-      background: rgba(5, 10, 20, 0.65);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-    }
-    .preview-price {
-      text-align: right;
-      font-size: 2.8rem;
-      font-weight: 900;
-      color: #34d399;
-      line-height: 1.05;
-    }
-    .preview-price small { display: block; font-size: 0.85rem; color: var(--muted); font-weight: 600; margin-top: 6px; }
-
-    /* ===== Compliance Cards Grid ===== */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
     .card {
-      position: relative;
-      background: linear-gradient(180deg, rgba(19, 34, 61, 0.9), rgba(11, 20, 39, 0.96));
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 26px;
-      box-shadow: var(--shadow);
-      transition: transform 0.28s ease, border-color 0.28s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
+      border-radius: 14px;
+      padding: 22px;
     }
-    .card:hover { transform: translateY(-6px); border-color: rgba(56, 189, 248, 0.55); }
-    .card h3 { font-size: 1.18rem; color: #fff; margin-bottom: 6px; }
-    .card p { color: #cbd5e1; font-size: 0.94rem; }
-
-    /* ===== Scroll Reveal (with safe fallback) ===== */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-
-    /* ===== Footer ===== */
-    footer {
-      margin-top: 64px;
-      border-top: 1px solid var(--border);
-      background: rgba(4, 8, 17, 0.96);
-      padding: 40px 20px 26px;
+    .price {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 6px 0 10px;
     }
-    .footer-inner {
-      max-width: 1180px;
-      margin: 0 auto;
+    ul { margin: 0; padding-left: 18px; color: var(--muted); }
+    li { margin-bottom: 6px; }
+    .steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 28px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
     }
-    footer h4 { color: #fff; margin-bottom: 10px; font-size: 1rem; }
-    footer p, footer li { color: var(--muted); font-size: 0.9rem; list-style: none; margin-bottom: 6px; }
-    footer a { color: #cbd5e1; text-decoration: none; }
-    footer a:hover { color: #38bdf8; }
-    .footer-bottom {
-      max-width: 1180px;
-      margin: 18px auto 0;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .step-num {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      line-height: 28px;
+      text-align: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 660px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--bg); color: var(--text); }
+    .note {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: var(--text);
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+    footer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      font-size: 14px;
       color: var(--muted);
-      font-size: 0.85rem;
     }
-
-    @media (max-width: 900px) {
-      .hero, .preview-panel { grid-template-columns: 1fr; }
-      .preview-price { text-align: left; }
-    }
+    footer a { color: var(--accent); text-decoration: none; margin-right: 12px; }
   </style>
 </head>
 <body>
-
-  <!-- Computer-Origin Zoom-In & Zoom-Out Welcome Overlay -->
-  <div class="pc-welcome-backdrop" id="pcWelcomeBackdrop" aria-live="polite">
-    <div class="pc-welcome-card" id="pcWelcomeCard">
-      <div class="pc-monitor-pill">💻 Krishna Infotech • Hingoli</div>
-      <p class="pc-welcome-title">कृष्णा इन्फोटेकमध्ये आपले सहर्ष स्वागत आहे!</p>
-      <p class="pc-welcome-sub">काम सेतू संदर्भात आम्ही आपली काय मदत करू शकतो?</p>
-      <div class="pc-welcome-actions">
-        <button type="button" class="pc-btn-close" id="pcCloseBtn">बंद करा</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="ticker-wrap" id="tickerWrap">
-    <div class="ticker-track" id="tickerTrack">
-      <span class="ticker-item">काम सेतू (KamSetu) — कृष्णा इन्फोटेक (Proprietorship), हिंगोली • kamsetu.online</span>
-      <span class="ticker-item">पारदर्शक दर: ₹49 / ₹99 / ₹299 प्लॅन्स व कमाल 10% सुविधा शुल्क (लागू असल्यास) चेकआउटपूर्वी स्पष्ट.</span>
-      <span class="ticker-item">सपोर्ट व तक्रार निवारण: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
-      <span class="ticker-item">काम सेतू (KamSetu) — कृष्णा इन्फोटेक (Proprietorship), हिंगोली • kamsetu.online</span>
-      <span class="ticker-item">पारदर्शक दर: ₹49 / ₹99 / ₹299 प्लॅन्स व कमाल 10% सुविधा शुल्क (लागू असल्यास) चेकआउटपूर्वी स्पष्ट.</span>
-      <span class="ticker-item">सपोर्ट व तक्रार निवारण: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
-    </div>
-  </div>
-
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-        <span class="logo-frame"><img class="brand-logo-img" src="logo.png" alt="काम सेतू"></span>
-        <div>
-          <span class="brand-title">काम सेतू</span>
-          <span class="brand-tag">रोजगार युक्त महाराष्ट्र</span>
-        </div>
-      </a>
-      <nav>
-        <a class="active" href="index.html">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="refund.html">Refund</a>
-        <a href="terms.html">Terms</a>
-        <a href="contact.html">Contact</a>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-main reveal">
-      <div class="badge">✔ KYC-Ready • पारदर्शक डिजिटल पेमेंट अनुपालन</div>
-      <h1>काम सेतू (KamSetu) — आधुनिक सेवा व अनुपालन पोर्टल</h1>
+  <div class="container">
+    <header>
+      <span class="badge">KamSetu • Transparent Pricing</span>
+      <h1>पारदर्शक दर व सुरक्षित पेमेंट (Pricing &amp; Payments)</h1>
       <p>
-        कृष्णा इन्फोटेकतर्फे संचलित <strong>काम सेतू</strong> हे स्थानिक सेवा, रोजगार संधी, माहिती सहाय्य आणि पारदर्शक डिजिटल पेमेंट अनुभवासाठी तयार केलेले विश्वसनीय माध्यम आहे. सर्व दर, सुविधा शुल्क व परतावा नियम पेमेंटपूर्वी स्पष्ट ठेवले जातात.
+        कोणतेही छुपे शुल्क नाहीत. <strong>Krishna Infotech</strong> अंतर्गत <strong>KamSetu</strong>
+        (<code>kamsetu.online</code>) वर सेवा विनंती, प्लॅन प्रवेश आणि अधिकृत पेमेंट गेटवेद्वारे
+        (Easebuzz) स्पष्ट व्यवहार केले जातात.
       </p>
-      <div class="cta-row">
-        <a class="anim-btn btn-primary" href="pricing.html">Pricing</a>
-        <a class="anim-btn btn-ghost" href="contact.html">Contact Us</a>
-        <button class="anim-btn btn-ghost" type="button" id="replayWelcomeBtn">स्वागत संदेश पहा</button>
-      </div>
-    </div>
+    </header>
 
-    <aside class="entity-card reveal">
-      <div class="entity-head">
-        <h2>काम सेतू</h2>
-        <span class="live-dot">सक्रिय पोर्टल</span>
-      </div>
-      <div class="meta-grid">
-        <div class="meta-row"><span class="meta-label">Domain</span><span class="meta-val">kamsetu.online</span></div>
-        <div class="meta-row"><span class="meta-label">Entity</span><span class="meta-val">Krishna Infotech (Proprietorship)</span></div>
-        <div class="meta-row"><span class="meta-label">Proprietor</span><span class="meta-val">Jagan Aban Wayandeshkar</span></div>
-        <div class="meta-row"><span class="meta-label">Location</span><span class="meta-val">Shivaji Nagar, Hingoli</span></div>
-        <div class="meta-row"><span class="meta-label">Facilitation Fee</span><span class="meta-val">Up to 10% (Disclosed)</span></div>
-      </div>
-    </aside>
-  </section>
-
-  <section class="stats-strip reveal">
-    <div class="stat-box">
-      <div class="stat-num">₹49 – ₹299</div>
-      <div class="stat-txt">लवचिक व स्पष्ट प्रवेश प्लॅन्स</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-num">≤ 10%</div>
-      <div class="stat-txt">लागू सुविधा शुल्क (चेकआउटपूर्वी स्पष्ट)</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-num">5–7 दिवस</div>
-      <div class="stat-txt">पात्र परतावा प्रक्रिया कालावधी</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-num">24–48 तास</div>
-      <div class="stat-txt">सपोर्ट व तक्रार प्राथमिक प्रतिसाद</div>
-    </div>
-  </section>
-
-  <main class="container">
-    <section class="preview-box reveal">
-      <div class="section-head" style="margin-bottom: 8px;">
-        <h2>त्वरित प्लॅन तपासणी (Interactive Preview)</h2>
-        <p>कोणत्याही प्लॅनवर क्लिक करून त्याचा तपशील पहा. सर्व व्यवहार अधिकृत पेमेंट गेटवेद्वारे सुरक्षित राहतात.</p>
-      </div>
-      <div class="plan-tabs" role="tablist">
-        <button class="plan-tab active" data-plan="starter" type="button">Starter — ₹49</button>
-        <button class="plan-tab" data-plan="standard" type="button">Standard — ₹99</button>
-        <button class="plan-tab" data-plan="extended" type="button">Extended — ₹299</button>
-      </div>
-      <div class="preview-panel">
-        <div>
-          <h3 id="previewTitle" style="font-size: 1.35rem; margin-bottom: 6px;">Starter Access Plan</h3>
-          <p id="previewDesc" style="color: #cbd5e1;">
-            प्राथमिक प्लॅटफॉर्म प्रवेश आणि मूलभूत सेवा माहिती. लागू असल्यास कमाल 10% सुविधा शुल्क चेकआउटपूर्वी स्पष्ट दिसते.
-          </p>
-        </div>
-        <div class="preview-price" id="previewPrice">
-          ₹49
-          <small>/ प्लॅन • ऑनलाइन पावती</small>
-        </div>
-      </div>
-    </section>
-
-    <section style="margin-top: 48px;" class="reveal">
-      <div class="section-head">
-        <h2>अधिकृत धोरणे व स्वतंत्र पृष्ठे</h2>
-        <p>पेमेंट भागीदार आणि वापरकर्त्यांच्या सोयीसाठी सर्व धोरणे स्वतंत्र बटणांद्वारे उपलब्ध आहेत.</p>
-      </div>
-
-      <div class="grid-3">
-        <article class="card">
-          <div>
-            <h3>Pricing &amp; Plans</h3>
-            <p>₹49, ₹99 आणि ₹299 प्लॅन्स तसेच कमाल 10% सुविधा शुल्काची सविस्तर माहिती.</p>
-          </div>
-          <a class="anim-btn btn-emerald" href="pricing.html">Pricing</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <h3>Privacy Policy</h3>
-            <p>वापरकर्ता डेटा सुरक्षा, PCI-DSS पेमेंट गेटवे आणि गोपनीयता नियम.</p>
-          </div>
-          <a class="anim-btn btn-indigo" href="privacy.html">Privacy</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <h3>Refund &amp; Cancellation</h3>
-            <p>दुबार पेमेंट, तांत्रिक त्रुटी आणि मूळ खात्यात परतावा मिळण्याची प्रक्रिया.</p>
-          </div>
-          <a class="anim-btn btn-amber" href="refund.html">Refund</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <h3>Terms &amp; Conditions</h3>
-            <p>कायदेशीर वापर, जबाबदाऱ्या आणि हिंगोली कार्यक्षेत्राचे नियम.</p>
-          </div>
-          <a class="anim-btn btn-cyan" href="terms.html">Terms</a>
-        </article>
-
-        <article class="card">
-          <div>
-            <h3>Grievance &amp; Contact</h3>
-            <p>तक्रार निवारण अधिकारी, पत्ता, ईमेल आणि हेल्पलाइन क्रमांक.</p>
-          </div>
-          <a class="anim-btn btn-primary" href="contact.html">Contact Us</a>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <h4>Krishna Infotech</h4>
-        <p>Proprietor: <strong>Jagan Aban Wayandeshkar</strong></p>
-        <p>Infront Abhijeet Plaza, Near Old Panchayat Samiti, Shivaji Nagar, Hingoli, Maharashtra</p>
-      </div>
-      <div>
-        <h4>धोरणे व दुवे</h4>
+    <section class="grid" aria-label="Plans and Fees">
+      <article class="card">
+        <h2>नोंदणी व ब्राउझिंग</h2>
+        <div class="price">₹0 <span style="font-size:14px;font-weight:400;">/ कायम मोफत</span></div>
         <ul>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="refund.html">Refund Policy</a></li>
-          <li><a href="terms.html">Terms &amp; Conditions</a></li>
-          <li><a href="contact.html">Contact Us</a></li>
+          <li>OTP द्वारे मोफत खाते नोंदणी</li>
+          <li>स्थानिक सेवा व कामांची यादी पाहणे</li>
+          <li>मासिक सबस्क्रिप्शन शुल्क नाही</li>
         </ul>
+      </article>
+
+      <article class="card">
+        <h2>प्रवेश प्लॅन्स (Optional)</h2>
+        <div class="price">₹49 – ₹299</div>
+        <ul>
+          <li>Starter — ₹49 (मूलभूत प्रवेश व पावती)</li>
+          <li>Standard — ₹99 (विस्तारित सेवा माहिती)</li>
+          <li>Extended — ₹299 (अधिकतम सुविधा दृश्यमानता)</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>पूर्ण कामावरील सुविधा शुल्क</h2>
+        <div class="price">कमाल 10%</div>
+        <ul>
+          <li>काम पूर्ण व पुष्टी झाल्यानंतरच लागू</li>
+          <li>लागू कर / GST (असल्यास) चेकआउटपूर्वी स्पष्ट</li>
+          <li>डिजिटल पावती व व्यवहार स्थिती उपलब्ध</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="steps" aria-label="Payment Flow">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h2>सेवा / काम नोंदणी</h2>
+        <p>अंदाजित बजेटसह कामाची किंवा सेवेची विनंती नोंदवली जाते.</p>
       </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h2>पेमेंट पुष्टी</h2>
+        <p>Easebuzz द्वारे (UPI, Card, Net Banking) अधिकृत पेमेंट पूर्ण होते.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h2>निवड व अंमलबजावणी</h2>
+        <p>पात्र सेवा प्रदात्याची निवड होऊन काम पूर्ण केले जाते.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h2>सेटलमेंट</h2>
+        <p>पुष्टीनंतर मान्य दराच्या 90% रक्कम प्रदात्यास व 10% प्लॅटफॉर्म शुल्क.</p>
+      </div>
+    </section>
+
+    <section class="table-wrap" aria-label="Sample Calculation">
+      <h2>नमुना गणना (Sample Calculation)</h2>
+      <p>टीप: खालील उदाहरणात <strong>मान्य दरावर (Accepted Bid)</strong> 10% शुल्क मोजले आहे; अतिरिक्त बजेट असल्यास त्यावर शुल्क आकारले जात नाही.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>श्रेणी</th>
+            <th>अंदाजित बजेट</th>
+            <th>मान्य दर (Bid)</th>
+            <th>अतिरिक्त रक्कम (No Fee)</th>
+            <th>सुविधा शुल्क (10%)</th>
+            <th>प्रदात्यास रक्कम (90%)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Laptop Repair (Skilled)</td>
+            <td>₹1,000</td>
+            <td>₹500</td>
+            <td>₹500</td>
+            <td>₹50</td>
+            <td>₹450</td>
+          </tr>
+          <tr>
+            <td>AC Repair (Skilled)</td>
+            <td>₹5,000</td>
+            <td>₹4,000</td>
+            <td>₹1,000</td>
+            <td>₹400</td>
+            <td>₹3,600</td>
+          </tr>
+          <tr>
+            <td>Construction Helper (Unskilled)</td>
+            <td>₹2,000</td>
+            <td>₹2,000</td>
+            <td>₹0</td>
+            <td>₹200</td>
+            <td>₹1,800</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <div class="note">
+      <strong>Integration Status:</strong> KamSetu चे पेमेंट फ्लो Easebuzz सोबत अंतिम चाचणी व
+      डिप्लॉयमेंट पडताळणीच्या टप्प्यात आहे. कोणताही प्रत्यक्ष व्यवहार करण्यापूर्वी अंतिम दर व
+      परतावा नियम चेकआउट स्क्रीनवर दाखवले जातात.
+    </div>
+
+    <footer>
+      <p><strong>Krishna Infotech</strong> (Proprietor: Jagan Aban Wayandeshkar)</p>
+      <p>Opposite Abhijeet Plaza, Near Old Panchayat Samiti, Shivaji Nagar, Hingoli, Maharashtra</p>
+      <p>
+        Email: <code>support.krishnainfotech@gmail.com</code> •
+        Phone: <strong>7620273910</strong>, <strong>7058987821</strong>
+      </p>
       <div>
-        <h4>सपोर्ट संपर्क</h4>
-        <p>Email: <a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a></p>
-        <p>Phone: 7620273910, 7709273910</p>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms &amp; Conditions</a>
+        <a href="/refund.html">Refund Policy</a>
+        <a href="/index.html">Home</a>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© Krishna Infotech (Proprietorship), Hingoli</span>
-      <span>kamsetu.online • Designed &amp; Developed by Krishna Infotech</span>
-    </div>
-  </footer>
-
-  <script>
-    // 0. Computer-Origin Zoom-In & Zoom-Out Welcome
-    (function () {
-      const backdrop = document.getElementById("pcWelcomeBackdrop");
-      const card = document.getElementById("pcWelcomeCard");
-      const closeBtn = document.getElementById("pcCloseBtn");
-      const replayBtn = document.getElementById("replayWelcomeBtn");
-      if (!backdrop || !card) return;
-
-      let hideTimer = null, cleanupTimer = null;
-
-      function hidePcWelcome() {
-        clearTimeout(hideTimer);
-        clearTimeout(cleanupTimer);
-        card.classList.remove("anim-enter");
-        card.classList.add("anim-exit");
-        cleanupTimer = setTimeout(() => {
-          backdrop.classList.remove("is-open");
-          card.classList.remove("anim-exit");
-        }, 720);
-      }
-
-      function showPcWelcome(durationMs = 4500) {
-        clearTimeout(hideTimer);
-        clearTimeout(cleanupTimer);
-        card.classList.remove("anim-exit", "anim-enter");
-        backdrop.classList.add("is-open");
-        void card.offsetWidth;
-        card.classList.add("anim-enter");
-        hideTimer = setTimeout(hidePcWelcome, durationMs);
-      }
-
-      window.showPcWelcome = showPcWelcome;
-
-      closeBtn?.addEventListener("click", hidePcWelcome);
-      replayBtn?.addEventListener("click", () => showPcWelcome(4500));
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) hidePcWelcome();
-      });
-
-      const startWelcomeNow = () => showPcWelcome(4500);
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", () => setTimeout(startWelcomeNow, 120));
-      } else {
-        setTimeout(startWelcomeNow, 120);
-      }
-    })();
-
-    // 1. JS-Driven Right-to-Left Ticker
-    (function () {
-      const wrap = document.getElementById("tickerWrap");
-      const track = document.getElementById("tickerTrack");
-      if (!wrap || !track) return;
-      let paused = false, pos = 0;
-      const speed = 1.15;
-      wrap.addEventListener("mouseenter", () => { paused = true; });
-      wrap.addEventListener("mouseleave", () => { paused = false; });
-      function step() {
-        if (!paused) {
-          pos -= speed;
-          const half = track.scrollWidth / 2;
-          if (half > 0 && Math.abs(pos) >= half) pos = 0;
-          track.style.transform = `translate3d(${pos}px, 0, 0)`;
-        }
-        requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    })();
-
-    // 2. Interactive Plan Preview
-    (function () {
-      const data = {
-        starter: {
-          title: "Starter Access Plan",
-          desc: "प्राथमिक प्लॅटफॉर्म प्रवेश आणि मूलभूत सेवा माहिती. लागू असल्यास कमाल 10% सुविधा शुल्क चेकआउटपूर्वी स्पष्ट दिसते.",
-          price: "₹49"
-        },
-        standard: {
-          title: "Standard Access Plan",
-          desc: "विस्तारित सेवा शोध प्रवेश, नियमित ग्राहक सहाय्य आणि पारदर्शक व्यवहार तपशील. चेकआउटपूर्वी सर्व दर स्पष्ट.",
-          price: "₹99"
-        },
-        extended: {
-          title: "Extended Access Plan",
-          desc: "दीर्घकालीन प्लॅटफॉर्म प्रवेश, प्राधान्य सपोर्ट व फॉलो-अप तसेच पात्र परतावा संरक्षण नियम.",
-          price: "₹299"
-        }
-      };
-      const tabs = document.querySelectorAll(".plan-tab");
-      const titleEl = document.getElementById("previewTitle");
-      const descEl = document.getElementById("previewDesc");
-      const priceEl = document.getElementById("previewPrice");
-
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          tabs.forEach((t) => t.classList.remove("active"));
-          tab.classList.add("active");
-          const item = data[tab.dataset.plan];
-          if (!item) return;
-          titleEl.textContent = item.title;
-          descEl.textContent = item.desc;
-          priceEl.innerHTML = `${item.price}<small>/ प्लॅन • ऑनलाइन पावती</small>`;
-        });
-      });
-    })();
-
-    // 3. Scroll Reveal with WhatsApp/WebView Fallback
-    (function () {
-      const els = document.querySelectorAll(".reveal");
-      const showAll = () => els.forEach((el) => el.classList.add("visible"));
-
-      if (!("IntersectionObserver" in window)) {
-        showAll();
-        return;
-      }
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      els.forEach((el) => io.observe(el));
-
-      setTimeout(showAll, 1200);
-    })();
-  </script>
+      <p style="margin-top:10px;">© 2026 Krishna Infotech (KamSetu). All rights reserved.</p>
+    </footer>
+  </div>
 </body>
 </html>
