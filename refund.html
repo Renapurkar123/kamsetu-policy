@@ -3,453 +3,547 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Refund, Cancellation &amp; Disputes — काम सेतू (KamSetu) | Krishna Infotech</title>
+  <title>Refund &amp; Cancellation Policy — काम सेतू (KamSetu) | Krishna Infotech</title>
+  <meta name="description" content="KamSetu (kamsetu.online) व Krishna Infotech परतावा व रद्द करणे धोरण — Easebuzz पेमेंट सेटलमेंट, कालावधी, पात्रता आणि तक्रार निवारण." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #050a14;
-      --surface: #0d172a;
-      --surface-2: #13223d;
-      --ink: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #2563eb;
-      --primary-2: #0ea5e9;
-      --accent: #10b981;
-      --warn-bg: #1e1706;
-      --warn-text: #fde68a;
-      --border: rgba(148, 163, 184, 0.2);
+      --bg-dark: #14081f;
+      --purple-deep: #2e1047;
+      --purple-main: #4a1d6e;
+      --purple-glow: #7c3aed;
+      --orange-deep: #c2410c;
+      --orange-main: #ea580c;
+      --orange-bright: #f97316;
+      --amber: #f59e0b;
+      --surface: #ffffff;
+      --surface-soft: #faf8fc;
+      --text-main: #1f1629;
+      --text-muted: #5e546b;
+      --text-light: #f8f5fc;
+      --border-soft: rgba(74, 29, 110, 0.14);
+      --shadow-sm: 0 8px 24px rgba(46, 16, 71, 0.07);
+      --shadow-md: 0 16px 38px rgba(46, 16, 71, 0.12);
+      --shadow-lg: 0 26px 60px rgba(46, 16, 71, 0.2);
       --radius: 20px;
-      --shadow: 0 24px 70px rgba(2, 6, 23, 0.65);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+    a { text-decoration: none; color: inherit; }
 
     body {
-      font-family: "Segoe UI", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.28), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.20), transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.12), transparent 48%),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.8;
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--surface-soft);
+      color: var(--text-main);
+      line-height: 1.78;
       overflow-x: hidden;
     }
 
-    /* ===== JS-Driven Right-to-Left Ticker ===== */
-    .ticker-wrap {
-      background: linear-gradient(90deg, #2b1d04, var(--warn-bg), #2b1d04);
-      border-bottom: 1px solid rgba(245, 158, 11, 0.45);
-      overflow: hidden;
-      padding: 9px 0;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      width: 100%;
-    }
-    .ticker-track {
-      display: flex;
-      align-items: center;
-      width: max-content;
-      gap: 54px;
-      will-change: transform;
-      transform: translate3d(0, 0, 0);
-    }
-    .ticker-item {
-      color: var(--warn-text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
+    /* Top Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 4px; width: 0%; z-index: 2200;
+      background: linear-gradient(90deg, var(--purple-main), var(--purple-glow), var(--orange-bright), var(--amber));
+      box-shadow: 0 0 14px rgba(249, 115, 22, 0.75);
+      transition: width 0.1s linear;
     }
 
-    /* ===== Navbar ===== */
-    header.topbar {
-      position: sticky;
-      top: 41px;
-      z-index: 950;
-      backdrop-filter: blur(16px);
-      background: rgba(5, 10, 20, 0.85);
-      border-bottom: 1px solid var(--border);
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-soft); box-shadow: 0 6px 24px rgba(46, 16, 71, 0.06);
     }
-    .topbar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+    .nav-wrapper { display: flex; align-items: center; justify-content: space-between; height: 78px; gap: 16px; }
+    .brand-logo { display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--purple-deep); }
     .logo-frame {
-      background: #fff;
-      padding: 5px 8px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.25);
+      background: #fff; padding: 5px 8px; border-radius: 13px; border: 1px solid var(--border-soft);
+      display: inline-flex; align-items: center; box-shadow: 0 8px 20px rgba(234, 88, 12, 0.2);
+      transition: transform 0.3s ease;
     }
-    .brand-logo-img { height: 34px; width: auto; object-fit: contain; }
-    .brand-title { font-size: 1.18rem; font-weight: 800; display: block; line-height: 1.15; }
-    .brand-tag { font-size: 0.75rem; color: #7dd3fc; font-weight: 600; display: block; }
-    nav { display: flex; flex-wrap: wrap; gap: 6px; }
-    nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      transition: 0.25s ease;
+    .brand-logo:hover .logo-frame { transform: rotate(-4deg) scale(1.05); }
+    .brand-logo-img { height: 38px; width: auto; object-fit: contain; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-text .mr-name {
+      font-size: 1.25rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--purple-deep), var(--orange-main));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    nav a:hover, nav a.active {
-      color: #fff;
-      background: rgba(37, 99, 235, 0.28);
-      border-color: rgba(125, 211, 252, 0.45);
-    }
+    .brand-text .en-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--orange-deep); text-transform: uppercase; }
+    .nav-menu { display: flex; align-items: center; list-style: none; gap: 6px; }
+    .nav-menu a { display: inline-block; padding: 8px 13px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; color: var(--text-main); transition: all 0.25s ease; }
+    .nav-menu a:hover, .nav-menu a.active { color: var(--orange-main); background: rgba(234, 88, 12, 0.09); transform: translateY(-1px); }
+    .nav-menu a.btn-nav { background: linear-gradient(135deg, var(--orange-main), var(--orange-deep)); color: #fff; padding: 9px 18px; margin-left: 6px; box-shadow: 0 6px 18px rgba(234, 88, 12, 0.32); }
+    .menu-toggle { display: none; background: none; border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px 10px; cursor: pointer; color: var(--purple-deep); font-size: 1.35rem; }
 
-    /* ===== Hero ===== */
-    .container { max-width: 1180px; margin: 0 auto; padding: 44px 20px 24px; }
-    .page-head {
+    /* Hero Banner */
+    .hero-banner {
       position: relative;
-      overflow: hidden;
-      text-align: center;
-      padding: 42px 28px;
-      border-radius: 26px;
-      background: linear-gradient(145deg, rgba(19, 34, 61, 0.94), rgba(9, 17, 34, 0.97));
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      box-shadow: var(--shadow);
-      margin-bottom: 32px;
+      background: linear-gradient(135deg, #160625 0%, #341152 52%, #6d2310 100%);
+      color: var(--text-light); padding: 76px 0 72px; overflow: hidden;
     }
-    .page-head::after {
-      content: "";
-      position: absolute;
-      width: 300px;
-      height: 300px;
-      left: -90px;
-      bottom: -110px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.24), transparent 70%);
-      pointer-events: none;
-      animation: pulseGlow 5.5s ease-in-out infinite;
+    .hero-orb {
+      position: absolute; border-radius: 50%; filter: blur(72px); pointer-events: none;
+      animation: orbDrift 11s ease-in-out infinite alternate;
     }
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); opacity: 0.7; }
-      50% { transform: scale(1.12); opacity: 1; }
+    .hero-orb.one { width: 440px; height: 440px; background: rgba(249, 115, 22, 0.36); top: -140px; right: -80px; }
+    .hero-orb.two { width: 360px; height: 360px; background: rgba(139, 92, 246, 0.35); bottom: -130px; left: -90px; animation-delay: -5s; }
+    .hero-orb.three { width: 220px; height: 220px; background: rgba(251, 191, 36, 0.22); top: 28%; left: 48%; animation-delay: -2.5s; }
+    @keyframes orbDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-26px, 24px) scale(1.1); }
+      100% { transform: translate(18px, -18px) scale(0.96); }
     }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: #6ee7b7;
-      font-size: 0.82rem;
-      font-weight: 700;
-      margin-bottom: 14px;
+    .hero-inner { position: relative; z-index: 2; text-align: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(249, 115, 22, 0.2); border: 1px solid rgba(249, 115, 22, 0.55);
+      color: #ffe0c9; padding: 7px 18px; border-radius: 999px; font-size: 0.88rem; font-weight: 700; margin-bottom: 16px;
+      animation: pulseBadge 2.8s ease-in-out infinite;
     }
-    .page-head h1 {
-      font-size: clamp(1.85rem, 3.7vw, 2.8rem);
-      line-height: 1.2;
-      margin-bottom: 10px;
-      background: linear-gradient(90deg, #ffffff, #bae6fd 55%, #6ee7b7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    @keyframes pulseBadge {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(249, 115, 22, 0); }
     }
-    .page-head p { color: #cbd5e1; max-width: 760px; margin: 0 auto; font-size: 1rem; }
+    .hero-banner h1 { font-size: clamp(2.1rem, 4.2vw, 3.1rem); font-weight: 800; line-height: 1.2; margin-bottom: 14px; color: #fff; }
+    .hero-banner p { max-width: 840px; margin: 0 auto 24px; color: #ece2f7; font-size: 1.06rem; }
+    .hero-pills { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .hero-pill { background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.22); padding: 8px 16px; border-radius: 999px; font-size: 0.88rem; color: #fff; backdrop-filter: blur(8px); }
+    .hero-pill strong { color: #ffb884; }
 
-    /* ===== Timeline Strip ===== */
-    .timeline-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-    .step-card {
-      padding: 20px;
-      border-radius: 18px;
-      background: rgba(13, 23, 42, 0.88);
-      border: 1px solid var(--border);
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-    .step-card:hover { transform: translateY(-4px); border-color: rgba(56, 189, 248, 0.5); }
-    .step-num { font-size: 0.8rem; font-weight: 800; color: #34d399; letter-spacing: 0.04em; }
-    .step-card strong { display: block; color: #fff; font-size: 1.04rem; margin: 4px 0; }
-    .step-card span { color: var(--muted); font-size: 0.9rem; }
+    /* Layout */
+    .policy-layout { padding: 60px 0 36px; display: grid; grid-template-columns: 310px 1fr; gap: 32px; align-items: start; }
+    .toc-sidebar { position: sticky; top: 100px; background: #fff; border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-md); }
+    .toc-sidebar h3 { font-size: 1.08rem; font-weight: 800; color: var(--purple-deep); margin-bottom: 12px; }
+    .toc-search { width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--border-soft); background: var(--surface-soft); font-size: 0.9rem; margin-bottom: 14px; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .toc-search:focus { border-color: var(--orange-main); box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.12); }
+    .toc-list { list-style: none; display: grid; gap: 4px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
+    .toc-list a { display: block; padding: 8px 12px; border-radius: 10px; font-size: 0.88rem; font-weight: 600; color: var(--text-muted); transition: all 0.2s ease; }
+    .toc-list a:hover, .toc-list a.active { background: linear-gradient(135deg, rgba(74, 29, 110, 0.1), rgba(234, 88, 12, 0.14)); color: var(--orange-deep); transform: translateX(4px); }
+    .toc-actions { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft); display: grid; gap: 8px; }
+    .btn-copy, .btn-print { width: 100%; padding: 10px 14px; border-radius: 12px; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 0.25s ease; border: none; }
+    .btn-copy { background: linear-gradient(135deg, var(--purple-deep), var(--purple-main)); color: #fff; }
+    .btn-copy:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(46, 16, 71, 0.25); }
+    .btn-print { background: rgba(234, 88, 12, 0.12); color: var(--orange-deep); border: 1px solid rgba(234, 88, 12, 0.35); }
+    .btn-print:hover { background: rgba(234, 88, 12, 0.2); }
 
-    /* ===== Main Card ===== */
-    .card {
-      background: linear-gradient(180deg, rgba(19, 34, 61, 0.92), rgba(10, 18, 36, 0.97));
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 34px 30px;
-      box-shadow: var(--shadow);
-    }
-    h2 {
-      color: #7dd3fc;
-      font-size: 1.28rem;
-      margin: 28px 0 10px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-    }
-    h2:first-child { margin-top: 0; }
-    p { color: #e2e8f0; margin-bottom: 12px; }
-    ul { padding-left: 22px; color: #cbd5e1; margin-bottom: 14px; display: grid; gap: 8px; }
-
-    /* ===== Interactive Eligibility Checker ===== */
-    .check-box {
-      margin-top: 28px;
-      padding: 24px;
-      border-radius: 18px;
-      background: rgba(5, 10, 20, 0.65);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-    .check-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 16px; }
-    .check-tab {
-      cursor: pointer;
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.04);
-      color: #cbd5e1;
-      font-weight: 700;
-      font-size: 0.9rem;
-      transition: 0.22s ease;
-    }
-    .check-tab.active, .check-tab:hover {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #fff;
-      border-color: transparent;
-    }
-    .check-panel {
-      padding: 16px 18px;
-      border-radius: 14px;
-      background: rgba(19, 34, 61, 0.62);
-      color: #f1f5f9;
-      font-size: 0.95rem;
-    }
-
-    .en-box {
-      margin-top: 24px;
-      padding: 18px 22px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      color: #cbd5e1;
-      font-size: 0.93rem;
-    }
-    .mr-note {
-      margin-top: 18px;
-      padding: 14px 18px;
-      border-radius: 14px;
-      background: rgba(16, 185, 129, 0.12);
-      border-left: 4px solid var(--accent);
-      color: #ecfdf5;
-      font-size: 0.96rem;
-    }
-
-    /* ===== Scroll Reveal ===== */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    /* Policy Articles */
+    .policy-content { display: grid; gap: 24px; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* ===== Footer ===== */
-    footer {
-      margin-top: 64px;
-      border-top: 1px solid var(--border);
-      background: rgba(4, 8, 17, 0.96);
-      padding: 34px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
+    .policy-card {
+      position: relative; overflow: hidden; background: #fff; border: 1px solid var(--border-soft);
+      border-radius: var(--radius); padding: 30px 32px; box-shadow: var(--shadow-sm);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     }
-    footer a { color: #7dd3fc; text-decoration: none; margin: 0 8px; }
+    .policy-card::before {
+      content: ""; position: absolute; top: 0; left: 0; width: 5px; height: 100%;
+      background: linear-gradient(180deg, var(--purple-main), var(--orange-bright)); opacity: 0.75; transition: width 0.25s ease;
+    }
+    .policy-card:hover { box-shadow: var(--shadow-lg); border-color: rgba(234, 88, 12, 0.38); }
+    .policy-card:hover::before { width: 8px; }
+    .policy-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .sec-badge {
+      min-width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple-deep), var(--orange-main));
+      color: #fff; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.25);
+    }
+    .policy-card h2 { font-size: 1.35rem; font-weight: 800; color: var(--purple-deep); }
+    .policy-card p { color: var(--text-muted); margin-bottom: 12px; font-size: 0.98rem; }
+
+    .policy-list { list-style: none; display: grid; gap: 10px; margin: 10px 0 14px; }
+    .policy-list li { position: relative; padding-left: 26px; color: var(--text-main); font-size: 0.96rem; }
+    .policy-list li::before { content: "▸"; position: absolute; left: 4px; color: var(--orange-main); font-weight: 800; }
+
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+    .mini-box { background: linear-gradient(135deg, #fdf8f4, #f6f1fc); border: 1px solid var(--border-soft); border-radius: 14px; padding: 16px; }
+    .mini-box strong { display: block; color: var(--purple-deep); font-size: 0.98rem; margin-bottom: 4px; }
+    .mini-box span { color: var(--text-muted); font-size: 0.88rem; }
+
+    .callout-orange {
+      background: linear-gradient(135deg, #fff5ed, #f9f3ff); border: 1px solid rgba(234, 88, 12, 0.35);
+      border-left: 5px solid var(--orange-main); border-radius: 14px; padding: 18px 20px;
+      margin-top: 14px; color: var(--text-main); font-size: 0.95rem;
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 12px; border-radius: 14px; border: 1px solid var(--border-soft); }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.93rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border-soft); }
+    th { background: #f6f1fc; color: var(--purple-deep); font-weight: 800; }
+    td { color: var(--text-muted); }
+    td strong { color: var(--text-main); }
+
+    /* Partner Network Marquee */
+    .partners-section { padding: 66px 0; overflow: hidden; background: linear-gradient(180deg, #faf8fc 0%, #f1eaf8 100%); }
+    .section-head { text-align: center; margin-bottom: 24px; }
+    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--purple-deep); margin-bottom: 6px; }
+    .section-head p { color: var(--text-muted); font-size: 1rem; }
+    .marquee-wrapper { position: relative; width: 100%; overflow: hidden; padding: 14px 0; }
+    .marquee-track { display: flex; gap: 20px; width: max-content; animation: scrollRTL 28s linear infinite; }
+    .marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
+    @keyframes scrollRTL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    .partner-card {
+      width: 268px; flex-shrink: 0; background: #fff; border: 1px solid var(--border-soft);
+      border-radius: 18px; padding: 20px; box-shadow: var(--shadow-sm);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .partner-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: var(--shadow-lg); border-color: var(--orange-main); }
+    .partner-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+    .partner-logo-box {
+      width: 48px; height: 48px; border-radius: 12px; background: #faf8fc;
+      border: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+    }
+    .partner-logo-box svg { width: 38px; height: 38px; }
+    .partner-tag { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(74, 29, 110, 0.1); color: var(--purple-main); }
+    .partner-card h4 { font-size: 1.05rem; font-weight: 800; color: var(--purple-deep); margin-bottom: 4px; }
+    .partner-card p { font-size: 0.88rem; color: var(--text-muted); }
+
+    /* Footer */
+    .footer { background: var(--bg-dark); color: #d9cce8; padding: 58px 0 24px; border-top: 4px solid var(--orange-main); }
+    .footer-grid { display: grid; grid-template-columns: 1.35fr 0.8fr 0.85fr 1fr; gap: 32px; margin-bottom: 36px; }
+    .footer h4 { color: #fff; font-size: 1.06rem; font-weight: 700; margin-bottom: 14px; }
+    .footer p, .footer li { font-size: 0.92rem; color: #c8bad9; margin-bottom: 8px; list-style: none; }
+    .footer ul a:hover { color: var(--orange-bright); }
+    .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.86rem; color: #b4a3c7; }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 3000;
+      background: linear-gradient(135deg, var(--purple-deep), var(--orange-deep));
+      color: #fff; padding: 13px 20px; border-radius: 14px; font-weight: 700; font-size: 0.92rem;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35); opacity: 0; transform: translateY(18px);
+      pointer-events: none; transition: all 0.3s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 992px) {
+      .policy-layout { grid-template-columns: 1fr; }
+      .toc-sidebar { position: static; }
+      .summary-grid, .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-menu { display: none; position: absolute; top: 78px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 16px 20px 24px; border-bottom: 2px solid var(--orange-main); }
+      .nav-menu.open { display: flex; }
+      .summary-grid, .footer-grid { grid-template-columns: 1fr; }
+      .policy-card { padding: 22px 20px; }
+    }
+    @media print {
+      .scroll-progress, .navbar, .toc-sidebar, .partners-section, .toast { display: none !important; }
+      .policy-layout { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
-  <div class="ticker-wrap" id="tickerWrap">
-    <div class="ticker-track" id="tickerTrack">
-      <span class="ticker-item">परतावा नियम: दुबार पेमेंट किंवा तांत्रिक बिघाड असल्यास पात्र रक्कम 5–7 कामकाजी दिवसांत मूळ खात्यात.</span>
-      <span class="ticker-item">प्लॅन्स: ₹49 / ₹99 / ₹299 • कमाल 10% सुविधा शुल्क (लागू असल्यास) चेकआउटपूर्वी स्पष्ट.</span>
-      <span class="ticker-item">संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
-      <span class="ticker-item">परतावा नियम: दुबार पेमेंट किंवा तांत्रिक बिघाड असल्यास पात्र रक्कम 5–7 कामकाजी दिवसांत मूळ खात्यात.</span>
-      <span class="ticker-item">प्लॅन्स: ₹49 / ₹99 / ₹299 • कमाल 10% सुविधा शुल्क (लागू असल्यास) चेकआउटपूर्वी स्पष्ट.</span>
-      <span class="ticker-item">संपर्क: support.krishnainfotech@gmail.com | 7620273910, 7709273910</span>
-    </div>
-  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html">
-        <span class="logo-frame"><img class="brand-logo-img" src="logo.png" alt="काम सेतू"></span>
-        <div>
-          <span class="brand-title">काम सेतू</span>
-          <span class="brand-tag">रोजगार युक्त महाराष्ट्र</span>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand-logo" aria-label="KamSetu Home">
+        <span class="logo-frame">
+          <img class="brand-logo-img" src="logo.png" alt="काम सेतू लोगो" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<strong style=&quot;color:#2e1047;padding:0 4px;&quot;>KS</strong>');" />
+        </span>
+        <div class="brand-text">
+          <span class="mr-name">काम सेतू</span>
+          <span class="en-name">KamSetu</span>
         </div>
       </a>
-      <nav>
-        <a href="index.html">Home</a>
-         <a href="about.html">About Us</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="privacy.html">Privacy</a>
-        <a class="active" href="refund.html">Refund</a>
-        <a href="terms.html">Terms</a>
-            <a href="contact.html">Contact</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="मेनू उघडा">☰</button>
+      <nav aria-label="मुख्य मेनू">
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="refund.html" class="active">Refund</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="contact.html" class="btn-nav">Contact Us</a></li>
+        </ul>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <div class="page-head reveal">
-      <div class="badge">✔ Transparent Settlement • Original Source Refund</div>
-      <h1>Refund, Cancellation &amp; Disputes</h1>
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <div class="hero-orb one"></div>
+    <div class="hero-orb two"></div>
+    <div class="hero-orb three"></div>
+    <div class="container hero-inner">
+      <div class="hero-badge">Refund &amp; Cancellation Policy • Easebuzz Ready</div>
+      <h1>परतावा व रद्द करणे धोरण (Refund Policy)</h1>
       <p>
-        प्लॅन अ‍ॅक्टिव्हेशन, रद्दीकरण, तक्रार निवारण आणि पेमेंट परताव्याबाबत स्पष्ट नियम. सर्व व्यवहार <strong>Krishna Infotech (Proprietorship)</strong> अंतर्गत संचलित आहेत.
+        <strong>Krishna Infotech</strong> (Proprietor: <strong>Jagan Aban Wayandeshkar</strong>) संचलित
+        <strong>काम सेतू (KamSetu — kamsetu.online)</strong> वर केलेल्या ऑनलाइन पेमेंट्ससाठी रद्द करणे,
+        परतावा पात्रता आणि बँक सेटलमेंट कालावधीचे स्पष्ट नियम खाली दिले आहेत.
       </p>
-    </div>
-
-    <div class="timeline-grid reveal">
-      <div class="step-card">
-        <div class="step-num">टप्पा १</div>
-        <strong>तक्रार नोंदणी</strong>
-        <span>Transaction ID, तारीख व रकमेसह ईमेल किंवा फोन संपर्क.</span>
-      </div>
-      <div class="step-card">
-        <div class="step-num">टप्पा २</div>
-        <strong>प्राथमिक तपासणी</strong>
-        <span>24–48 कामकाजी तासांत स्थिती व पडताळणी प्रतिसाद.</span>
-      </div>
-      <div class="step-card">
-        <div class="step-num">टप्पा ३</div>
-        <strong>मंजुरी व प्रक्रिया</strong>
-        <span>पात्र प्रकरणात गेटवे/बँक माध्यमातून परतावा सुरू.</span>
-      </div>
-      <div class="step-card">
-        <div class="step-num">टप्पा ४</div>
-        <strong>खात्यात जमा</strong>
-        <span>साधारणपणे 5–7 कामकाजी दिवसांत मूळ खात्यात जमा.</span>
+      <div class="hero-pills">
+        <div class="hero-pill">Refund Window: <strong>5–7 कामकाजाचे दिवस</strong></div>
+        <div class="hero-pill">Plans: <strong>₹49 – ₹299</strong></div>
+        <div class="hero-pill">Platform Fee: <strong>कमाल 10%</strong></div>
       </div>
     </div>
+  </section>
 
-    <section class="card reveal">
-      <h2>१. डिजिटल प्लॅन व परतावा पात्रता</h2>
-      <ul>
-        <li><strong>अ‍ॅक्टिव्हेटेड प्लॅन:</strong> ₹49 / ₹99 / ₹299 प्लॅन एकदा यशस्वीरीत्या सक्रिय झाल्यास व सेवा वापरली गेल्यास सर्वसाधारणपणे परतावा दिला जात नाही.</li>
-        <li><strong>पात्र परतावा:</strong> दुबार बिलिंग (Duplicate Payment), पेमेंट यशस्वी होऊनही तांत्रिक बिघाडामुळे प्रवेश न मिळणे किंवा सेवा अपूर्ण राहिल्यास परतावा लागू होतो.</li>
-        <li><strong>सुविधा शुल्क:</strong> लागू पूर्ण झालेल्या बुकिंगवरील कमाल <strong>10%</strong> सुविधा शुल्क (चेकआउटपूर्वी स्पष्ट केलेले) परतावापात्र नसते.</li>
+  <!-- Main Workspace -->
+  <main class="container policy-layout">
+
+    <!-- Interactive Sidebar TOC -->
+    <aside class="toc-sidebar">
+      <h3>धोरण अनुक्रमणिका</h3>
+      <input type="text" id="tocSearch" class="toc-search" placeholder="विभाग शोधा (उदा. UPI, 5-7 दिवस, रद्द)..." oninput="filterSections()" />
+      <ul class="toc-list" id="tocList">
+        <li><a href="#ref1" class="active">1. सर्वसाधारण नियम</a></li>
+        <li><a href="#ref2">2. परतावा पात्रता तक्ता</a></li>
+        <li><a href="#ref3">3. काम रद्द करणे (Cancellation)</a></li>
+        <li><a href="#ref4">4. दुहेरी / अयशस्वी पेमेंट</a></li>
+        <li><a href="#ref5">5. परताव्याची पद्धत व वेळ</a></li>
+        <li><a href="#ref6">6. नॉन-रिफंडेबल बाबी</a></li>
+        <li><a href="#ref7">7. वाद निवारण व संपर्क</a></li>
       </ul>
+      <div class="toc-actions">
+        <button type="button" class="btn-copy" onclick="copySupportEmail()">📧 सपोर्ट ईमेल कॉपी करा</button>
+        <button type="button" class="btn-print" onclick="window.print()">🖨️ प्रिंट / PDF सेव्ह करा</button>
+      </div>
+    </aside>
 
-      <h2>२. परताव्याचा कालावधी व माध्यम</h2>
-      <ul>
-        <li>पात्र परतावा मंजूर झाल्यानंतर <strong>5 ते 7 कामकाजी दिवसांत</strong> (कार्ड/बँक नेटवर्कनुसार काही प्रकरणांत 7–10 दिवसांपर्यंत) वापरकर्त्याच्या मूळ पेमेंट माध्यमात जमा केला जातो.</li>
-        <li>रोख किंवा वेगळ्या खात्यात थेट परतावा दिला जात नाही.</li>
-      </ul>
+    <!-- Detailed Policy Sections -->
+    <div class="policy-content">
 
-      <h2>३. रद्दीकरण व वाद/तक्रार निवारण प्रक्रिया</h2>
-      <ul>
-        <li><strong>विनंती तपशील:</strong> Transaction ID / UTR, तारीख, रक्कम आणि समस्येचे वर्णन घेऊन <strong>support.krishnainfotech@gmail.com</strong> वर ईमेल करा किंवा <strong>7620273910</strong> / <strong>7709273910</strong> वर संपर्क साधा.</li>
-        <li><strong>चार्जबॅक / वाद:</strong> बँक किंवा गेटवेकडे तक्रार करण्यापूर्वी आमच्या सपोर्ट टीमशी संपर्क साधल्यास जलद पडताळणी व निराकरण करता येते.</li>
-        <li><strong>न्यायक्षेत्र:</strong> कोणताही वाद न सुटल्यास <strong>हिंगोली (महाराष्ट्र)</strong> येथील सक्षम न्यायालयांचे न्यायक्षेत्र लागू राहील.</li>
-      </ul>
-
-      <!-- Interactive Eligibility Checker -->
-      <div class="check-box">
-        <h3 style="font-size: 1.15rem; color: #fff;">त्वरित परतावा पात्रता तपासणी (Interactive Preview)</h3>
-        <div class="check-tabs">
-          <button class="check-tab active" data-case="dup" type="button">दुबार पेमेंट</button>
-          <button class="check-tab" data-case="tech" type="button">तांत्रिक बिघाड</button>
-          <button class="check-tab" data-case="used" type="button">सक्रिय व वापरलेला प्लॅन</button>
+      <article class="policy-card reveal" id="ref1" data-tilt data-keywords="सर्वसाधारण नियम परतावा पात्रता kamsetu">
+        <div class="policy-header">
+          <span class="sec-badge">01</span>
+          <h2>सर्वसाधारण नियम</h2>
         </div>
-        <div class="check-panel" id="checkPanel">
-          <strong>पात्र:</strong> Transaction ID व पावतीसह ईमेल केल्यावर पडताळणी होऊन अतिरिक्त रक्कम 5–7 कामकाजी दिवसांत मूळ खात्यात परत केली जाते.
+        <p>
+          <strong>KamSetu</strong> वर होणारे व्यवहार <strong>Easebuzz</strong> या अधिकृत पेमेंट गेटवेद्वारे प्रक्रिया केले जातात.
+          कोणताही परतावा (Refund) संबंधित अर्जाची पडताळणी, व्यवहार संदर्भ क्रमांक (Transaction ID) आणि कामाच्या स्थितीनुसार केला जातो.
+        </p>
+        <div class="summary-grid">
+          <div class="mini-box"><strong>Original Source</strong><span>परतावा नेहमी मूळ पेमेंट खात्यात (UPI/Card/Bank) होतो.</span></div>
+          <div class="mini-box"><strong>5–7 Days</strong><span>मंजुरीनंतर बँक/गेटवेकडून सामान्यतः ५–७ कामकाजाचे दिवस.</span></div>
+          <div class="mini-box"><strong>Zero Cash Refund</strong><span>ऑनलाइन पेमेंटचा परतावा रोख स्वरूपात दिला जात नाही.</span></div>
         </div>
-      </div>
+      </article>
 
-      <div class="en-box">
-        <strong>English Summary:</strong> For <strong>kamsetu.online</strong> (<strong>Krishna Infotech</strong>, Proprietorship, Hingoli), activated ₹49 / ₹99 / ₹299 digital plans are generally non-refundable once utilized. Refunds apply to verified duplicate debits, unresolved technical failures, or incomplete delivery, and are credited to the original payment method within <strong>5–7 business days</strong> post-approval. Share Transaction ID, date, and amount with <strong>support.krishnainfotech@gmail.com</strong> or <strong>7620273910</strong>.
-      </div>
+      <article class="policy-card reveal" id="ref2" data-tilt data-keywords="पात्रता तक्ता प्लॅन 49 99 299 शुल्क">
+        <div class="policy-header">
+          <span class="sec-badge">02</span>
+          <h2>परतावा पात्रता तक्ता</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>व्यवहार प्रकार</th>
+                <th>स्थिती</th>
+                <th>परतावा पात्रता</th>
+                <th>अपेक्षित कालावधी</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>प्रवेश प्लॅन (₹49 / ₹99 / ₹299)</strong></td>
+                <td>तांत्रिक त्रुटी / दुहेरी शुल्क</td>
+                <td><strong>पात्र (पडताळणीनंतर)</strong></td>
+                <td>5–7 कामकाजाचे दिवस</td>
+              </tr>
+              <tr>
+                <td><strong>सेवा / काम पेमेंट</strong></td>
+                <td>काम सुरू होण्यापूर्वी रद्द</td>
+                <td><strong>पात्र (लागू शुल्क वजावट शक्य)</strong></td>
+                <td>5–7 कामकाजाचे दिवस</td>
+              </tr>
+              <tr>
+                <td><strong>सेवा / काम पेमेंट</strong></td>
+                <td>काम पूर्ण व पुष्टी झालेले</td>
+                <td><strong>परतावा नाही</strong></td>
+                <td>लागू नाही</td>
+              </tr>
+              <tr>
+                <td><strong>अयशस्वी (Failed) पेमेंट</strong></td>
+                <td>रक्कम कापली पण ऑर्डर नाही</td>
+                <td><strong>स्वयंचलित / बँक नियमाप्रमाणे</strong></td>
+                <td>बँक/Easebuzz नुसार</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
 
-      <div class="mr-note">
-        <strong>मराठी सारांश:</strong> तांत्रिक त्रुटी किंवा दुबार पेमेंट असल्यास पात्र रक्कम मूळ खात्यात परत केली जाते.
-      </div>
-    </section>
+      <article class="policy-card reveal" id="ref3" data-tilt data-keywords="रद्द करणे cancellation काम सेवा">
+        <div class="policy-header">
+          <span class="sec-badge">03</span>
+          <h2>काम / सेवा रद्द करणे (Cancellation)</h2>
+        </div>
+        <ul class="policy-list">
+          <li>सेवा प्रदात्याची नेमणूक होण्यापूर्वी किंवा काम सुरू होण्यापूर्वी विनंती रद्द केल्यास परताव्यासाठी विचार केला जातो.</li>
+          <li>प्रत्यक्ष काम सुरू झाल्यानंतर किंवा पूर्ण झाल्यावर एकतर्फी रद्द करण्याची विनंती स्वीकारली जात नाही.</li>
+          <li>सेवा प्रदात्याकडून काम पूर्ण न झाल्यास किंवा गैरहजेरी राहिल्यास सपोर्ट टीम पडताळणी करून योग्य निर्णय घेते.</li>
+        </ul>
+      </article>
+
+      <article class="policy-card reveal" id="ref4" data-tilt data-keywords="दुहेरी पेमेंट double payment failed">
+        <div class="policy-header">
+          <span class="sec-badge">04</span>
+          <h2>दुहेरी (Duplicate) किंवा अयशस्वी पेमेंट</h2>
+        </div>
+        <p>
+          नेटवर्क समस्या किंवा सेशन टाइमआउटमुळे एकाच विनंतीसाठी दोनदा रक्कम कापली गेल्यास, दोन्ही व्यवहार क्रमांक व स्क्रीनशॉटसह
+          <strong>support.krishnainfotech@gmail.com</strong> वर २४ ते ४८ तासांत कळवावे.
+        </p>
+        <div class="callout-orange">
+          <strong>महत्त्वाची सूचना:</strong> परतावा विनंती करताना पेमेंट तारीख, रक्कम, नोंदणीकृत मोबाईल क्रमांक आणि Easebuzz/बँक संदर्भ क्रमांक नक्की नमूद करा.
+        </div>
+      </article>
+
+      <article class="policy-card reveal" id="ref5" data-tilt data-keywords="पद्धत वेळ settlement bank upi">
+        <div class="policy-header">
+          <span class="sec-badge">05</span>
+          <h2>परताव्याची पद्धत व कालावधी</h2>
+        </div>
+        <ul class="policy-list">
+          <li>मंजूर झालेला परतावा फक्त मूळ UPI ID, कार्ड किंवा बँक खात्यात पाठवला जातो.</li>
+          <li>बँक सुट्ट्या, RBI क्लिअरिंग वेळापत्रक आणि पेमेंट गेटवे प्रक्रियेमुळे अंतिम जमा होण्यास <strong>५ ते ७ कामकाजाचे दिवस</strong> लागू शकतात.</li>
+        </ul>
+      </article>
+
+      <article class="policy-card reveal" id="ref6" data-tilt data-keywords="नॉन रिफंडेबल अटी गैरवापर">
+        <div class="policy-header">
+          <span class="sec-badge">06</span>
+          <h2>कोणत्या बाबींवर परतावा मिळत नाही?</h2>
+        </div>
+        <ul class="policy-list">
+          <li>वापरकर्त्याने दिलेली चुकीची माहिती, अपूर्ण तपशील किंवा स्वतःहून सेवा वापरण्यास नकार दिल्यास.</li>
+          <li>प्लॅटफॉर्मच्या अटींचा भंग, फसवणूक किंवा संशयास्पद व्यवहार आढळल्यास.</li>
+          <li>काम पूर्ण व ग्राहकाकडून पुष्टी झाल्यानंतर आकारलेले कमाल १०% सुविधा शुल्क.</li>
+        </ul>
+      </article>
+
+      <article class="policy-card reveal" id="ref7" data-tilt data-keywords="वाद निवारण संपर्क सपोर्ट">
+        <div class="policy-header">
+          <span class="sec-badge">07</span>
+          <h2>वाद निवारण व सपोर्ट संपर्क</h2>
+        </div>
+        <p>
+          परतावा किंवा सेटलमेंट संदर्भातील कोणत्याही प्रश्नासाठी <strong>Krishna Infotech</strong> (Proprietor: <strong>Jagan Aban Wayandeshkar</strong>),
+          Opposite Abhijeet Plaza, Near Old Panchayat Samiti, Shivaji Nagar, Hingoli, Maharashtra येथे किंवा
+          <strong>support.krishnainfotech@gmail.com</strong> व <strong>7620273910 / 7058987821</strong> वर संपर्क साधा.
+        </p>
+      </article>
+
+    </div>
   </main>
 
-  <footer>
-    <div>
-      <a href="index.html">Home</a>
-       <a href="about.html">About Us</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="refund.html">Refund</a>
-      <a href="terms.html">Terms</a>
-      <a href="contact.html">Contact</a>
+  <!-- Partner Network Marquee with Brand Logos -->
+  <section class="partners-section reveal">
+    <div class="container">
+      <div class="section-head">
+        <h2>सेवा व भागीदार नेटवर्क</h2>
+        <p>ज्या विश्वासार्ह सेवांसोबत आम्ही कार्य करतो.</p>
+      </div>
     </div>
-    <p style="margin-top: 10px;">© Krishna Infotech (Proprietorship), Hingoli • kamsetu.online • Support: support.krishnainfotech@gmail.com</p>
+
+    <div class="marquee-wrapper">
+      <div class="marquee-track">
+        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#1d4ed8"/><text x="20" y="25" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">CSC</text></svg></div><span class="partner-tag">CSC</span></div><h4>CSC Services</h4><p>नागरिक व डिजिटल केंद्र सेवा</p></div>
+        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#7c2d12"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fb923c" stroke-width="3"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">BoM</text></svg></div><span class="partner-tag">Banking</span></div><h4>Bank BC</h4><p>Bank of Maharashtra अधिकृत प्रतिनिधी सहाय्य</p></div>
+        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0f766e"/><path d="M20 8 L30 13 V21 C30 27.5 25.6 31.8 20 34 C14.4 31.8 10 27.5 10 21 V13 Z" fill="#5eead4"/></svg></div><span class="partner-tag">Protection</span></div><h4>Insurance Services</h4><p>विमा माहिती व सहाय्य</p></div>
+        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#991b1b"/><circle cx="20" cy="15" r="5" fill="#fecaca"/><path d="M11 30 C11 24.5 15 22 20 22 C25 22 29 24.5 29 30" fill="#fecaca"/></svg></div><span class="partner-tag">Identity</span></div><h4>Aadhaar Services</h4><p>पडताळणी व सहाय्य मार्गदर्शन</p></div>
+        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#4a1d6e"/><text x="20" y="24" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">AF</text></svg></div><span class="partner-tag">PAN</span></div><h4>Aadiyogi Fintech PAN</h4><p>आदियोगी फिनटेक पॅन सेवा</p></div>
+        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0369a1"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">UTI</text></svg></div><span class="partner-tag">PAN</span></div><h4>UTI PAN Seva</h4><p>UTI पॅन कार्ड सेवा सहाय्य</p></div>
+        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ea580c"/><path d="M12 20 L20 12 L28 20 L20 28 Z" fill="#fff"/></svg></div><span class="partner-tag">Gateway</span></div><h4>Easebuzz PG</h4><p>सुरक्षित ऑनलाइन पेमेंट गेटवे</p></div>
+
+        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#1d4ed8"/><text x="20" y="25" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">CSC</text></svg></div><span class="partner-tag">CSC</span></div><h4>CSC Services</h4><p>नागरिक व डिजिटल केंद्र सेवा</p></div>
+        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#7c2d12"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fb923c" stroke-width="3"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">BoM</text></svg></div><span class="partner-tag">Banking</span></div><h4>Bank BC</h4><p>Bank of Maharashtra अधिकृत प्रतिनिधी सहाय्य</p></div>
+        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0f766e"/><path d="M20 8 L30 13 V21 C30 27.5 25.6 31.8 20 34 C14.4 31.8 10 27.5 10 21 V13 Z" fill="#5eead4"/></svg></div><span class="partner-tag">Protection</span></div><h4>Insurance Services</h4><p>विमा माहिती व सहाय्य</p></div>
+        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#991b1b"/><circle cx="20" cy="15" r="5" fill="#fecaca"/><path d="M11 30 C11 24.5 15 22 20 22 C25 22 29 24.5 29 30" fill="#fecaca"/></svg></div><span class="partner-tag">Identity</span></div><h4>Aadhaar Services</h4><p>पडताळणी व सहाय्य मार्गदर्शन</p></div>
+        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#4a1d6e"/><text x="20" y="24" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">AF</text></svg></div><span class="partner-tag">PAN</span></div><h4>Aadiyogi Fintech PAN</h4><p>आदियोगी फिनटेक पॅन सेवा</p></div>
+        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0369a1"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">UTI</text></svg></div><span class="partner-tag">PAN</span></div><h4>UTI PAN Seva</h4><p>UTI पॅन कार्ड सेवा सहाय्य</p></div>
+        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ea580c"/><path d="M12 20 L20 12 L28 20 L20 28 Z" fill="#fff"/></svg></div><span class="partner-tag">Gateway</span></div><h4>Easebuzz PG</h4><p>सुरक्षित ऑनलाइन पेमेंट गेटवे</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h4>Krishna Infotech</h4><p><strong>Proprietor:</strong> Jagan Aban Wayandeshkar</p><p>Opposite Abhijeet Plaza, Near Old Panchayat Samiti, Shivaji Nagar, Hingoli, Maharashtra</p></div>
+        <div><h4>महत्त्वाची पृष्ठे</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="pricing.html">Pricing &amp; Plans</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
+        <div><h4>धोरणे व अनुपालन</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Refund &amp; Cancellation</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li></ul></div>
+        <div><h4>सपोर्ट संपर्क</h4><ul><li><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a></li><li>Phone: <a href="tel:7620273910">7620273910</a></li><li>Phone: <a href="tel:7058987821">7058987821</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">© 2026 Krishna Infotech (KamSetu — kamsetu.online). All rights reserved.</div>
+    </div>
   </footer>
 
+  <div class="toast" id="toast">सपोर्ट ईमेल कॉपी झाला!</div>
+
   <script>
-    // 1. JS-Driven Right-to-Left Ticker
-    (function () {
-      const wrap = document.getElementById("tickerWrap");
-      const track = document.getElementById("tickerTrack");
-      if (!wrap || !track) return;
-      let paused = false, pos = 0;
-      const speed = 1.15;
-      wrap.addEventListener("mouseenter", () => { paused = true; });
-      wrap.addEventListener("mouseleave", () => { paused = false; });
-      function step() {
-        if (!paused) {
-          pos -= speed;
-          const half = track.scrollWidth / 2;
-          if (half > 0 && Math.abs(pos) >= half) pos = 0;
-          track.style.transform = `translate3d(${pos}px, 0, 0)`;
-        }
-        requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    })();
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (menuToggle && navMenu) menuToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
 
-    // 2. Interactive Eligibility Checker
-    (function () {
-      const map = {
-        dup: "<strong>पात्र:</strong> Transaction ID व पावतीसह ईमेल केल्यावर पडताळणी होऊन अतिरिक्त रक्कम 5–7 कामकाजी दिवसांत मूळ खात्यात परत केली जाते.",
-        tech: "<strong>पात्र:</strong> रक्कम कापली जाऊनही प्लॅन सक्रिय न झाल्यास व तांत्रिक बिघाड कायम राहिल्यास मंजुरीनंतर मूळ खात्यात परतावा मिळतो.",
-        used: "<strong>सर्वसाधारणपणे अपात्र:</strong> प्लॅन यशस्वीरीत्या सक्रिय होऊन वापर सुरू झाल्यास परतावा दिला जात नाही; मात्र विशेष तक्रारीसाठी सपोर्टशी संपर्क साधता येतो."
-      };
-      const tabs = document.querySelectorAll(".check-tab");
-      const panel = document.getElementById("checkPanel");
-      tabs.forEach((tab) => {
-        tab.addEventListener("click", () => {
-          tabs.forEach((t) => t.classList.remove("active"));
-          tab.classList.add("active");
-          if (panel && map[tab.dataset.case]) panel.innerHTML = map[tab.dataset.case];
-        });
+    const progressEl = document.getElementById('scrollProgress');
+    const sections = document.querySelectorAll('.policy-card');
+    const tocLinks = document.querySelectorAll('#tocList a');
+
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+
+      let currentId = '';
+      sections.forEach(sec => {
+        if (sec.getBoundingClientRect().top <= 170) currentId = sec.id;
       });
-    })();
-
-    // 3. Scroll Reveal
-    (function () {
-      const els = document.querySelectorAll(".reveal");
-      if (!("IntersectionObserver" in window)) {
-        els.forEach((el) => el.classList.add("visible"));
-        return;
+      if (currentId) {
+        tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + currentId));
       }
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      els.forEach((el) => io.observe(el));
-    })();
+    });
+
+    function filterSections() {
+      const q = document.getElementById('tocSearch').value.trim().toLowerCase();
+      sections.forEach(sec => {
+        const txt = (sec.innerText + ' ' + (sec.dataset.keywords || '')).toLowerCase();
+        sec.style.display = (!q || txt.includes(q)) ? '' : 'none';
+      });
+    }
+
+    function copySupportEmail() {
+      navigator.clipboard?.writeText('support.krishnainfotech@gmail.com');
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 65);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(950px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 4).toFixed(2)}deg) translateY(-3px)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
   </script>
 </body>
 </html>
