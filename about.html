@@ -40,7 +40,6 @@
       min-height: 100vh;
     }
 
-    /* ===== Ticker ===== */
     .ticker-wrap {
       background: linear-gradient(90deg, #2b1d04, var(--warn-bg), #2b1d04);
       border-bottom: 1px solid rgba(245, 158, 11, 0.45);
@@ -67,7 +66,6 @@
       flex-shrink: 0;
     }
 
-    /* ===== Navbar ===== */
     header.topbar {
       position: sticky;
       top: 41px;
@@ -115,7 +113,6 @@
       border-color: rgba(125, 211, 252, 0.45);
     }
 
-    /* ===== Layout & Hero ===== */
     .container { max-width: 1180px; margin: 0 auto; padding: 40px 20px 80px; }
     .hero-about {
       padding: 46px 36px;
@@ -154,7 +151,6 @@
       font-size: 1.05rem;
     }
 
-    /* ===== Cards & Grids ===== */
     .section-block { margin-top: 32px; }
     .section-title {
       font-size: 1.55rem;
@@ -183,7 +179,6 @@
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
 
-    /* ===== Highlight Box / Director Note ===== */
     .quote-box {
       border-left: 4px solid var(--accent);
       background: rgba(16, 185, 129, 0.1);
@@ -199,7 +194,6 @@
       font-size: 0.96rem;
     }
 
-    /* ===== Timeline / Journey ===== */
     .timeline { display: grid; gap: 16px; }
     .timeline-item {
       display: grid;
@@ -224,7 +218,6 @@
     .timeline-item h4 { color: #fff; margin-bottom: 4px; font-size: 1.05rem; }
     .timeline-item p { color: #cbd5e1; font-size: 0.94rem; margin: 0; }
 
-    /* ===== List Styling ===== */
     .feature-list {
       list-style: none;
       display: grid;
@@ -244,7 +237,6 @@
       font-weight: 800;
     }
 
-    /* ===== Animated Team Cards (Full Animation) ===== */
     .team-card {
       position: relative;
       text-align: center;
@@ -354,11 +346,9 @@
     .spec-label { color: var(--muted); display: block; font-size: 0.72rem; }
     .spec-val { color: #f8fafc; font-weight: 700; }
 
-    /* ===== Scroll Reveal (with fallback) ===== */
     .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
-    /* ===== Buttons ===== */
     .btn-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
     .btn {
       cursor: pointer;
@@ -400,23 +390,23 @@
 </head>
 <body>
 
-  <!-- Ticker -->
   <div class="ticker-wrap" id="tickerWrap">
     <div class="ticker-track" id="tickerTrack">
       <span class="ticker-item">Krishna Infotech, हिंगोली — डिजिटल सेवा व तंत्रज्ञानाच्या माध्यमातून लोकसेवा</span>
       <span class="ticker-item">काम सेतू (KamSetu): रोजगार युक्त महाराष्ट्र • kamsetu.online</span>
-      <span class="ticker-item">संपर्क व WhatsApp सपोर्ट: 7620273910 • support.krishnainfotech@gmail.com</span>
+      <span class="ticker-item">संपर्क व WhatsApp सपोर्ट: 7620273910, 7058987821 • support.krishnainfotech@gmail.com</span>
       <span class="ticker-item">Krishna Infotech, हिंगोली — डिजिटल सेवा व तंत्रज्ञानाच्या माध्यमातून लोकसेवा</span>
       <span class="ticker-item">काम सेतू (KamSetu): रोजगार युक्त महाराष्ट्र • kamsetu.online</span>
-      <span class="ticker-item">संपर्क व WhatsApp सपोर्ट: 7620273910 • support.krishnainfotech@gmail.com</span>
+      <span class="ticker-item">संपर्क व WhatsApp सपोर्ट: 7620273910, 7058987821 • support.krishnainfotech@gmail.com</span>
     </div>
   </div>
 
-  <!-- Navbar -->
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">
-        <span class="logo-frame"><img class="brand-logo-img" src="logo.png" alt="काम सेतू" /></span>
+        <span class="logo-frame">
+          <img class="brand-logo-img" src="logo.png" alt="काम सेतू" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<strong style=&quot;color:#050a14;padding:0 4px;&quot;>KS</strong>');" />
+        </span>
         <div>
           <span class="brand-title">काम सेतू</span>
           <span class="brand-tag">रोजगार युक्त महाराष्ट्र</span>
@@ -436,7 +426,6 @@
 
   <main class="container">
 
-    <!-- Hero -->
     <section class="hero-about reveal">
       <div class="badge">🏢 Krishna Infotech • Hingoli, Maharashtra</div>
       <h1>आमच्याबद्दल (About Us)</h1>
@@ -447,13 +436,12 @@
       </p>
     </section>
 
-    <!-- 1. Background & App Purpose -->
     <section class="section-block grid-2 reveal">
       <article class="card">
         <h2>🏛️ Krishna Infotech ची पार्श्वभूमी</h2>
         <p>
           <strong>Krishna Infotech</strong> ही हिंगोली (शिवाजी नगर, अभिजीत प्लाझा समोर), महाराष्ट्र येथील एक विश्वासार्ह
-          डिजिटल व नागरिक सुविधा संस्था आहे. ऑनलाइन सेवा केंद्र (CSC), आधार व बँकिंग सेवांच्या माध्यमातून आम्ही गेल्या अनेक
+          डिजिटल व नागरिक सुविधा संस्था आहे. ऑनलाइन सेवा केंद्र (CSC) आणि बँकिंग सेवांच्या माध्यमातून आम्ही गेल्या अनेक
           वर्षांपासून हजारो नागरिकांना थेट सेवा देत आहोत.
         </p>
         <p>
@@ -478,7 +466,6 @@
       </article>
     </section>
 
-    <!-- 2. Mission, Vision & Goal -->
     <section class="section-block reveal">
       <h2 class="section-title">🎯 ध्येय, दृष्टीकोन व उद्दिष्टे (Mission, Vision &amp; Goals)</h2>
       <div class="grid-3">
@@ -507,11 +494,10 @@
       </div>
     </section>
 
-    <!-- 3. Director Profile & Message -->
     <section class="section-block card reveal">
       <h2 class="section-title" style="margin-bottom: 12px;">👤 संचालकांचे मनोगत व माहिती</h2>
       <p style="color:#94a3b8; margin-bottom:14px;">
-        <strong style="color:#fff;">Jagan A Wayandeshkar</strong> — Founder - Krishna Infotech
+        <strong style="color:#fff;">Jagan Aban Wayandeshkar</strong> — Founder, Krishna Infotech
       </p>
       <div class="quote-box">
         <p>
@@ -525,11 +511,10 @@
           करायची आहे. भविष्यात आम्ही वेगवेगळ्या समस्यांवर आधारित स्वतंत्र डिजिटल ॲप्स तयार करून नागरिकांना घरबसल्या
           ऑनलाइन सेवा देण्याचा संकल्प केला आहे. तुमचा विश्वास आणि सहकार्य हीच आमची खरी ताकद आहे.”
         </p>
-        <div class="director-meta">— जगन वायंदेशकर, संचालक, Krishna Infotech</div>
+        <div class="director-meta">— जगन आबाण वायंदेशकर, संचालक, Krishna Infotech</div>
       </div>
     </section>
 
-    <!-- 4. Journey So Far -->
     <section class="section-block card reveal">
       <h2 class="section-title">🛣️ आतापर्यंतचा प्रवास (Our Journey)</h2>
       <div class="timeline">
@@ -544,7 +529,7 @@
           <div class="t-badge">विस्तार</div>
           <div>
             <h4>अधिकृत डिजिटल व बँकिंग सेवा</h4>
-            <p>CSC, आधार सेवा व बँकिंग सुविधा जोडून हजारो ग्रामीण व शहरी कुटुंबांना विश्वासार्ह सेवा प्रदान.</p>
+            <p>CSC व बँकिंग सुविधा जोडून हजारो ग्रामीण व शहरी कुटुंबांना विश्वासार्ह सेवा प्रदान.</p>
           </div>
         </div>
         <div class="timeline-item">
@@ -557,7 +542,6 @@
       </div>
     </section>
 
-    <!-- 5. Future Plans -->
     <section class="section-block card reveal">
       <h2 class="section-title">🔮 भविष्यातील योजना (Future Plans)</h2>
       <p>
@@ -581,38 +565,35 @@
       </div>
     </section>
 
-    <!-- 6. Animated Team Section -->
     <section class="section-block reveal">
       <h2 class="section-title">👥 आमची टीम (Our Team)</h2>
       <div class="grid-3">
 
-        <!-- 1. Jagan A. Wayandeshkar -->
         <article class="card team-card" data-tilt>
           <div class="avatar-wrapper">
             <div class="orbit-ring"></div>
-            <img class="team-img" src="team-jagan.jpg" alt="Jagan A. Wayandeshkar" />
+            <img class="team-img" src="team-jagan.jpg" alt="Jagan Aban Wayandeshkar" onerror="this.src='logo.png';" />
           </div>
           <span class="role-badge role-ceo">Founder &amp; CEO</span>
-          <h3>Jagan A. Wayandeshkar</h3>
+          <h3>Jagan Aban Wayandeshkar</h3>
           <div class="member-exp">मुख्य संचालक • १०+ वर्षे अनुभव</div>
           <p>दृष्टीकोन, धोरण, CSC/BC सेवा व काम सेतू पोर्टलच्या कायदेशीर अनुपालनाचे नेतृत्व.</p>
           <div class="spec-grid">
             <div class="spec-box">
               <span class="spec-label">Krishna Infotech</span>
-              <span class="spec-val">Founder & CEO</span>
+              <span class="spec-val">Founder &amp; CEO</span>
             </div>
             <div class="spec-box">
               <span class="spec-label">Project Head</span>
-              <span class="spec-val">Kamsetu</span>
+              <span class="spec-val">KamSetu</span>
             </div>
           </div>
         </article>
 
-        <!-- 2. Vedant Wayandeshkar -->
         <article class="card team-card" data-tilt>
           <div class="avatar-wrapper">
             <div class="orbit-ring"></div>
-            <img class="team-img" src="team-vedant.jpg" alt="Vedant Wayandeshkar" />
+            <img class="team-img" src="team-vedant.jpg" alt="Vedant Wayandeshkar" onerror="this.src='logo.png';" />
           </div>
           <span class="role-badge role-ops">Manager (Operation &amp; Support)</span>
           <h3>Vedant Wayandeshkar</h3>
@@ -630,11 +611,10 @@
           </div>
         </article>
 
-        <!-- 3. Datta Mapari -->
         <article class="card team-card" data-tilt>
           <div class="avatar-wrapper">
             <div class="orbit-ring"></div>
-            <img class="team-img" src="team-datta.jpg" alt="Datta Mapari" />
+            <img class="team-img" src="team-datta.jpg" alt="Datta Mapari" onerror="this.src='logo.png';" />
           </div>
           <span class="role-badge role-tech">Co-ordinator (Technical &amp; Support)</span>
           <h3>Datta Mapari</h3>
@@ -655,11 +635,10 @@
       </div>
     </section>
 
-    <!-- Call to Action -->
     <section class="section-block hero-about reveal" style="padding: 34px 26px;">
       <h2 style="color:#fff; margin-bottom:10px;">आमच्याशी संपर्क साधा</h2>
       <p style="margin-bottom:8px;">
-        काही प्रश्न, सूचना किंवा व्यावसायिक सहकार्यासाठी आमच्याशी थेट संपर्क साधा.
+        काही प्रश्न, सूचना किंवा व्यावसायिक सहकार्यासाठी आमच्याशी थेट संपर्क साधा (7620273910 / 7058987821).
       </p>
       <div class="btn-row">
         <a class="btn btn-wa" href="https://wa.me/917620273910?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0%20Krishna%20Infotech%20(KamSetu)%2C%20%E0%A4%AE%E0%A4%B2%E0%A4%BE%20%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%95%20%E0%A4%AE%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%80%20%E0%A4%B9%E0%A4%B5%E0%A5%80%20%E0%A4%86%E0%A4%B9%E0%A5%87." target="_blank" rel="noopener">
@@ -681,12 +660,13 @@
       <a href="terms.html">Terms</a>
       <a href="contact.html">Contact</a>
     </div>
-    <p style="margin-top:10px;">© Krishna Infotech (Proprietorship), Hingoli • kamsetu.online • Support: support.krishnainfotech@gmail.com</p>
+    <p style="margin-top:10px;">
+      © Krishna Infotech (Proprietorship), Hingoli • kamsetu.online • Support: support.krishnainfotech@gmail.com • 7620273910 / 7058987821
+    </p>
   </footer>
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      // 1. Ticker
       var wrap = document.getElementById("tickerWrap");
       var track = document.getElementById("tickerTrack");
       if (wrap && track) {
@@ -705,7 +685,6 @@
         requestAnimationFrame(step);
       }
 
-      // 2. Scroll Reveal with mobile fallback
       var els = document.querySelectorAll(".reveal");
       var showAll = function () { els.forEach(function (el) { el.classList.add("visible"); }); };
       if ("IntersectionObserver" in window) {
@@ -723,7 +702,6 @@
         showAll();
       }
 
-      // 3. Subtle 3D Tilt on Desktop Team Cards
       if (window.matchMedia("(pointer: fine)").matches) {
         document.querySelectorAll("[data-tilt]").forEach(function (card) {
           card.addEventListener("mousemove", function (e) {
