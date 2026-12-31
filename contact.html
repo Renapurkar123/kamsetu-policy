@@ -45,21 +45,18 @@
       min-height: 100vh;
     }
 
-    /* Scroll Progress Bar */
     .scroll-progress {
       position: fixed; top: 0; left: 0; height: 4px; width: 0%; z-index: 2500;
       background: linear-gradient(90deg, var(--purple-main), var(--purple-glow), var(--orange-bright), var(--amber));
       box-shadow: 0 0 14px rgba(249, 115, 22, 0.75); transition: width 0.1s linear;
     }
 
-    /* Cursor Spotlight */
     .cursor-glow {
       position: fixed; width: 340px; height: 340px; border-radius: 50%; pointer-events: none; z-index: 1;
       background: radial-gradient(circle, rgba(249, 115, 22, 0.11) 0%, rgba(124, 58, 237, 0.06) 45%, transparent 70%);
       transform: translate(-50%, -50%);
     }
 
-    /* Flower Shower */
     #petalLayer { position: fixed; inset: 0; pointer-events: none; z-index: 990; overflow: hidden; }
     .petal {
       position: fixed; top: -40px; font-size: 20px; opacity: 0.92; will-change: transform, opacity;
@@ -71,7 +68,6 @@
       100% { transform: translate3d(var(--drift, 80px), 108vh, 0) rotate(540deg) scale(1.1); opacity: 0; }
     }
 
-    /* Top Ticker */
     .ticker-wrap {
       background: linear-gradient(90deg, var(--purple-deep), #3b145c, var(--orange-deep));
       border-bottom: 1px solid rgba(249, 115, 22, 0.45); overflow: hidden; padding: 8px 0;
@@ -81,7 +77,6 @@
     @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
     .ticker-item { color: #fff3ea; font-size: 0.88rem; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
 
-    /* Sticky Navbar */
     .navbar {
       position: sticky; top: 38px; z-index: 1000;
       background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(16px);
@@ -109,7 +104,6 @@
     .nav-menu a.btn-nav { background: linear-gradient(135deg, var(--orange-main), var(--orange-deep)); color: #fff; padding: 9px 18px; margin-left: 6px; box-shadow: 0 6px 18px rgba(234, 88, 12, 0.32); }
     .menu-toggle { display: none; background: none; border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px 10px; cursor: pointer; color: var(--purple-deep); font-size: 1.35rem; }
 
-    /* Hero Banner */
     .hero-banner {
       position: relative; background: linear-gradient(135deg, #1b092c 0%, #361356 55%, #662411 100%);
       color: var(--text-light); padding: 68px 0; overflow: hidden;
@@ -139,7 +133,6 @@
       background: rgba(249, 115, 22, 0.22); border: 1px solid rgba(255, 198, 158, 0.45); color: #fff; font-weight: 700; font-size: 0.94rem;
     }
 
-    /* Orbit Animation */
     .orbit-wrap { display: grid; place-items: center; min-height: 225px; position: relative; }
     .orbit-ring {
       width: 198px; height: 198px; border-radius: 50%; border: 2px dashed rgba(251, 146, 60, 0.78);
@@ -163,7 +156,6 @@
     .orbit-center strong { color: #ffb884; font-size: 1.04rem; }
     .orbit-center span { color: #e8def4; font-size: 0.78rem; margin-top: 4px; }
 
-    /* Main Sections */
     .main-wrap { padding: 54px 0 32px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
@@ -186,7 +178,6 @@
     .info-k { color: var(--text-muted); font-weight: 600; }
     .info-v { color: var(--purple-deep); font-weight: 700; text-align: right; }
 
-    /* Buttons */
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .btn {
       cursor: pointer; border: none; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; color: #fff;
@@ -198,7 +189,6 @@
     .hero-banner .btn-alt { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.35); color: #fff; }
     .btn-wa { background: linear-gradient(135deg, var(--wa-green), var(--wa-dark)); color: #fff; box-shadow: 0 8px 22px rgba(37, 211, 102, 0.28); }
 
-    /* Grievance Form */
     .form-card { margin-top: 28px; background: #fff; border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow-md); }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
     input, textarea, select {
@@ -211,7 +201,6 @@
     .status-msg { margin-top: 12px; color: var(--orange-deep); font-weight: 700; font-size: 0.92rem; }
     .mr-note { margin-top: 22px; padding: 15px 18px; border-radius: 14px; background: linear-gradient(135deg, #fdf8f4, #f6f1fc); border-left: 4px solid var(--orange-main); color: var(--text-main); }
 
-    /* Floating Controls (Bottom-Left Stacked: Robot Chat + WhatsApp) */
     .ks-chat-btn {
       position: fixed; left: 20px; bottom: 82px; z-index: 1180; padding: 12px 18px; border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.25); background: linear-gradient(135deg, var(--purple-deep), var(--orange-main));
@@ -225,10 +214,9 @@
       display: inline-flex; align-items: center; gap: 8px;
     }
 
-    /* Robot Chat Window */
     .ks-chat-panel {
-      display: none; position: fixed; left: 20px; bottom: 140px; width: min(365px, calc(100vw - 32px));
-      max-height: 470px; z-index: 1950; background: #fff; border: 2px solid var(--orange-main);
+      display: none; position: fixed; left: 20px; bottom: 140px; width: min(395px, calc(100vw - 32px));
+      max-height: 530px; z-index: 1950; background: #fff; border: 2px solid var(--orange-main);
       border-radius: 18px; box-shadow: 0 22px 54px rgba(20, 8, 31, 0.32); overflow: hidden; flex-direction: column;
     }
     .ks-chat-panel.open { display: flex; }
@@ -237,14 +225,19 @@
       padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; font-weight: 700;
     }
     .ks-chat-close { background: rgba(255, 255, 255, 0.2); border: none; color: #fff; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: 800; }
+    .ks-quick-bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: #f5effc; border-bottom: 1px solid var(--border-soft); }
+    .ks-chip {
+      border: 1px solid rgba(74, 29, 110, 0.25); background: #fff; color: var(--purple-deep);
+      border-radius: 999px; padding: 5px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+    }
+    .ks-chip:hover { background: var(--orange-main); color: #fff; border-color: var(--orange-main); }
     .ks-chat-body { padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; background: #faf8fc; flex: 1; }
-    .ks-msg { max-width: 86%; padding: 9px 12px; border-radius: 13px; font-size: 0.88rem; line-height: 1.5; word-break: break-word; }
+    .ks-msg { max-width: 88%; padding: 9px 12px; border-radius: 13px; font-size: 0.87rem; line-height: 1.55; white-space: pre-line; word-break: break-word; }
     .ks-msg.bot { align-self: flex-start; background: #efe6fa; color: var(--purple-deep); border-bottom-left-radius: 4px; }
     .ks-msg.user { align-self: flex-end; background: linear-gradient(135deg, var(--orange-main), var(--orange-deep)); color: #fff; border-bottom-right-radius: 4px; }
     .ks-chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--border-soft); background: #fff; }
     .ks-chat-form input { margin: 0; padding: 10px 12px; font-size: 0.88rem; }
 
-    /* Toast */
     .welcome-toast {
       position: fixed; right: 20px; bottom: 22px; z-index: 1200; max-width: 390px; padding: 15px 18px; border-radius: 18px;
       background: linear-gradient(135deg, var(--purple-deep), var(--orange-deep)); color: #fff; box-shadow: 0 20px 46px rgba(46, 16, 71, 0.35);
@@ -259,7 +252,6 @@
     }
     .toast-close { background: rgba(255,255,255,0.18); border: none; color: #fff; width: 28px; height: 28px; border-radius: 999px; cursor: pointer; font-weight: 700; flex-shrink: 0; }
 
-    /* WhatsApp Popup Modal */
     .wa-modal { display: none; position: fixed; z-index: 2000; inset: 0; background: rgba(20, 8, 31, 0.72); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 16px; }
     .wa-modal.open { display: flex; }
     .wa-modal-content {
@@ -273,7 +265,6 @@
     .wa-field { margin-bottom: 12px; }
     .wa-field label { display: block; font-size: 0.86rem; color: var(--purple-deep); margin-bottom: 5px; font-weight: 700; }
 
-    /* Partner Network Marquee */
     .partners-section { padding: 62px 0; overflow: hidden; background: linear-gradient(180deg, #faf8fc 0%, #f1eaf8 100%); }
     .section-head { text-align: center; margin-bottom: 24px; }
     .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--purple-deep); margin-bottom: 6px; }
@@ -291,7 +282,6 @@
     .partner-card h4 { font-size: 1.05rem; font-weight: 800; color: var(--purple-deep); margin-bottom: 4px; }
     .partner-card p { font-size: 0.88rem; color: var(--text-muted); }
 
-    /* Footer */
     .footer { background: var(--bg-dark); color: #d9cce8; padding: 58px 0 24px; border-top: 4px solid var(--orange-main); }
     .footer-grid { display: grid; grid-template-columns: 1.35fr 0.8fr 0.85fr 1fr; gap: 32px; margin-bottom: 36px; }
     .footer h4 { color: #fff; font-size: 1.06rem; font-weight: 700; margin-bottom: 14px; }
@@ -323,32 +313,29 @@
     <button class="toast-close" id="closeToast" type="button" aria-label="बंद करा">✕</button>
   </div>
 
-  <!-- Bottom-Left Floating Robot Chat Button -->
   <button type="button" class="ks-chat-btn" id="ksChatBtn" aria-label="आमच्यासोबत बोला">
     <span>🤖</span> आमच्यासोबत बोला
   </button>
 
-  <!-- Floating WhatsApp Button -->
   <button class="wa-float" id="openWaFloat" type="button" aria-label="WhatsApp वर संपर्क साधा">
     <span>💬</span> WhatsApp सपोर्ट
   </button>
 
-  <!-- Robot Chat Panel -->
   <div class="ks-chat-panel" id="ksChatPanel" role="dialog" aria-label="KamSetu Robot Chat">
     <div class="ks-chat-head">
-      <span>🤖 KamSetu Assistant</span>
+      <span>🤖 KamSetu Smart Assistant (30 Rules)</span>
       <button type="button" class="ks-chat-close" id="ksChatClose" aria-label="बंद करा">✕</button>
     </div>
+    <div class="ks-quick-bar" id="ksQuickBar"></div>
     <div class="ks-chat-body" id="ksChatBody">
-      <div class="ks-msg bot">नमस्कार! KamSetu अ‍ॅप, kamsetu.online, KYC/Easebuzz (#02352740) किंवा Refund बद्दल काहीही विचारा.</div>
+      <div class="ks-msg bot">नमस्कार! KamSetu अ‍ॅप, kamsetu.online, KYC (#02352740), 10% कमिशन, Settlement, Refund, वेळा आणि तक्रार निवारणाबद्दल काहीही विचारा.</div>
     </div>
     <form class="ks-chat-form" id="ksChatForm">
-      <input type="text" id="ksChatInput" placeholder="तुमचा प्रश्न येथे लिहा..." autocomplete="off" required />
+      <input type="text" id="ksChatInput" placeholder="उदा. kam kase post karave, 10% fee, webhook..." autocomplete="off" required />
       <button type="submit" class="btn" style="padding:10px 14px;">पाठवा</button>
     </form>
   </div>
 
-  <!-- WhatsApp Popup Form -->
   <div id="waModal" class="wa-modal" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
     <div class="wa-modal-content">
       <button class="wa-close" id="closeWaBtn" type="button" aria-label="बंद करा">✕</button>
@@ -372,7 +359,6 @@
     </div>
   </div>
 
-  <!-- Ticker -->
   <div class="ticker-wrap" id="tickerWrap">
     <div class="ticker-track" id="tickerTrack">
       <span class="ticker-item">Welcome • आम्ही आपल्या मदतीसाठी सदैव तत्पर — Krishna Infotech, हिंगोली</span>
@@ -384,7 +370,6 @@
     </div>
   </div>
 
-  <!-- Navbar -->
   <header class="navbar">
     <div class="container nav-wrapper">
       <a href="index.html" class="brand-logo" aria-label="KamSetu Home">
@@ -411,7 +396,6 @@
     </div>
   </header>
 
-  <!-- Hero Banner -->
   <section class="hero-banner">
     <div class="hero-orb one"></div>
     <div class="hero-orb two"></div>
@@ -439,7 +423,6 @@
     </div>
   </section>
 
-  <!-- Main Content -->
   <main class="main-wrap">
     <div class="container">
       <div class="grid-2">
@@ -490,7 +473,6 @@
     </div>
   </main>
 
-  <!-- Partner Network Marquee -->
   <section class="partners-section reveal">
     <div class="container">
       <div class="section-head">
@@ -519,7 +501,6 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -646,21 +627,84 @@
         if (st) st.textContent = "ईमेल ड्राफ्ट तयार झाला आहे.";
       });
 
-      // Bottom-Left Robot Chat
+      // Smart Robot Chat (30 Intents = 10 Original + 20 New)
       const chatBtn = document.getElementById("ksChatBtn");
       const chatPanel = document.getElementById("ksChatPanel");
       const chatClose = document.getElementById("ksChatClose");
+      const quickBar = document.getElementById("ksQuickBar");
       const chatForm = document.getElementById("ksChatForm");
       const chatInput = document.getElementById("ksChatInput");
       const chatBody = document.getElementById("ksChatBody");
 
-      const BOT_RULES = [
-        { keys: ["kyc", "easebuzz", "02352740", "review", "live", "key", "salt", "approval"], reply: "Video KYC मंजूर झाली असून मुख्य डॅशबोर्ड सिंक / Live Activation प्रलंबित आहे (Ticket #02352740)." },
-        { keys: ["refund", "cancel", "cancellation", "paratava", "paise", "money"], reply: "Refund/Cancellation साठी refund.html पहा आणि 7620273910 / 7058987821 किंवा support.krishnainfotech@gmail.com वर संपर्क साधा." },
-        { keys: ["otp", "login", "account", "password", "sign"], reply: "लॉगिन किंवा OTP अडचण असल्यास तुमचा नंबर व वेळेसह support.krishnainfotech@gmail.com वर ईमेल करा." },
-        { keys: ["address", "patta", "location", "hingoli", "office", "phone", "contact", "email"], reply: "Krishna Infotech, Opposite Abhijeet Plaza, Shivaji Nagar, Hingoli. फोन: 7620273910, 7058987821 | support.krishnainfotech@gmail.com." },
-        { keys: ["kamsetu", "app", "site", "website", "pricing", "privacy", "terms"], reply: "kamsetu.online वर Pricing, Privacy, Refund, Terms आणि Contact पृष्ठे उपलब्ध आहेत; मुख्य सेवा KamSetu अ‍ॅपवर चालते." }
+      const QUICK_PROMPTS = [
+        "अ‍ॅप कसे चालते?",
+        "10% शुल्क / पेमेंट",
+        "KYC (#02352740)",
+        "Refund नियम",
+        "ऑफिस वेळा"
       ];
+
+      const INTENTS = [
+        // 1-10 Original
+        { id: "greeting", weight: 1, terms: ["hi", "hello", "namaskar", "नमस्कार", "hy", "hey", "start", "help", "मदत"], reply: "नमस्कार! KamSetu Assistant मध्ये स्वागत आहे. अ‍ॅप फ्लो, 10% कमिशन, Easebuzz KYC (#02352740), Settlement, Refund, वेळा किंवा तक्रार निवारणाबद्दल विचारा." },
+        { id: "app_flow", weight: 3, terms: ["flow", "process", "kase chalte", "work", "kamsetu", "app", "काम कसे चालते", "execution", "काय काम होते"], reply: "KamSetu अ‍ॅपचा फ्लो:\n1. Role/Profile पूर्ण करा.\n2. कामाची माहिती, ठिकाण व दर देऊन Post करा.\n3. अर्ज/बुकिंग व अटी तपासा.\n4. काम पूर्ण झाल्यावर Settlement होते.\n(kamsetu.online हे फक्त धोरण व अनुपालन संकेतस्थळ आहे.)" },
+        { id: "post_job", weight: 3, terms: ["post", "job", "kam post", "hire", "employer", "worker", "apply", "अर्ज", "bharti", "kamgar"], reply: "काम देणारे ठिकाण, तारीख व दर देऊन Post करतात; काम करणारे अनुभव व नंबर तपासून अर्ज करतात. दोन्ही बाजूंनी खात्री झाल्यावरच काम सुरू करा." },
+        { id: "payment_fee", weight: 4, terms: ["10%", "commission", "fee", "fees", "charge", "charges", "pricing", "कमिशन", "शुल्क"], reply: "पेमेंट व शुल्क तपशील pricing.html वर पहा (प्रकल्पातील नियमांनुसार 10% कमिशन/शुल्क लागू असू शकते). व्यवहार करण्यापूर्वी रक्कम व Transaction ID जपून ठेवा." },
+        { id: "easebuzz_kyc", weight: 4, terms: ["kyc", "easebuzz", "02352740", "ticket", "case", "review", "video kyc", "merchant", "salt", "live"], reply: "Video KYC मंजूर झाली असून डॅशबोर्ड सिंक / Live Activation प्रलंबित आहे (Case/Ticket #02352740). Live Merchant Key व Salt आल्यावरच Live पेमेंट सुरू होईल." },
+        { id: "settlement", weight: 3, terms: ["settlement", "payout", "bank", "withdraw", "transfer", "credited", "सेटलमेंट", "बँक"], reply: "यशस्वी पेमेंटचे Settlement पेमेंट गेटवे व बँक कार्यदिवसांनुसार (साधारण 24–48 तास किंवा नियमांनुसार) होते." },
+        { id: "refund_cancel", weight: 4, terms: ["refund", "cancel", "cancellation", "paratava", "return", "रद्द", "परतावा", "double payment"], reply: "Double debit किंवा पात्र परताव्यासाठी refund.html पहा. तक्रार करताना Transaction/Order ID, तारीख व रक्कम नक्की द्या." },
+        { id: "otp_login", weight: 3, terms: ["otp", "login", "sign in", "account", "verify", "लॉगिन", "खाते", "कोड"], reply: "OTP/Login साठी नंबर व नेटवर्क तपासा, 1–2 मिनिटे थांबून पुन्हा प्रयत्न करा. कोणालाही OTP शेअर करू नका." },
+        { id: "safety_rules", weight: 3, terms: ["privacy", "terms", "rule", "rules", "safe", "safety", "fraud", "policy", "नियम"], reply: "अ‍ॅपबाहेर थेट आगाऊ रक्कम देऊ नका. privacy.html व terms.html मधील अटी पाळा." },
+        { id: "contact_info", weight: 2, terms: ["contact", "address", "patta", "hingoli", "office", "phone", "email", "पत्ता", "संपर्क"], reply: "Krishna Infotech, Opposite Abhijeet Plaza, Shivaji Nagar, Hingoli. फोन: 7620273910 / 7058987821 | support.krishnainfotech@gmail.com." },
+
+        // 11-30 New 20 Intents
+        { id: "office_hours", weight: 3, terms: ["timing", "hours", "open", "close", "वेळ", "वेळा", "कधी उघडे", "sunday"], reply: "सपोर्ट व केंद्रासाठी प्राथमिक प्रतिसाद साधारण 24–48 तासांत दिला जातो; तात्काळ माहितीसाठी 7620273910 / 7058987821 वर तपासा." },
+        { id: "reject_apply", weight: 3, terms: ["reject", "decline", "naakar", "नाकार", "अर्ज नाकारला", "not selected"], reply: "अर्ज नाकारला गेल्यास किंवा काम न मिळाल्यास पेमेंट लागू झाले असल्यास refund.html नुसार पात्रता तपासली जाते." },
+        { id: "invoice_receipt", weight: 3, terms: ["invoice", "receipt", "bill", "पावती", "pdf", "statement"], reply: "पेमेंट झाल्यानंतर Easebuzz/अ‍ॅपमधील Transaction ID व स्क्रीनशॉट जपून ठेवा; पावती/तपशीलासाठी support.krishnainfotech@gmail.com वर कळवा." },
+        { id: "webhook_pg", weight: 3, terms: ["webhook", "callback", "success url", "failure url", "api"], reply: "Easebuzz Live झाल्यावरच Success/Failure URL आणि Webhook सक्रिय करा; Sandbox/Test keys Live मध्ये वापरू नका." },
+        { id: "app_download", weight: 3, terms: ["download", "apk", "play store", "install", "अ‍ॅप डाउनलोड", "android"], reply: "KamSetu अ‍ॅपची तपासणी व अपडेट्स पूर्ण झाल्यावर अधिकृत लिंकवरूनच इंस्टॉल करा; अनोळखी APK वापरू नका." },
+        { id: "failed_txn", weight: 4, terms: ["failed", "pending", "stuck", "अडकले", "फेल", "deducted"], reply: "रक्कम कापली जाऊन Status Pending/Failed असल्यास बँक/गेटवे नियमांनुसार आपोआप रिव्हर्सल होते किंवा Transaction ID सह तक्रार नोंदवा." },
+        { id: "gst_tax", weight: 3, terms: ["gst", "tax", "tds", "कर", "जीएसटी"], reply: "सेवा/व्यवहार शुल्कावर लागू कर किंवा कपात नियमांनुसार वेगळी असू शकते; अंतिम तपशील pricing.html व बिलावर तपासा." },
+        { id: "edit_profile", weight: 3, terms: ["edit", "update profile", "change name", "बदल", "प्रोफाइल"], reply: "प्रोफाइलमधील नाव, कार्यक्षेत्र किंवा संपर्क तपशील अचूक व खरे ठेवा; चुकीच्या माहितीमुळे काम/पेमेंटमध्ये अडचण येऊ शकते." },
+        { id: "delete_account", weight: 3, terms: ["delete account", "remove data", "खाते बंद", "डेटा हटवा"], reply: "खाते बंद करणे किंवा डेटा विनंतीसाठी privacy.html पहा आणि नोंदणीकृत नंबरवरून support.krishnainfotech@gmail.com वर मेल करा." },
+        { id: "grievance_officer", weight: 3, terms: ["grievance", "officer", "nodal", "तक्रार निवारण", "अधिकारी"], reply: "Grievance Officer (Krishna Infotech, Hingoli): support.krishnainfotech@gmail.com | 7620273910 / 7058987821." },
+        { id: "advance_payment", weight: 4, terms: ["advance", "deposit", "आगाऊ", "ठेव", "security"], reply: "अ‍ॅपच्या नियमांशिवाय वैयक्तिक खात्यात आगाऊ रक्कम पाठवू नका; सर्व व्यवहार अधिकृत प्रवाहातूनच करा." },
+        { id: "dispute_work", weight: 3, terms: ["dispute", "conflict", "वाद", "काम पूर्ण नाही", "incomplete"], reply: "काम अपूर्ण किंवा वादाच्या प्रकरणात पुरावे (फोटो/चॅट/Transaction ID) सह Grievance Officer कडे तक्रार नोंदवा." },
+        { id: "language_support", weight: 2, terms: ["language", "marathi", "english", "भाषा", "मराठी"], reply: "KamSetu व सपोर्ट प्रामुख्याने मराठीत उपलब्ध आहे; आवश्यकतेनुसार इंग्रजीतही माहिती दिली जाते." },
+        { id: "location_coverage", weight: 3, terms: ["area", "taluka", "district", "kalamnuri", "aundha", "महाराष्ट्र", "तालुका"], reply: "मुख्य कार्यक्षेत्र हिंगोली जिल्हा व आसपासचा परिसर आहे; कामाची उपलब्धता पोस्ट केलेल्या ठिकाणावर अवलंबून असते." },
+        { id: "csc_relation", weight: 3, terms: ["csc", "csp", "bank bc", "maharashtra bank", "bom"], reply: "Krishna Infotech हे हिंगोलीतील अधिकृत केंद्र असून kamsetu.online वर फक्त KamSetu अनुपालन व सपोर्ट माहिती दिली जाते." },
+        { id: "pan_service_note", weight: 3, terms: ["pan", "uti", "aadiyogi", "पॅन"], reply: "Partner Network मध्ये पॅन/नागरिक सेवांचा उल्लेख फक्त माहितीसाठी आहे; KamSetu पेमेंट धोरणासाठी support.krishnainfotech@gmail.com वापरा." },
+        { id: "duplicate_post", weight: 3, terms: ["duplicate", "double post", "दोनदा", "spam"], reply: "एकाच कामाची वारंवार पोस्ट करू नका; चुकीची पोस्ट असल्यास ती हटवा किंवा सपोर्टला कळवा." },
+        { id: "worker_payout_delay", weight: 3, terms: ["delay", "late", "उशीर", "पैसे आले नाहीत"], reply: "पेमेंट/सेटलमेंटला उशीर झाल्यास Case/Transaction ID आणि स्क्रीनशॉटसह ईमेल किंवा WhatsApp वर संपर्क साधा." },
+        { id: "rating_review", weight: 2, terms: ["rating", "review", "feedback", "रेटिंग", "अभिप्राय"], reply: "तुमचा अभिप्राय व सुधारणा सूचना support.krishnainfotech@gmail.com वर नक्की पाठवा." },
+        { id: "compliance_site", weight: 3, terms: ["compliance", "domain", "github", "ssl", "https"], reply: "kamsetu.online हे KamSetu अ‍ॅपचे अधिकृत अनुपालन, धोरण व संपर्क संकेतस्थळ आहे." }
+      ];
+
+      function normalizeText(str) {
+        return str.toLowerCase().replace(/[^\p{L}\p{N}%#]+/gu, " ").trim();
+      }
+
+      function findBestReply(rawQuery) {
+        const q = normalizeText(rawQuery);
+        let best = null;
+        let bestScore = 0;
+
+        for (const intent of INTENTS) {
+          let score = 0;
+          for (const term of intent.terms) {
+            const t = term.toLowerCase();
+            if (q === t) score += intent.weight * 3;
+            else if (q.includes(t)) score += intent.weight * 1.5;
+          }
+          if (score > bestScore) {
+            bestScore = score;
+            best = intent;
+          }
+        }
+
+        if (best && bestScore >= 1.5) return best.reply;
+        return "तुमचा प्रश्न मला पूर्णपणे समजला नाही. तुम्ही 'अ‍ॅप कसे चालते?', '10% शुल्क', 'KYC (#02352740)', 'Refund नियम', 'Webhook', 'ऑफिस वेळा' किंवा 'संपर्क' असे विचारू शकता.";
+      }
 
       function addChatMsg(text, who) {
         if (!chatBody) return;
@@ -671,6 +715,25 @@
         chatBody.scrollTop = chatBody.scrollHeight;
       }
 
+      function sendQuestion(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        addChatMsg(clean, "user");
+        setTimeout(() => addChatMsg(findBestReply(clean), "bot"), 220);
+      }
+
+      QUICK_PROMPTS.forEach((label) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "ks-chip";
+        chip.textContent = label;
+        chip.addEventListener("click", () => {
+          if (!chatPanel?.classList.contains("open")) chatPanel?.classList.add("open");
+          sendQuestion(label);
+        });
+        quickBar?.appendChild(chip);
+      });
+
       chatBtn?.addEventListener("click", () => {
         chatPanel?.classList.toggle("open");
         if (chatPanel?.classList.contains("open")) chatInput?.focus();
@@ -680,12 +743,8 @@
         e.preventDefault();
         const q = chatInput?.value.trim();
         if (!q) return;
-        addChatMsg(q, "user");
         chatInput.value = "";
-        const lower = q.toLowerCase();
-        const hit = BOT_RULES.find((r) => r.keys.some((k) => lower.includes(k)));
-        const ans = hit ? hit.reply : "हा प्रश्न थेट तपासणीसाठी support.krishnainfotech@gmail.com वर पाठवा किंवा 7620273910 / 7058987821 वर संपर्क साधा.";
-        setTimeout(() => addChatMsg(ans, "bot"), 220);
+        sendQuestion(q);
       });
     })();
   </script>
