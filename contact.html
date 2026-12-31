@@ -120,7 +120,7 @@
       flex-shrink: 0;
     }
 
-    /* Sticky Navbar (Purple-Orange Light Theme) */
+    /* Sticky Navbar */
     .navbar {
       position: sticky;
       top: 38px;
@@ -160,7 +160,7 @@
     .nav-menu a.btn-nav { background: linear-gradient(135deg, var(--orange-main), var(--orange-deep)); color: #fff; padding: 9px 18px; margin-left: 6px; box-shadow: 0 6px 18px rgba(234, 88, 12, 0.32); }
     .menu-toggle { display: none; background: none; border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px 10px; cursor: pointer; color: var(--purple-deep); font-size: 1.35rem; }
 
-    /* Hero Banner (Purple-Orange Gradient + Orbs) */
+    /* Hero Banner */
     .hero-banner {
       position: relative;
       background: linear-gradient(135deg, #1b092c 0%, #361356 55%, #662411 100%);
@@ -574,6 +574,26 @@
           <strong>मराठी सारांश:</strong> पेमेंट किंवा खात्यासंबंधी तक्रारीसाठी वरील ईमेल, फोन (7620273910 / 7058987821) किंवा WhatsApp वर संपर्क साधा.
         </div>
       </section>
+
+      <!-- Instant Auto-Reply Box (No Backend) -->
+      <section class="form-card reveal" data-tilt>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <h2 style="color:var(--purple-deep);font-size:1.3rem;font-weight:800;margin:0;">त्वरित उत्तर (Instant Auto-Reply)</h2>
+            <p style="color:var(--text-muted);font-size:0.92rem;margin:2px 0 0;">कोणतेही बाह्य खाते किंवा सर्व्हर न वापरता लगेच उत्तर मिळवा.</p>
+          </div>
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" class="btn" id="arLangMr">मराठी</button>
+            <button type="button" class="btn btn-alt" id="arLangEn">English</button>
+          </div>
+        </div>
+
+        <div id="arChips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;"></div>
+
+        <div id="arAnswer" class="mr-note" style="margin-top:0;">
+          वरीलपैकी एखादा प्रश्न निवडा; लगेच उत्तर दिसेल.
+        </div>
+      </section>
     </div>
   </main>
 
@@ -595,6 +615,7 @@
         <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0369a1"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">UTI</text></svg></div><span class="partner-tag">PAN</span></div><h4>UTI PAN Seva</h4><p>UTI पॅन कार्ड सेवा सहाय्य</p></div>
         <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ea580c"/><path d="M12 20 L20 12 L28 20 L20 28 Z" fill="#fff"/></svg></div><span class="partner-tag">Gateway</span></div><h4>Easebuzz PG</h4><p>सुरक्षित ऑनलाइन पेमेंट गेटवे</p></div>
 
+        <!-- Duplicate track for seamless marquee -->
         <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#1d4ed8"/><text x="20" y="25" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">CSC</text></svg></div><span class="partner-tag">CSC</span></div><h4>CSC Services</h4><p>नागरिक व डिजिटल केंद्र सेवा</p></div>
         <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#7c2d12"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fb923c" stroke-width="3"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">BoM</text></svg></div><span class="partner-tag">Banking</span></div><h4>Bank BC</h4><p>Bank of Maharashtra अधिकृत प्रतिनिधी सहाय्य</p></div>
         <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0f766e"/><path d="M20 8 L30 13 V21 C30 27.5 25.6 31.8 20 34 C14.4 31.8 10 27.5 10 21 V13 Z" fill="#5eead4"/></svg></div><span class="partner-tag">Protection</span></div><h4>Insurance Services</h4><p>विमा माहिती व सहाय्य</p></div>
@@ -610,88 +631,74 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
-        <div><h4>Krishna Infotech</h4><p><strong>Proprietor:</strong> Jagan Aban Wayandeshkar</p><p>Opposite Abhijeet Plaza, Near Old Panchayat Samiti, Shivaji Nagar, Hingoli, Maharashtra</p></div>
-        <div><h4>महत्त्वाची पृष्ठे</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="pricing.html">Pricing &amp; Plans</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
-        <div><h4>धोरणे व अनुपालन</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Refund &amp; Cancellation</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li></ul></div>
-        <div><h4>सपोर्ट संपर्क</h4><ul><li><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a></li><li>Phone: <a href="tel:7620273910">7620273910</a></li><li>Phone: <a href="tel:7058987821">7058987821</a></li></ul></div>
+        <div>
+          <h4>काम सेतू (KamSetu)</h4>
+          <p>Krishna Infotech (Proprietorship), Shivaji Nagar, Hingoli, Maharashtra.</p>
+          <p>कंपनी धोरण व अनुपालन पृष्ठे: <strong>kamsetu.online</strong></p>
+        </div>
+        <div>
+          <h4>महत्त्वाचे दुवे</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>कायदेशीर धोरणे</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="refund.html">Refund &amp; Cancellation</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>संपर्क</h4>
+          <p>फोन: 7620273910, 7058987821</p>
+          <p>ईमेल: support.krishnainfotech@gmail.com</p>
+        </div>
       </div>
-      <div class="footer-bottom">© 2026 Krishna Infotech (KamSetu — kamsetu.online). All rights reserved.</div>
+      <div class="footer-bottom">
+        © 2026 Krishna Infotech — KamSetu (kamsetu.online). सर्व हक्क राखीव.
+      </div>
     </div>
   </footer>
 
   <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      var menuToggle = document.getElementById("menuToggle");
-      var navMenu = document.getElementById("navMenu");
-      if (menuToggle && navMenu) menuToggle.addEventListener("click", function () { navMenu.classList.toggle("open"); });
-
-      var progressEl = document.getElementById("scrollProgress");
-      var glowEl = document.getElementById("cursorGlow");
-      window.addEventListener("scroll", function () {
-        if (!progressEl) return;
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        progressEl.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+    (function () {
+      // Scroll Progress
+      const progress = document.getElementById("scrollProgress");
+      window.addEventListener("scroll", () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress && h > 0) progress.style.width = (window.scrollY / h) * 100 + "%";
       });
-      if (glowEl && window.matchMedia("(pointer: fine)").matches) {
-        window.addEventListener("mousemove", function (e) {
-          glowEl.style.left = e.clientX + "px";
-          glowEl.style.top = e.clientY + "px";
-        });
-      } else if (glowEl) { glowEl.style.display = "none"; }
 
-      var statusPill = document.getElementById("officeStatus");
-      if (statusPill) {
-        var now = new Date(), day = now.getDay(), hr = now.getHours();
-        var isOpen = day >= 1 && day <= 6 && hr >= 9 && hr < 20;
-        statusPill.innerHTML = isOpen
-          ? '<span class="status-dot"></span> केंद्र सुरू (9 AM–8 PM)'
-          : '<span class="status-dot" style="background:#fb923c;box-shadow:0 0 10px #fb923c;"></span> ऑफ-अवर्स (संदेश पाठवा)';
-      }
+      // Cursor Spotlight
+      const glow = document.getElementById("cursorGlow");
+      window.addEventListener("mousemove", (e) => {
+        if (glow) { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; }
+      });
 
-      var wrap = document.getElementById("tickerWrap"), track = document.getElementById("tickerTrack");
-      if (wrap && track) {
-        var paused = false, pos = 0, speed = 1.15;
-        wrap.addEventListener("mouseenter", function () { paused = true; });
-        wrap.addEventListener("mouseleave", function () { paused = false; });
-        function step() {
-          if (!paused) {
-            pos -= speed;
-            var half = track.scrollWidth / 2;
-            if (half > 0 && Math.abs(pos) >= half) pos = 0;
-            track.style.transform = "translate3d(" + pos + "px, 0, 0)";
-          }
-          requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      }
+      // Reveal on Scroll
+      const reveals = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("visible"); });
+      }, { threshold: 0.08 });
+      reveals.forEach((el) => io.observe(el));
 
-      function triggerFlowerShower(count) {
-        var layer = document.getElementById("petalLayer");
-        if (!layer) return;
-        var flowers = ["🌸", "🌺", "🌼", "🌻", "✨"];
-        for (var i = 0; i < count; i++) {
-          var el = document.createElement("span");
-          el.className = "petal";
-          el.textContent = flowers[i % flowers.length];
-          el.style.left = (Math.random() * 100) + "vw";
-          el.style.setProperty("--drift", ((Math.random() - 0.5) * 220) + "px");
-          var dur = 4.2 + Math.random() * 3.5;
-          el.style.animationDuration = dur + "s";
-          el.style.animationDelay = (Math.random() * 1.4) + "s";
-          layer.appendChild(el);
-          (function (node, duration) {
-            setTimeout(function () { if (node && node.parentNode) node.parentNode.removeChild(node); }, (duration + 1.8) * 1000);
-          })(el, dur);
-        }
-      }
-      triggerFlowerShower(24);
-      var showerBtn = document.getElementById("showerBtn");
-      if (showerBtn) showerBtn.addEventListener("click", function () { triggerFlowerShower(28); });
+      // Mobile Menu
+      const toggle = document.getElementById("menuToggle");
+      const menu = document.getElementById("navMenu");
+      if (toggle && menu) toggle.addEventListener("click", () => menu.classList.toggle("open"));
 
-      var toast = document.getElementById("welcomeToast"), closeToast = document.getElementById("closeToast"), replayToastBtn = document.getElementById("replayToastBtn");
-      if (closeToast && toast) closeToast.addEventListener("click", function () { toast.classList.add("hide"); });
-      if (replayToastBtn && toast) {
-        replayToastBtn.addEventListener("click", function () {
+      // Toast Controls
+      const toast = document.getElementById("welcomeToast");
+      const closeToast = document.getElementById("closeToast");
+      const replayToast = document.getElementById("replayToastBtn");
+      if (closeToast && toast) closeToast.addEventListener("click", () => toast.classList.add("hide"));
+      if (replayToast && toast) {
+        replayToast.addEventListener("click", () => {
           toast.classList.remove("hide");
           toast.style.animation = "none";
           void toast.offsetWidth;
@@ -699,74 +706,121 @@
         });
       }
 
-      var status = document.getElementById("gStatus");
-      var copyEmailBtn = document.getElementById("copyEmailBtn");
-      if (copyEmailBtn) copyEmailBtn.addEventListener("click", function () {
-        navigator.clipboard?.writeText("support.krishnainfotech@gmail.com");
-        if (status) status.textContent = "✔ ईमेल कॉपी झाला: support.krishnainfotech@gmail.com";
-      });
-      var copyPhoneBtn = document.getElementById("copyPhoneBtn");
-      if (copyPhoneBtn) copyPhoneBtn.addEventListener("click", function () {
-        navigator.clipboard?.writeText("7620273910, 7058987821");
-        if (status) status.textContent = "✔ संपर्क क्रमांक कॉपी झाले: 7620273910, 7058987821";
-      });
-
-      var grievanceForm = document.getElementById("grievanceForm");
-      if (grievanceForm) {
-        grievanceForm.addEventListener("submit", function (e) {
-          e.preventDefault();
-          var name = document.getElementById("gName").value.trim();
-          var phone = document.getElementById("gPhone").value.trim();
-          var topic = document.getElementById("gTopic").value;
-          var txn = document.getElementById("gTxn").value.trim();
-          var msg = document.getElementById("gMsg").value.trim();
-          var body = "Topic: " + topic + "\nName: " + name + "\nPhone: " + phone + "\nTransaction ID: " + (txn || "N/A") + "\n\nDetails:\n" + msg;
-          window.location.href = "mailto:support.krishnainfotech@gmail.com?subject=" + encodeURIComponent("KamSetu [" + topic + "] - " + name) + "&body=" + encodeURIComponent(body);
-          if (status) status.textContent = "✔ ईमेल ड्राफ्ट तयार केला आहे.";
-        });
+      // Flower Shower
+      const petalLayer = document.getElementById("petalLayer");
+      const showerBtn = document.getElementById("showerBtn");
+      function spawnPetals(count = 16) {
+        if (!petalLayer) return;
+        const glyphs = ["🌸", "🌼", "🌺", "✨"];
+        for (let i = 0; i < count; i++) {
+          const p = document.createElement("span");
+          p.className = "petal";
+          p.textContent = glyphs[i % glyphs.length];
+          p.style.left = Math.random() * 100 + "vw";
+          p.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+          const dur = 4.5 + Math.random() * 3.5;
+          p.style.animationDuration = dur + "s";
+          p.style.animationDelay = (Math.random() * 0.9) + "s";
+          petalLayer.appendChild(p);
+          setTimeout(() => p.remove(), (dur + 1.2) * 1000);
+        }
       }
+      spawnPetals(14);
+      if (showerBtn) showerBtn.addEventListener("click", () => spawnPetals(20));
 
-      var waModal = document.getElementById("waModal"), closeWaBtn = document.getElementById("closeWaBtn"), openWaFloat = document.getElementById("openWaFloat"), waForm = document.getElementById("waForm");
-      function openWaModal() { if (waModal) waModal.classList.add("open"); }
-      function closeWaModal() { if (waModal) waModal.classList.remove("open"); }
-      if (openWaFloat) openWaFloat.addEventListener("click", openWaModal);
-      document.querySelectorAll(".wa-open-trigger").forEach(function (btn) { btn.addEventListener("click", openWaModal); });
-      if (closeWaBtn) closeWaBtn.addEventListener("click", closeWaModal);
-      if (waModal) waModal.addEventListener("click", function (e) { if (e.target === waModal) closeWaModal(); });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeWaModal(); });
+      // WhatsApp Modal
+      const waModal = document.getElementById("waModal");
+      const openWaFloat = document.getElementById("openWaFloat");
+      const closeWaBtn = document.getElementById("closeWaBtn");
+      document.querySelectorAll(".wa-open-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => waModal && waModal.classList.add("open"));
+      });
+      if (openWaFloat && waModal) openWaFloat.addEventListener("click", () => waModal.classList.add("open"));
+      if (closeWaBtn && waModal) closeWaBtn.addEventListener("click", () => waModal.classList.remove("open"));
+      if (waModal) waModal.addEventListener("click", (e) => { if (e.target === waModal) waModal.classList.remove("open"); });
 
+      const waForm = document.getElementById("waForm");
       if (waForm) {
-        waForm.addEventListener("submit", function (e) {
+        waForm.addEventListener("submit", (e) => {
           e.preventDefault();
-          var name = document.getElementById("waName").value.trim();
-          var phone = document.getElementById("waPhone").value.trim();
-          var issue = document.getElementById("waIssue").value.trim();
-          var message = "नमस्कार KamSetu (Krishna Infotech), मला त्वरित मदत हवी आहे.%0A%0A*नाव:* " + encodeURIComponent(name) + "%0A*मोबाईल नंबर:* " + encodeURIComponent(phone) + "%0A*समस्या / काम:* " + encodeURIComponent(issue);
-          window.open("https://wa.me/917620273910?text=" + message, "_blank", "noopener,noreferrer");
-          waForm.reset();
-          closeWaModal();
+          const name = document.getElementById("waName").value.trim();
+          const phone = document.getElementById("waPhone").value.trim();
+          const issue = document.getElementById("waIssue").value.trim();
+          const text = encodeURIComponent(`नमस्कार Krishna Infotech (KamSetu),\nनाव: ${name}\nमोबाईल: ${phone}\nसमस्या: ${issue}`);
+          window.open(`https://wa.me/917620273910?text=${text}`, "_blank", "noopener");
         });
       }
 
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry, idx) {
-          if (entry.isIntersecting) {
-            setTimeout(function () { entry.target.classList.add("visible"); }, idx * 70);
-            io.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+      // Copy Buttons
+      const copyEmail = document.getElementById("copyEmailBtn");
+      const copyPhone = document.getElementById("copyPhoneBtn");
+      if (copyEmail) copyEmail.addEventListener("click", () => navigator.clipboard?.writeText("support.krishnainfotech@gmail.com"));
+      if (copyPhone) copyPhone.addEventListener("click", () => navigator.clipboard?.writeText("7620273910"));
 
-      document.querySelectorAll("[data-tilt]").forEach(function (card) {
-        card.addEventListener("mousemove", function (e) {
-          var r = card.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-          card.style.transform = "perspective(950px) rotateX(" + (-y * 4.5).toFixed(2) + "deg) rotateY(" + (x * 4.5).toFixed(2) + "deg) translateY(-3px)";
+      // Grievance Email Draft
+      const gForm = document.getElementById("grievanceForm");
+      const gStatus = document.getElementById("gStatus");
+      if (gForm) {
+        gForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("gName").value.trim();
+          const phone = document.getElementById("gPhone").value.trim();
+          const topic = document.getElementById("gTopic").value;
+          const txn = document.getElementById("gTxn").value.trim();
+          const msg = document.getElementById("gMsg").value.trim();
+          const subject = encodeURIComponent(`KamSetu ${topic} - ${name}`);
+          const body = encodeURIComponent(`नाव: ${name}\nमोबाईल: ${phone}\nप्रकार: ${topic}\nTransaction/Order ID: ${txn || "N/A"}\n\nतपशील:\n${msg}`);
+          window.location.href = `mailto:support.krishnainfotech@gmail.com?subject=${subject}&body=${body}`;
+          if (gStatus) gStatus.textContent = "ईमेल ड्राफ्ट तयार झाला आहे.";
         });
-        card.addEventListener("mouseleave", function () { card.style.transform = ""; });
-      });
-    });
+      }
+
+      // Instant Auto-Reply FAQ (No Backend)
+      const FAQ = {
+        mr: {
+          prompt: "वरीलपैकी एखादा प्रश्न निवडा; लगेच उत्तर दिसेल.",
+          items: [
+            { q: "KYC / Activation स्थिती", a: "आमची Video KYC मंजूर झाली असून मुख्य डॅशबोर्ड सिंक / Live Activation प्रलंबित आहे (Ticket #02352740). पूर्ण झाल्यावर KamSetu अ‍ॅपवर पेमेंट सुरू होईल." },
+            { q: "Refund व Cancellation", a: "कृपया refund.html पहा. पात्र परताव्यासाठी 7620273910 / 7058987821 किंवा support.krishnainfotech@gmail.com वर संपर्क साधा." },
+            { q: "संपर्क व पत्ता", a: "Krishna Infotech, Opposite Abhijeet Plaza, Shivaji Nagar, Hingoli. फोन: 7620273910, 7058987821." }
+          ]
+        },
+        en: {
+          prompt: "Select a question above to see an instant reply.",
+          items: [
+            { q: "KYC / Activation Status", a: "Video KYC is approved and dashboard sync / live activation is pending (Ticket #02352740). Payments will open in the KamSetu app once live." },
+            { q: "Refund & Cancellation", a: "Please refer to refund.html. For eligible requests, call 7620273910 / 7058987821 or email support.krishnainfotech@gmail.com." },
+            { q: "Contact & Address", a: "Krishna Infotech, Opposite Abhijeet Plaza, Shivaji Nagar, Hingoli. Phones: 7620273910, 7058987821." }
+          ]
+        }
+      };
+
+      let arLang = "mr";
+      const arChips = document.getElementById("arChips");
+      const arAnswer = document.getElementById("arAnswer");
+      const arLangMr = document.getElementById("arLangMr");
+      const arLangEn = document.getElementById("arLangEn");
+
+      function renderAr() {
+        if (!arChips || !arAnswer) return;
+        arChips.innerHTML = "";
+        arAnswer.innerHTML = FAQ[arLang].prompt;
+        FAQ[arLang].items.forEach((item) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "btn btn-alt";
+          b.textContent = item.q;
+          b.addEventListener("click", () => {
+            arAnswer.innerHTML = `<strong>${item.q}:</strong> ${item.a}`;
+          });
+          arChips.appendChild(b);
+        });
+      }
+
+      if (arLangMr) arLangMr.addEventListener("click", () => { arLang = "mr"; renderAr(); });
+      if (arLangEn) arLangEn.addEventListener("click", () => { arLang = "en"; renderAr(); });
+      renderAr();
+    })();
   </script>
 </body>
 </html>
