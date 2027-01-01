@@ -1,770 +1,170 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="mr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Contact &amp; Grievance Officer — काम सेतू (KamSetu) | Krishna Infotech</title>
-  <meta name="description" content="KamSetu (kamsetu.online) व Krishna Infotech अधिकृत संपर्क केंद्र, तक्रार निवारण अधिकारी, WhatsApp सपोर्ट, ईमेल ड्राफ्ट आणि आमच्यासोबत बोला चॅट." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #14081f;
-      --purple-deep: #2e1047;
-      --purple-main: #4a1d6e;
-      --purple-glow: #7c3aed;
-      --orange-deep: #c2410c;
-      --orange-main: #ea580c;
-      --orange-bright: #f97316;
-      --amber: #f59e0b;
-      --surface: #ffffff;
-      --surface-soft: #faf8fc;
-      --text-main: #1f1629;
-      --text-muted: #5e546b;
-      --text-light: #f8f5fc;
-      --border-soft: rgba(74, 29, 110, 0.14);
-      --wa-green: #25D366;
-      --wa-dark: #128C7E;
-      --shadow-sm: 0 8px 24px rgba(46, 16, 71, 0.07);
-      --shadow-md: 0 16px 38px rgba(46, 16, 71, 0.12);
-      --shadow-lg: 0 26px 60px rgba(46, 16, 71, 0.2);
-      --radius: 20px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    a { text-decoration: none; color: inherit; }
-
-    body {
-      font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
-      background-color: var(--surface-soft);
-      color: var(--text-main);
-      line-height: 1.78;
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
-
-    .scroll-progress {
-      position: fixed; top: 0; left: 0; height: 4px; width: 0%; z-index: 2500;
-      background: linear-gradient(90deg, var(--purple-main), var(--purple-glow), var(--orange-bright), var(--amber));
-      box-shadow: 0 0 14px rgba(249, 115, 22, 0.75); transition: width 0.1s linear;
-    }
-
-    .cursor-glow {
-      position: fixed; width: 340px; height: 340px; border-radius: 50%; pointer-events: none; z-index: 1;
-      background: radial-gradient(circle, rgba(249, 115, 22, 0.11) 0%, rgba(124, 58, 237, 0.06) 45%, transparent 70%);
-      transform: translate(-50%, -50%);
-    }
-
-    #petalLayer { position: fixed; inset: 0; pointer-events: none; z-index: 990; overflow: hidden; }
-    .petal {
-      position: fixed; top: -40px; font-size: 20px; opacity: 0.92; will-change: transform, opacity;
-      animation: petalFall linear forwards; filter: drop-shadow(0 4px 8px rgba(46, 16, 71, 0.25));
-    }
-    @keyframes petalFall {
-      0% { transform: translate3d(0, -40px, 0) rotate(0deg) scale(0.85); opacity: 0; }
-      12% { opacity: 0.95; }
-      100% { transform: translate3d(var(--drift, 80px), 108vh, 0) rotate(540deg) scale(1.1); opacity: 0; }
-    }
-
-    .ticker-wrap {
-      background: linear-gradient(90deg, var(--purple-deep), #3b145c, var(--orange-deep));
-      border-bottom: 1px solid rgba(249, 115, 22, 0.45); overflow: hidden; padding: 8px 0;
-      position: sticky; top: 0; z-index: 1020; width: 100%;
-    }
-    .ticker-track { display: flex; align-items: center; width: max-content; gap: 54px; will-change: transform; animation: tickerScroll 28s linear infinite; }
-    @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    .ticker-item { color: #fff3ea; font-size: 0.88rem; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
-
-    .navbar {
-      position: sticky; top: 38px; z-index: 1000;
-      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-soft); box-shadow: 0 6px 24px rgba(46, 16, 71, 0.06);
-    }
-    .container { position: relative; z-index: 2; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-    .nav-wrapper { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 16px; }
-    .brand-logo { display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--purple-deep); }
-    .logo-frame {
-      background: #fff; padding: 5px 8px; border-radius: 13px; border: 1px solid var(--border-soft);
-      display: inline-flex; align-items: center; box-shadow: 0 8px 20px rgba(234, 88, 12, 0.18); transition: transform 0.3s ease;
-    }
-    .brand-logo:hover .logo-frame { transform: rotate(-4deg) scale(1.05); }
-    .brand-logo-img { height: 38px; width: auto; object-fit: contain; }
-    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-    .brand-text .mr-name {
-      font-size: 1.25rem; font-weight: 800;
-      background: linear-gradient(135deg, var(--purple-deep), var(--orange-main));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .brand-text .en-name { font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--orange-deep); text-transform: uppercase; }
-    .nav-menu { display: flex; align-items: center; list-style: none; gap: 6px; }
-    .nav-menu a { display: inline-block; padding: 8px 13px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; color: var(--text-main); transition: all 0.25s ease; }
-    .nav-menu a:hover, .nav-menu a.active { color: var(--orange-main); background: rgba(234, 88, 12, 0.09); transform: translateY(-1px); }
-    .nav-menu a.btn-nav { background: linear-gradient(135deg, var(--orange-main), var(--orange-deep)); color: #fff; padding: 9px 18px; margin-left: 6px; box-shadow: 0 6px 18px rgba(234, 88, 12, 0.32); }
-    .menu-toggle { display: none; background: none; border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px 10px; cursor: pointer; color: var(--purple-deep); font-size: 1.35rem; }
-
-    .hero-banner {
-      position: relative; background: linear-gradient(135deg, #1b092c 0%, #361356 55%, #662411 100%);
-      color: var(--text-light); padding: 68px 0; overflow: hidden;
-    }
-    .hero-orb { position: absolute; border-radius: 50%; filter: blur(68px); pointer-events: none; animation: orbDrift 11s ease-in-out infinite alternate; }
-    .hero-orb.one { width: 420px; height: 420px; background: rgba(249, 115, 22, 0.34); top: -130px; right: -80px; }
-    .hero-orb.two { width: 340px; height: 340px; background: rgba(168, 85, 247, 0.34); bottom: -120px; left: -70px; animation-delay: -5s; }
-    @keyframes orbDrift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-24px, 22px) scale(1.1); } }
-    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 30px; align-items: center; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px; background: rgba(249, 115, 22, 0.2);
-      border: 1px solid rgba(249, 115, 22, 0.55); color: #ffe0c9; padding: 6px 16px;
-      border-radius: 999px; font-size: 0.86rem; font-weight: 700; margin-bottom: 12px; animation: pulseBadge 2.8s ease-in-out infinite;
-    }
-    @keyframes pulseBadge { 0%, 100% { box-shadow: 0 0 0 0 rgba(249,115,22,0.45); } 50% { box-shadow: 0 0 0 12px rgba(249,115,22,0); } }
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 7px; margin-left: 8px; padding: 5px 12px;
-      border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.25); color: #fff;
-    }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; animation: dotBlink 1.8s ease-in-out infinite; }
-    @keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-    .hero-banner h1 { font-size: clamp(2rem, 4vw, 2.95rem); font-weight: 800; line-height: 1.2; margin-bottom: 10px; color: #fff; }
-    .hero-banner p { color: #e8def4; font-size: 1.04rem; }
-    .support-banner {
-      margin-top: 16px; display: inline-block; padding: 8px 18px; border-radius: 12px;
-      background: rgba(249, 115, 22, 0.22); border: 1px solid rgba(255, 198, 158, 0.45); color: #fff; font-weight: 700; font-size: 0.94rem;
-    }
-
-    .orbit-wrap { display: grid; place-items: center; min-height: 225px; position: relative; }
-    .orbit-ring {
-      width: 198px; height: 198px; border-radius: 50%; border: 2px dashed rgba(251, 146, 60, 0.78);
-      box-shadow: 0 0 36px rgba(249, 115, 22, 0.28); animation: spinCircle 12s linear infinite; position: relative;
-    }
-    .orbit-ring::before {
-      content: ""; position: absolute; top: -7px; left: 50%; width: 14px; height: 14px;
-      margin-left: -7px; border-radius: 50%; background: #fb923c; box-shadow: 0 0 18px #fb923c;
-    }
-    .orbit-ring-inner {
-      position: absolute; width: 164px; height: 164px; border-radius: 50%;
-      border: 1px solid rgba(192, 132, 252, 0.55); animation: spinReverse 18s linear infinite; pointer-events: none;
-    }
-    @keyframes spinCircle { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-    .orbit-center {
-      position: relative; z-index: 2; margin-top: -180px; text-align: center; padding: 16px;
-      border-radius: 50%; background: rgba(20, 8, 31, 0.92); width: 144px; height: 144px;
-      display: flex; flex-direction: column; justify-content: center; border: 1px solid rgba(249, 115, 22, 0.45);
-    }
-    .orbit-center strong { color: #ffb884; font-size: 1.04rem; }
-    .orbit-center span { color: #e8def4; font-size: 0.78rem; margin-top: 4px; }
-
-    .main-wrap { padding: 54px 0 32px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .card {
-      position: relative; overflow: hidden; background: #fff; border: 1px solid var(--border-soft);
-      border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm);
-      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-    }
-    .card::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(120deg, transparent 35%, rgba(249, 115, 22, 0.12) 50%, transparent 65%);
-      transform: translateX(-120%); transition: transform 0.7s ease; pointer-events: none;
-    }
-    .card:hover::after { transform: translateX(120%); }
-    .card:hover { box-shadow: var(--shadow-lg); border-color: rgba(234, 88, 12, 0.4); }
-    .card h2 { color: var(--purple-deep); font-size: 1.3rem; font-weight: 800; margin-bottom: 14px; }
-    .info-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border-soft); font-size: 0.95rem; }
-    .info-row:last-child { border-bottom: none; }
-    .info-k { color: var(--text-muted); font-weight: 600; }
-    .info-v { color: var(--purple-deep); font-weight: 700; text-align: right; }
-
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
-    .btn {
-      cursor: pointer; border: none; padding: 10px 16px; border-radius: 12px; font-weight: 700; font-size: 0.9rem; color: #fff;
-      background: linear-gradient(135deg, var(--purple-deep), var(--orange-main)); transition: 0.22s ease;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(46, 16, 71, 0.22); }
-    .btn-alt { background: rgba(74, 29, 110, 0.08); border: 1px solid rgba(74, 29, 110, 0.26); color: var(--purple-deep); }
-    .hero-banner .btn-alt { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.35); color: #fff; }
-    .btn-wa { background: linear-gradient(135deg, var(--wa-green), var(--wa-dark)); color: #fff; box-shadow: 0 8px 22px rgba(37, 211, 102, 0.28); }
-
-    .form-card { margin-top: 28px; background: #fff; border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow-md); }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
-    input, textarea, select {
-      width: 100%; padding: 12px 14px; border-radius: 12px; background: var(--surface-soft);
-      border: 1.5px solid var(--border-soft); color: var(--text-main); font-size: 0.94rem; font-family: inherit;
-    }
-    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--orange-main); box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.12); background: #fff; }
-    textarea { min-height: 104px; margin-top: 14px; resize: vertical; }
-    .wa-field textarea { margin-top: 0; min-height: 92px; }
-    .status-msg { margin-top: 12px; color: var(--orange-deep); font-weight: 700; font-size: 0.92rem; }
-    .mr-note { margin-top: 22px; padding: 15px 18px; border-radius: 14px; background: linear-gradient(135deg, #fdf8f4, #f6f1fc); border-left: 4px solid var(--orange-main); color: var(--text-main); }
-
-    .ks-chat-btn {
-      position: fixed; left: 20px; bottom: 82px; z-index: 1180; padding: 12px 18px; border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25); background: linear-gradient(135deg, var(--purple-deep), var(--orange-main));
-      color: #fff; font-weight: 700; font-size: 0.92rem; cursor: pointer; box-shadow: 0 12px 30px rgba(46, 16, 71, 0.35);
-      display: inline-flex; align-items: center; gap: 8px;
-    }
-    .wa-float {
-      position: fixed; left: 20px; bottom: 22px; z-index: 1150; padding: 11px 18px; border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25); background: linear-gradient(135deg, var(--wa-green), var(--wa-dark));
-      color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer; box-shadow: 0 12px 32px rgba(37, 211, 102, 0.42);
-      display: inline-flex; align-items: center; gap: 8px;
-    }
-
-    .ks-chat-panel {
-      display: none; position: fixed; left: 20px; bottom: 140px; width: min(395px, calc(100vw - 32px));
-      max-height: 530px; z-index: 1950; background: #fff; border: 2px solid var(--orange-main);
-      border-radius: 18px; box-shadow: 0 22px 54px rgba(20, 8, 31, 0.32); overflow: hidden; flex-direction: column;
-    }
-    .ks-chat-panel.open { display: flex; }
-    .ks-chat-head {
-      background: linear-gradient(135deg, var(--purple-deep), var(--orange-deep)); color: #fff;
-      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; font-weight: 700;
-    }
-    .ks-chat-close { background: rgba(255, 255, 255, 0.2); border: none; color: #fff; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: 800; }
-    .ks-quick-bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: #f5effc; border-bottom: 1px solid var(--border-soft); }
-    .ks-chip {
-      border: 1px solid rgba(74, 29, 110, 0.25); background: #fff; color: var(--purple-deep);
-      border-radius: 999px; padding: 5px 10px; font-size: 0.76rem; font-weight: 700; cursor: pointer;
-    }
-    .ks-chip:hover { background: var(--orange-main); color: #fff; border-color: var(--orange-main); }
-    .ks-chat-body { padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; background: #faf8fc; flex: 1; }
-    .ks-msg { max-width: 88%; padding: 9px 12px; border-radius: 13px; font-size: 0.87rem; line-height: 1.55; white-space: pre-line; word-break: break-word; }
-    .ks-msg.bot { align-self: flex-start; background: #efe6fa; color: var(--purple-deep); border-bottom-left-radius: 4px; }
-    .ks-msg.user { align-self: flex-end; background: linear-gradient(135deg, var(--orange-main), var(--orange-deep)); color: #fff; border-bottom-right-radius: 4px; }
-    .ks-chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--border-soft); background: #fff; }
-    .ks-chat-form input { margin: 0; padding: 10px 12px; font-size: 0.88rem; }
-
-    .welcome-toast {
-      position: fixed; right: 20px; bottom: 22px; z-index: 1200; max-width: 390px; padding: 15px 18px; border-radius: 18px;
-      background: linear-gradient(135deg, var(--purple-deep), var(--orange-deep)); color: #fff; box-shadow: 0 20px 46px rgba(46, 16, 71, 0.35);
-      display: flex; align-items: center; gap: 12px; animation: toastInOut 7.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .welcome-toast.hide { opacity: 0; transform: translateY(30px) scale(0.95); pointer-events: none; transition: 0.4s ease; }
-    @keyframes toastInOut {
-      0% { opacity: 0; transform: translate3d(0, 48px, 0) scale(0.9); }
-      12% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-      82% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-      100% { opacity: 0; transform: translate3d(0, 42px, 0) scale(0.94); }
-    }
-    .toast-close { background: rgba(255,255,255,0.18); border: none; color: #fff; width: 28px; height: 28px; border-radius: 999px; cursor: pointer; font-weight: 700; flex-shrink: 0; }
-
-    .wa-modal { display: none; position: fixed; z-index: 2000; inset: 0; background: rgba(20, 8, 31, 0.72); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 16px; }
-    .wa-modal.open { display: flex; }
-    .wa-modal-content {
-      position: relative; width: 100%; max-width: 440px; padding: 28px; border-radius: var(--radius);
-      background: #fff; border: 2px solid var(--orange-main); box-shadow: var(--shadow-lg); animation: modalPop 0.25s ease;
-    }
-    @keyframes modalPop { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    .wa-close { position: absolute; top: 16px; right: 16px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-soft); background: var(--surface-soft); color: var(--purple-deep); font-weight: 800; cursor: pointer; }
-    .wa-modal-content h3 { color: var(--purple-deep); font-size: 1.25rem; margin-bottom: 4px; }
-    .wa-modal-content p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px; }
-    .wa-field { margin-bottom: 12px; }
-    .wa-field label { display: block; font-size: 0.86rem; color: var(--purple-deep); margin-bottom: 5px; font-weight: 700; }
-
-    .partners-section { padding: 62px 0; overflow: hidden; background: linear-gradient(180deg, #faf8fc 0%, #f1eaf8 100%); }
-    .section-head { text-align: center; margin-bottom: 24px; }
-    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--purple-deep); margin-bottom: 6px; }
-    .section-head p { color: var(--text-muted); font-size: 1rem; }
-    .marquee-wrapper { position: relative; width: 100%; overflow: hidden; padding: 14px 0; }
-    .marquee-track { display: flex; gap: 20px; width: max-content; animation: scrollRTL 28s linear infinite; }
-    .marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
-    @keyframes scrollRTL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-    .partner-card { width: 268px; flex-shrink: 0; background: #fff; border: 1px solid var(--border-soft); border-radius: 18px; padding: 20px; box-shadow: var(--shadow-sm); transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease; }
-    .partner-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: var(--shadow-lg); border-color: var(--orange-main); }
-    .partner-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .partner-logo-box { width: 48px; height: 48px; border-radius: 12px; background: #faf8fc; border: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; }
-    .partner-logo-box svg { width: 38px; height: 38px; }
-    .partner-tag { font-family: "Plus Jakarta Sans", sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(74, 29, 110, 0.1); color: var(--purple-main); }
-    .partner-card h4 { font-size: 1.05rem; font-weight: 800; color: var(--purple-deep); margin-bottom: 4px; }
-    .partner-card p { font-size: 0.88rem; color: var(--text-muted); }
-
-    .footer { background: var(--bg-dark); color: #d9cce8; padding: 58px 0 24px; border-top: 4px solid var(--orange-main); }
-    .footer-grid { display: grid; grid-template-columns: 1.35fr 0.8fr 0.85fr 1fr; gap: 32px; margin-bottom: 36px; }
-    .footer h4 { color: #fff; font-size: 1.06rem; font-weight: 700; margin-bottom: 14px; }
-    .footer p, .footer li { font-size: 0.92rem; color: #c8bad9; margin-bottom: 8px; list-style: none; }
-    .footer ul a:hover { color: var(--orange-bright); }
-    .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.86rem; color: #b4a3c7; }
-
-    @media (max-width: 992px) { .hero-grid, .grid-2, .footer-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 768px) {
-      .menu-toggle { display: block; }
-      .nav-menu { display: none; position: absolute; top: 76px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 16px 20px 24px; border-bottom: 2px solid var(--orange-main); }
-      .nav-menu.open { display: flex; }
-      .ks-chat-btn { left: 14px; bottom: 68px; padding: 10px 14px; font-size: 0.84rem; }
-      .wa-float { left: 14px; bottom: 14px; padding: 9px 14px; font-size: 0.82rem; }
-      .ks-chat-panel { left: 14px; bottom: 118px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>संपर्क व तक्रार निवारण | रोजगार माझा (Rojgar Majha) | Krishna Infotech</title>
+<meta name="description" content="Krishna Infotech, Hingoli चे रोजगार माझा अ‍ॅप: संपर्क, WhatsApp सपोर्ट आणि तक्रार निवारण.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1e0b33;--plum:#4a1d6e;--orange:#ea580c;--gold:#ffb627;--muted:#5d5170}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Mukta',sans-serif;background:#fbf8ff;color:var(--ink);line-height:1.7;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:'Baloo 2','Mukta',sans-serif;line-height:1.35}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold)}
+.wrap{width:min(1120px,100% - 40px);margin:auto}
+.bar{position:fixed;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--orange),var(--gold));transform:scaleX(0);transform-origin:left;z-index:20}
+header{position:sticky;top:0;z-index:10;background:#fffffff2}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px}
+.brand{display:flex;gap:10px;align-items:center;font-size:1.4rem;font-weight:800;color:var(--plum)}
+.brand img{height:40px}
+nav{display:flex;gap:22px;font-weight:600}
+nav a{border-bottom:3px solid transparent;transition:.2s}
+nav a:hover,nav a[aria-current]{border-color:var(--orange);color:var(--orange)}
+.toggle{display:none;background:none;border:0;font-size:1.5rem;color:var(--plum);cursor:pointer}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:90px 0;background:linear-gradient(125deg,#1a0730,#43146a,#8a2f0d,#1a0730);background-size:300% 300%;animation:sky 15s ease infinite}
+@keyframes sky{50%{background-position:100% 50%}}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);animation:up .8s both}
+.hero p{max-width:640px;margin:12px auto;color:#eadcf7;animation:up .8s .25s both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.dot{position:absolute;bottom:-20px;width:12px;height:12px;border-radius:50%;background:var(--gold);opacity:.6;animation:rise 9s linear infinite}
+@keyframes rise{to{transform:translateY(-440px);opacity:0}}
+section.block{padding:64px 0}
+h2{color:var(--plum);font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}
+.card{background:#fff;border-radius:22px;padding:28px;border-top:6px solid var(--orange);box-shadow:0 14px 36px #4a1d6e18;transition:transform .2s,box-shadow .2s}
+.card:hover{box-shadow:0 24px 50px #4a1d6e33}
+.card h3{color:var(--plum);font-size:1.3rem;margin-bottom:8px}
+.card p,.card ul{color:var(--muted)}
+.card ul{padding-left:20px}
+blockquote{background:var(--ink);color:#fff;border-radius:28px;padding:44px 32px;font-size:1.25rem;text-align:center}
+blockquote footer{color:var(--gold);margin-top:14px;font-weight:700;font-size:1rem}
+.line{position:relative;padding-left:36px}
+.line::before{content:"";position:absolute;left:8px;top:0;width:4px;height:0;background:linear-gradient(var(--orange),var(--plum));transition:height 1.6s}
+.line.show::before{height:100%}
+.line div{position:relative;margin-bottom:26px}
+.line div::before{content:"";position:absolute;left:-36px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ffb627aa}100%{box-shadow:0 0 0 14px #ffb62700}}
+.team{text-align:center}
+.face{position:relative;width:130px;height:130px;margin:0 auto 18px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:2rem;font-weight:800}
+.face::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px dashed var(--orange);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.face img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top}
+.role{color:var(--orange);font-weight:700}
+.strip{overflow:hidden;background:var(--gold);padding:14px 0;white-space:nowrap;font-weight:700;font-size:1.2rem}
+.track{display:inline-block;animation:slide 24s linear infinite}
+.track span{margin-right:52px}
+.strip:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.end{background:var(--ink);color:#d9cce8;padding:48px 0 24px;border-top:5px solid var(--orange)}
+.end a{display:block}
+.end h3{color:#fff}
+.copy{text-align:center;margin-top:28px;font-size:.9rem}
+.js .reveal{opacity:0;translate:0 36px;transition:opacity .7s,translate .7s,transform .2s,box-shadow .2s}
+.js .reveal.show{opacity:1;translate:0}
+@media(max-width:820px){
+.toggle{display:block}
+nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 24px}
+nav.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.kv{padding:10px 0;border-bottom:1px solid #4a1d6e22;overflow-wrap:anywhere}
+.kv b{display:block;color:var(--plum)}
+.btn{display:inline-block;border:0;border-radius:999px;padding:11px 22px;margin:12px 8px 0 0;background:var(--orange);color:#fff;font:700 1rem Mukta,sans-serif;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.wa{background:#0f7a63}
+form{display:grid;gap:12px}
+input,select,textarea{width:100%;padding:12px 14px;border:2px solid #4a1d6e22;border-radius:12px;font:inherit;background:#fbf8ff}
+input:focus,textarea:focus{border-color:var(--orange)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 10px 28px #0005;margin:0;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -8px}}
+.chat{position:fixed;right:16px;bottom:76px;z-index:31;width:min(360px,100% - 32px);background:#fff;border:2px solid var(--orange);border-radius:18px;padding:14px;box-shadow:0 20px 50px #0004}
+.chat[hidden]{display:none}
+.log{max-height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.log p{padding:8px 12px;border-radius:12px;background:#efe6fa;animation:up .3s}
+.log .me{align-self:flex-end;background:var(--orange);color:#fff}
+.chip{border:1px solid var(--plum);background:#fff;border-radius:999px;padding:4px 10px;margin:0 4px 8px 0;cursor:pointer;font:inherit}
+.fall{position:fixed;top:-30px;z-index:25;pointer-events:none;animation:fall 6s linear forwards}
+@keyframes fall{to{transform:translate(60px,110vh) rotate(500deg)}}
+.end{padding-bottom:90px}
+</style>
 </head>
 <body>
-  <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
-  <div id="petalLayer" aria-hidden="true"></div>
+<div class="bar"></div>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.png" alt="" onerror="this.remove()">रोजगार माझा</a>
+  <button class="toggle" aria-label="मेनू" aria-expanded="false">☰</button>
+  <nav>
+    <a href="index.html">मुख्य पान</a>
+    <a href="about.html">आमच्याबद्दल</a>
+    <a href="privacy.html">गोपनीयता</a>
+    <a href="terms.html">अटी</a>
+    <a href="contact.html" aria-current="page">संपर्क</a>
+  </nav>
+</div></header>
 
-  <div class="welcome-toast" id="welcomeToast" role="status">
-    <div>
-      <strong style="display:block;">Welcome to KamSetu!</strong>
-      <span style="font-size:0.88rem;opacity:0.95;">आम्ही आपल्या मदतीसाठी सदैव तत्पर — Krishna Infotech, हिंगोली.</span>
-    </div>
-    <button class="toast-close" id="closeToast" type="button" aria-label="बंद करा">✕</button>
+<main>
+<div class="hero"><i class="dot" style="left:8%"></i><i class="dot" style="left:27%;animation-delay:3s"></i><i class="dot" style="left:52%;animation-delay:1s"></i><i class="dot" style="left:74%;animation-delay:5s"></i><i class="dot" style="left:91%;animation-delay:2s"></i>
+  <div class="wrap"><h1>संपर्क व तक्रार निवारण</h1><p>आम्ही तुमच्या मदतीला तत्पर आहोत. प्राथमिक प्रतिसाद साधारण २४ ते ४८ तासांत.</p></div></div>
+<section class="block"><div class="wrap grid">
+<article class="card reveal"><h3>अधिकृत माहिती</h3>
+<div class="kv"><b>Proprietor / तक्रार निवारण अधिकारी</b>Jagan Aban Wayandeshkar</div>
+<div class="kv"><b>व्यवसाय</b>Krishna Infotech (Proprietorship)</div>
+<div class="kv"><b>Udyam Reg. No.</b>UDYAM-MH-12-0051500</div>
+<div class="kv"><b>पत्ता</b>Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513, Maharashtra</div></article>
+<article class="card reveal"><h3>थेट संपर्क</h3>
+<div class="kv"><b>ईमेल</b><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a></div>
+<div class="kv"><b>फोन</b><a href="tel:+917620273910">7620273910</a>, <a href="tel:+917058987821">7058987821</a></div>
+<a class="btn" href="mailto:support.krishnainfotech@gmail.com?subject=Rojgar%20Majha%20Support">ईमेल पाठवा</a>
+<button class="btn" type="button" id="copy">ईमेल कॉपी करा</button></article>
+</div></section>
+<section class="block"><div class="wrap grid">
+<article class="card reveal"><h2>संदेश पाठवा</h2>
+<form id="msg">
+<input name="n" placeholder="पूर्ण नाव" aria-label="पूर्ण नाव" required>
+<input name="p" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="१० अंकी मोबाईल (0-9)" aria-label="मोबाईल" required>
+<select name="s" aria-label="विषय"><option>खाते / OTP मदत</option><option>खाते हटवण्याची विनंती</option><option>काम किंवा अर्ज</option><option>तक्रार</option></select>
+<textarea name="m" rows="4" placeholder="तुमचा संदेश" aria-label="संदेश" required></textarea>
+<div><button class="btn wa" value="wa">WhatsApp वर पाठवा</button><button class="btn" value="mail">ईमेलने पाठवा</button></div>
+</form></article>
+</div></section>
+</main>
+<button class="btn fab" type="button" id="open">💬 मदत</button>
+<div class="chat" id="chat" hidden role="dialog" aria-label="मदत सहाय्यक">
+<div class="log" id="log" aria-live="polite"><p>नमस्कार! खालील प्रश्न निवडा.</p></div>
+<div id="chips"></div></div>
+<div class="end"><div class="wrap">
+  <div class="grid">
+    <div><h3>Krishna Infotech</h3><p>Proprietor: Jagan Aban Wayandeshkar<br>Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513, Maharashtra</p></div>
+    <div><h3>पाने</h3><a href="index.html">मुख्य पान</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="contact.html">Contact Us</a></div>
+    <div><h3>संपर्क</h3><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a><a href="tel:7620273910">7620273910</a><a href="tel:7058987821">7058987821</a></div>
   </div>
-
-  <button type="button" class="ks-chat-btn" id="ksChatBtn" aria-label="आमच्यासोबत बोला">
-    <span>🤖</span> आमच्यासोबत बोला
-  </button>
-
-  <button class="wa-float" id="openWaFloat" type="button" aria-label="WhatsApp वर संपर्क साधा">
-    <span>💬</span> WhatsApp सपोर्ट
-  </button>
-
-  <div class="ks-chat-panel" id="ksChatPanel" role="dialog" aria-label="KamSetu Robot Chat">
-    <div class="ks-chat-head">
-      <span>🤖 KamSetu Assistant</span>
-      <button type="button" class="ks-chat-close" id="ksChatClose" aria-label="बंद करा">✕</button>
-    </div>
-    <div class="ks-quick-bar" id="ksQuickBar"></div>
-    <div class="ks-chat-body" id="ksChatBody">
-      <div class="ks-msg bot">नमस्कार! KamSetu अ‍ॅप कसे चालते, काम पोस्ट करणे, अर्ज करणे, पेमेंट/कमिशन, Refund, वेळा आणि संपर्क याबद्दल विचारा.</div>
-    </div>
-    <form class="ks-chat-form" id="ksChatForm">
-      <input type="text" id="ksChatInput" placeholder="तुमचा प्रश्न येथे लिहा..." autocomplete="off" required />
-      <button type="submit" class="btn" style="padding:10px 14px;">पाठवा</button>
-    </form>
-  </div>
-
-  <div id="waModal" class="wa-modal" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
-    <div class="wa-modal-content">
-      <button class="wa-close" id="closeWaBtn" type="button" aria-label="बंद करा">✕</button>
-      <h3 id="waModalTitle">💬 Contact us through WhatsApp</h3>
-      <p>तुमची माहिती भरा आणि थेट आमच्या Business WhatsApp वर संदेश पाठवा.</p>
-      <form id="waForm">
-        <div class="wa-field">
-          <label for="waName">तुमचे पूर्ण नाव *</label>
-          <input type="text" id="waName" required placeholder="उदा. राहुल पाटील" />
-        </div>
-        <div class="wa-field">
-          <label for="waPhone">मोबाईल नंबर *</label>
-          <input type="tel" id="waPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10 अंकी मोबाईल नंबर" />
-        </div>
-        <div class="wa-field">
-          <label for="waIssue">थोडक्यात समस्या / काम *</label>
-          <textarea id="waIssue" required placeholder="तुमची समस्या किंवा चौकशी थोडक्यात लिहा..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-wa" style="width:100%; padding:12px 16px;">Submit &amp; Send on WhatsApp</button>
-      </form>
-    </div>
-  </div>
-
-  <div class="ticker-wrap" id="tickerWrap">
-    <div class="ticker-track" id="tickerTrack">
-      <span class="ticker-item">Welcome • आम्ही आपल्या मदतीसाठी सदैव तत्पर — Krishna Infotech, हिंगोली</span>
-      <span class="ticker-item">तक्रार निवारण: support.krishnainfotech@gmail.com | 7620273910, 7058987821</span>
-      <span class="ticker-item">पत्ता: Krishna Infotech, Infront Abhijeet Plaza, Shivaji Nagar, Hingoli, Pin 431513, Maharashtra • kamsetu.online</span>
-      <span class="ticker-item">Welcome • आम्ही आपल्या मदतीसाठी सदैव तत्पर — Krishna Infotech, हिंगोली</span>
-      <span class="ticker-item">तक्रार निवारण: support.krishnainfotech@gmail.com | 7620273910, 7058987821</span>
-      <span class="ticker-item">पत्ता: Krishna Infotech, Infront Abhijeet Plaza, Shivaji Nagar, Hingoli, Pin 431513, Maharashtra • kamsetu.online</span>
-    </div>
-  </div>
-
-  <header class="navbar">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="brand-logo" aria-label="KamSetu Home">
-        <span class="logo-frame">
-          <img class="brand-logo-img" src="logo.png" alt="काम सेतू लोगो" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<strong style=&quot;color:#2e1047;padding:0 4px;&quot;>KS</strong>');" />
-        </span>
-        <div class="brand-text">
-          <span class="mr-name">काम सेतू</span>
-          <span class="en-name">KamSetu</span>
-        </div>
-      </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="मेनू उघडा">☰</button>
-      <nav aria-label="मुख्य मेनू">
-        <ul class="nav-menu" id="navMenu">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="privacy.html">Privacy</a></li>
-          <li><a href="refund.html">Refund</a></li>
-          <li><a href="terms.html">Terms</a></li>
-          <li><a href="contact.html" class="btn-nav active">Contact Us</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <section class="hero-banner">
-    <div class="hero-orb one"></div>
-    <div class="hero-orb two"></div>
-    <div class="container hero-grid">
-      <div>
-        <div class="hero-badge">✔ Grievance Redressal • अधिकृत संपर्क केंद्र</div>
-        <span class="status-pill" id="officeStatus"><span class="status-dot"></span> सपोर्ट उपलब्ध</span>
-        <h1>Contact &amp; Grievance Officer</h1>
-        <p>तक्रार निवारण, पेमेंट चौकशी, सेटलमेंट आणि अधिकृत सपोर्टसाठी संपर्क तपशील.</p>
-        <div class="support-banner">✨ आम्ही आपल्या मदतीसाठी सदैव तत्पर</div>
-        <div class="btn-row">
-          <button class="btn btn-wa wa-open-trigger" type="button">💬 Contact us through WhatsApp</button>
-          <button class="btn btn-alt" id="showerBtn" type="button">🌸 फुलांचा वर्षाव पुन्हा सुरू करा</button>
-          <button class="btn btn-alt" id="replayToastBtn" type="button">Welcome संदेश पहा</button>
-        </div>
-      </div>
-      <div class="orbit-wrap">
-        <div class="orbit-ring"></div>
-        <div class="orbit-ring-inner"></div>
-        <div class="orbit-center">
-          <strong>24–48 तास</strong>
-          <span>प्राथमिक प्रतिसाद</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main class="main-wrap">
-    <div class="container">
-      <div class="grid-2">
-        <article class="card reveal" data-tilt>
-          <h2>अधिकृत माहिती</h2>
-          <div class="info-row"><span class="info-k">Proprietor</span><span class="info-v">Jagan Aban Wayandeshkar</span></div>
-          <div class="info-row"><span class="info-k">Business</span><span class="info-v">Krishna Infotech (Proprietorship)</span></div>
-          <div class="info-row"><span class="info-k">Udyam Reg. No.</span><span class="info-v">UDYAM-MH-12-0051500</span></div>
-          <div class="info-row"><span class="info-k">Address</span><span class="info-v">Infront Abhijeet Plaza, Shivaji Nagar, Hingoli, Pin 431513, Maharashtra</span></div>
-          <div class="info-row"><span class="info-k">Domain</span><span class="info-v">kamsetu.online</span></div>
-        </article>
-
-        <article class="card reveal" data-tilt>
-          <h2>सपोर्ट व तक्रार निवारण</h2>
-          <div class="info-row"><span class="info-k">Email</span><span class="info-v">support.krishnainfotech@gmail.com</span></div>
-          <div class="info-row"><span class="info-k">Phone / WhatsApp</span><span class="info-v">7620273910, 7058987821</span></div>
-          <div class="btn-row">
-            <button class="btn btn-wa wa-open-trigger" type="button">💬 WhatsApp सपोर्ट</button>
-            <a class="btn" href="mailto:support.krishnainfotech@gmail.com?subject=KamSetu%20Support%20%2F%20Grievance">ईमेल पाठवा</a>
-            <button class="btn btn-alt" id="copyEmailBtn" type="button">ईमेल कॉपी करा</button>
-            <button class="btn btn-alt" id="copyPhoneBtn" type="button">फोन नंबर कॉपी</button>
-          </div>
-        </article>
-      </div>
-
-      <section class="form-card reveal" data-tilt>
-        <h2 style="color:var(--purple-deep); font-size:1.32rem; font-weight:800;">तक्रार / पेमेंट चौकशी ड्राफ्ट तयार करा</h2>
-        <p style="color:var(--text-muted); font-size:0.94rem;">Transaction ID आणि तपशील भरून थेट ईमेल अ‍ॅपमध्ये तयार तक्रार पाठवा.</p>
-        <form id="grievanceForm">
-          <div class="form-grid">
-            <input type="text" id="gName" placeholder="तुमचे पूर्ण नाव" required />
-            <input type="tel" id="gPhone" placeholder="मोबाईल क्रमांक" required />
-            <select id="gTopic" aria-label="चौकशीचा प्रकार">
-              <option value="Payment">Payment चौकशी</option>
-              <option value="Refund / Cancellation">Refund / Cancellation विनंती</option>
-              <option value="Account / OTP">Account / OTP मदत</option>
-              <option value="Grievance">इतर तक्रार</option>
-            </select>
-            <input type="text" id="gTxn" placeholder="Transaction / Order ID (असल्यास)" />
-          </div>
-          <textarea id="gMsg" placeholder="तुमची तक्रार किंवा चौकशी सविस्तर लिहा..." required></textarea>
-          <div class="btn-row"><button class="btn" type="submit">ईमेल ड्राफ्ट उघडा</button></div>
-          <div class="status-msg" id="gStatus"></div>
-        </form>
-        <div class="mr-note">
-          <strong>मराठी सारांश:</strong> पेमेंट किंवा खात्यासंबंधी तक्रारीसाठी वरील ईमेल, फोन (7620273910 / 7058987821) किंवा WhatsApp वर संपर्क साधा.
-        </div>
-      </section>
-    </div>
-  </main>
-
-  <section class="partners-section reveal">
-    <div class="container">
-      <div class="section-head">
-        <h2>सेवा व भागीदार नेटवर्क</h2>
-        <p>ज्या विश्वासार्ह सेवांसोबत आम्ही कार्य करतो.</p>
-      </div>
-    </div>
-    <div class="marquee-wrapper">
-      <div class="marquee-track">
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#1d4ed8"/><text x="20" y="25" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">CSC</text></svg></div><span class="partner-tag">CSC</span></div><h4>CSC Services</h4><p>नागरिक व डिजिटल केंद्र सेवा</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#7c2d12"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fb923c" stroke-width="3"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">BoM</text></svg></div><span class="partner-tag">Banking</span></div><h4>Bank BC</h4><p>Bank of Maharashtra अधिकृत प्रतिनिधी सहाय्य</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0f766e"/><path d="M20 8 L30 13 V21 C30 27.5 25.6 31.8 20 34 C14.4 31.8 10 27.5 10 21 V13 Z" fill="#5eead4"/></svg></div><span class="partner-tag">Protection</span></div><h4>Insurance Services</h4><p>विमा माहिती व सहाय्य</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#991b1b"/><circle cx="20" cy="15" r="5" fill="#fecaca"/><path d="M11 30 C11 24.5 15 22 20 22 C25 22 29 24.5 29 30" fill="#fecaca"/></svg></div><span class="partner-tag">Identity</span></div><h4>Aadhaar Services</h4><p>पडताळणी व सहाय्य मार्गदर्शन</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#4a1d6e"/><text x="20" y="24" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">AF</text></svg></div><span class="partner-tag">PAN</span></div><h4>Aadiyogi Fintech PAN</h4><p>आदियोगी फिनटेक पॅन सेवा</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0369a1"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">UTI</text></svg></div><span class="partner-tag">PAN</span></div><h4>UTI PAN Seva</h4><p>UTI पॅन कार्ड सेवा सहाय्य</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ea580c"/><path d="M12 20 L20 12 L28 20 L20 28 Z" fill="#fff"/></svg></div><span class="partner-tag">Gateway</span></div><h4>Payment PG</h4><p>सुरक्षित ऑनलाइन पेमेंट गेटवे</p></div>
-
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#1d4ed8"/><text x="20" y="25" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">CSC</text></svg></div><span class="partner-tag">CSC</span></div><h4>CSC Services</h4><p>नागरिक व डिजिटल केंद्र सेवा</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#7c2d12"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fb923c" stroke-width="3"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">BoM</text></svg></div><span class="partner-tag">Banking</span></div><h4>Bank BC</h4><p>Bank of Maharashtra अधिकृत प्रतिनिधी सहाय्य</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0f766e"/><path d="M20 8 L30 13 V21 C30 27.5 25.6 31.8 20 34 C14.4 31.8 10 27.5 10 21 V13 Z" fill="#5eead4"/></svg></div><span class="partner-tag">Protection</span></div><h4>Insurance Services</h4><p>विमा माहिती व सहाय्य</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#991b1b"/><circle cx="20" cy="15" r="5" fill="#fecaca"/><path d="M11 30 C11 24.5 15 22 20 22 C25 22 29 24.5 29 30" fill="#fecaca"/></svg></div><span class="partner-tag">Identity</span></div><h4>Aadhaar Services</h4><p>पडताळणी व सहाय्य मार्गदर्शन</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#4a1d6e"/><text x="20" y="24" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">AF</text></svg></div><span class="partner-tag">PAN</span></div><h4>Aadiyogi Fintech PAN</h4><p>आदियोगी फिनटेक पॅन सेवा</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0369a1"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">UTI</text></svg></div><span class="partner-tag">PAN</span></div><h4>UTI PAN Seva</h4><p>UTI पॅन कार्ड सेवा सहाय्य</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ea580c"/><path d="M12 20 L20 12 L28 20 L20 28 Z" fill="#fff"/></svg></div><span class="partner-tag">Gateway</span></div><h4>Payment PG</h4><p>सुरक्षित ऑनलाइन पेमेंट गेटवे</p></div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4>काम सेतू (KamSetu)</h4>
-          <p>Krishna Infotech (Proprietorship), Infront Abhijeet Plaza, Shivaji Nagar, Hingoli, Pin 431513, Maharashtra.</p>
-          <p>Udyam: UDYAM-MH-12-0051500 • <strong>kamsetu.online</strong></p>
-        </div>
-        <div>
-          <h4>महत्त्वाचे दुवे</h4>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="pricing.html">Pricing</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>कायदेशीर धोरणे</h4>
-          <ul>
-            <li><a href="privacy.html">Privacy Policy</a></li>
-            <li><a href="refund.html">Refund &amp; Cancellation</a></li>
-            <li><a href="terms.html">Terms &amp; Conditions</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>संपर्क</h4>
-          <p>फोन: 7620273910, 7058987821</p>
-          <p>ईमेल: support.krishnainfotech@gmail.com</p>
-        </div>
-      </div>
-      <div class="footer-bottom">© 2026 Krishna Infotech — KamSetu (kamsetu.online). सर्व हक्क राखीव.</div>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      const progress = document.getElementById("scrollProgress");
-      window.addEventListener("scroll", () => {
-        const h = document.documentElement.scrollHeight - window.innerHeight;
-        if (progress && h > 0) progress.style.width = (window.scrollY / h) * 100 + "%";
-      });
-
-      const glow = document.getElementById("cursorGlow");
-      window.addEventListener("mousemove", (e) => {
-        if (glow) { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; }
-      });
-
-      const reveals = document.querySelectorAll(".reveal");
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("visible"); });
-      }, { threshold: 0.08 });
-      reveals.forEach((el) => io.observe(el));
-
-      const toggle = document.getElementById("menuToggle");
-      const menu = document.getElementById("navMenu");
-      if (toggle && menu) toggle.addEventListener("click", () => menu.classList.toggle("open"));
-
-      const toast = document.getElementById("welcomeToast");
-      const closeToast = document.getElementById("closeToast");
-      const replayToast = document.getElementById("replayToastBtn");
-      if (closeToast && toast) closeToast.addEventListener("click", () => toast.classList.add("hide"));
-      if (replayToast && toast) {
-        replayToast.addEventListener("click", () => {
-          toast.classList.remove("hide");
-          toast.style.animation = "none";
-          void toast.offsetWidth;
-          toast.style.animation = "toastInOut 7.5s cubic-bezier(0.22, 1, 0.36, 1) forwards";
-        });
-      }
-
-      const petalLayer = document.getElementById("petalLayer");
-      const showerBtn = document.getElementById("showerBtn");
-      function spawnPetals(count = 16) {
-        if (!petalLayer) return;
-        const glyphs = ["🌸", "🌼", "🌺", "✨"];
-        for (let i = 0; i < count; i++) {
-          const p = document.createElement("span");
-          p.className = "petal";
-          p.textContent = glyphs[i % glyphs.length];
-          p.style.left = Math.random() * 100 + "vw";
-          p.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
-          const dur = 4.5 + Math.random() * 3.5;
-          p.style.animationDuration = dur + "s";
-          p.style.animationDelay = (Math.random() * 0.9) + "s";
-          petalLayer.appendChild(p);
-          setTimeout(() => p.remove(), (dur + 1.2) * 1000);
-        }
-      }
-      spawnPetals(14);
-      if (showerBtn) showerBtn.addEventListener("click", () => spawnPetals(20));
-
-      const waModal = document.getElementById("waModal");
-      const openWaFloat = document.getElementById("openWaFloat");
-      const closeWaBtn = document.getElementById("closeWaBtn");
-      document.querySelectorAll(".wa-open-trigger").forEach((btn) => btn.addEventListener("click", () => waModal?.classList.add("open")));
-      openWaFloat?.addEventListener("click", () => waModal?.classList.add("open"));
-      closeWaBtn?.addEventListener("click", () => waModal?.classList.remove("open"));
-      waModal?.addEventListener("click", (e) => { if (e.target === waModal) waModal.classList.remove("open"); });
-
-      document.getElementById("waForm")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("waName").value.trim();
-        const phone = document.getElementById("waPhone").value.trim();
-        const issue = document.getElementById("waIssue").value.trim();
-        const text = encodeURIComponent(`नमस्कार Krishna Infotech (KamSetu),\nनाव: ${name}\nमोबाईल: ${phone}\nसमस्या: ${issue}`);
-        window.open(`https://wa.me/917620273910?text=${text}`, "_blank", "noopener");
-      });
-
-      document.getElementById("copyEmailBtn")?.addEventListener("click", () => navigator.clipboard?.writeText("support.krishnainfotech@gmail.com"));
-      document.getElementById("copyPhoneBtn")?.addEventListener("click", () => navigator.clipboard?.writeText("7620273910"));
-
-      document.getElementById("grievanceForm")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const name = document.getElementById("gName").value.trim();
-        const phone = document.getElementById("gPhone").value.trim();
-        const topic = document.getElementById("gTopic").value;
-        const txn = document.getElementById("gTxn").value.trim();
-        const msg = document.getElementById("gMsg").value.trim();
-        const subject = encodeURIComponent(`KamSetu ${topic} - ${name}`);
-        const body = encodeURIComponent(`नाव: ${name}\nमोबाईल: ${phone}\nप्रकार: ${topic}\nTransaction/Order ID: ${txn || "N/A"}\n\nतपशील:\n${msg}`);
-        window.location.href = `mailto:support.krishnainfotech@gmail.com?subject=${subject}&body=${body}`;
-        const st = document.getElementById("gStatus");
-        if (st) st.textContent = "ईमेल ड्राफ्ट तयार झाला आहे.";
-      });
-
-      // Clean Unicode-Safe KamSetu Bot
-      const chatBtn = document.getElementById("ksChatBtn");
-      const chatPanel = document.getElementById("ksChatPanel");
-      const chatClose = document.getElementById("ksChatClose");
-      const quickBar = document.getElementById("ksQuickBar");
-      const chatForm = document.getElementById("ksChatForm");
-      const chatInput = document.getElementById("ksChatInput");
-      const chatBody = document.getElementById("ksChatBody");
-
-      const QUICK_PROMPTS = [
-        "अ‍ॅप कसे चालते?",
-        "काम पोस्ट कसे करायचे?",
-        "पेमेंट व कमिशन",
-        "Refund नियम",
-        "ऑफिस वेळा"
-      ];
-
-      const INTENTS = [
-        {
-          id: "greeting",
-          terms: ["नमस्कार", "hello", "hi", "hy", "मदत", "help", "सुरुवात"],
-          reply: "नमस्कार! KamSetu अ‍ॅप कसे चालते, काम पोस्ट करणे, अर्ज करणे, पेमेंट/कमिशन, Refund, वेळा आणि संपर्क याबद्दल विचारा."
-        },
-        {
-          id: "owner",
-          terms: ["मालक", "owner", "proprietor", "founder", "kon aahe", "कोण आहे", "malak", "jagan", "udyam"],
-          reply: "KamSetu आणि Krishna Infotech (Proprietorship, UDYAM-MH-12-0051500) चे मालक जगन आबण वायंदेशकर (Jagan Aban Wayandeshkar) आहेत."
-        },
-        {
-          id: "app_flow",
-          terms: ["अ‍ॅप कसे चालते", "कसे चालते", "flow", "process", "काम कसे", "काय काम", "kamsetu"],
-          reply: "KamSetu वर काम देणारे कामाची माहिती व दर पोस्ट करतात, काम करणारे अर्ज करतात, आणि निवड झाल्यावर काम पूर्ण केले जाते. (kamsetu.online हे माहिती व धोरण पृष्ठ आहे.)"
-        },
-        {
-          id: "post_job",
-          terms: ["पोस्ट", "post", "अर्ज", "apply", "कामगार", "भरती", "hire", "worker", "employer"],
-          reply: "काम पोस्ट करताना ठिकाण, तारीख व मोबदला स्पष्ट लिहा. अर्ज करताना अनुभव आणि संपर्क क्रमांक तपासूनच अर्ज करा."
-        },
-        {
-          id: "payment_fee",
-          terms: ["पेमेंट", "payment", "कमिशन", "commission", "शुल्क", "fee", "fees", "pricing", "10%"],
-          reply: "सेवा व व्यवहार शुल्काची माहिती pricing.html वर पहा. व्यवहार करण्यापूर्वी एकूण रक्कम तपासा आणि पावती/ID जपून ठेवा."
-        },
-        {
-          id: "refund",
-          terms: ["refund", "रिफंड", "परतावा", "cancel", "रद्द", "double", "failed"],
-          reply: "Refund व Cancellation साठी refund.html पहा. तक्रार करताना व्यवहाराचा संदर्भ, तारीख व रक्कम नक्की द्या."
-        },
-        {
-          id: "otp_login",
-          terms: ["otp", "login", "लॉगिन", "खाते", "account", "verify"],
-          reply: "लॉगिन किंवा OTP येत नसल्यास नंबर व नेटवर्क तपासा, थोडा वेळ थांबून पुन्हा प्रयत्न करा. कोणालाही OTP देऊ नका."
-        },
-        {
-          id: "hours",
-          terms: ["वेळा", "वेळ", "timing", "hours", "open", "ऑफिस", "office", "ऑफिस वेळा"],
-          reply: "सपोर्टसाठी प्राथमिक प्रतिसाद साधारण २४–४८ तासांत दिला जातो. तात्काळ मदतीसाठी 7620273910 किंवा 7058987821 वर संपर्क साधा."
-        },
-        {
-          id: "safety",
-          terms: ["privacy", "terms", "नियम", "सुरक्षित", "fraud", "policy"],
-          reply: "अटी व गोपनीयतेसाठी privacy.html आणि terms.html पहा. अनोळखी खात्यात आगाऊ रक्कम पाठवू नका."
-        },
-        {
-          id: "contact",
-          terms: ["संपर्क", "contact", "पत्ता", "address", "hingoli", "phone", "email", "तक्रार", "431513", "infront"],
-          reply: "Krishna Infotech, Infront Abhijeet Plaza, Shivaji Nagar, Hingoli, Pin 431513, Maharashtra. फोन: 7620273910 / 7058987821 | support.krishnainfotech@gmail.com."
-        }
-      ];
-
-      function cleanText(str) {
-        return str.toLowerCase().replace(/[\u200c\u200d]/g, "").trim();
-      }
-
-      function findBestReply(rawQuery) {
-        const q = cleanText(rawQuery);
-        let best = null;
-        let bestScore = 0;
-
-        for (const intent of INTENTS) {
-          let score = 0;
-          for (const term of intent.terms) {
-            const t = cleanText(term);
-            if (q === t) score += 10;
-            else if (q.includes(t)) score += t.length;
-          }
-          if (score > bestScore) {
-            bestScore = score;
-            best = intent;
-          }
-        }
-
-        if (best && bestScore > 0) return best.reply;
-        return "या प्रश्नाचे थेट उत्तर उपलब्ध नाही. 'अ‍ॅप कसे चालते?', 'काम पोस्ट कसे करायचे?', 'पेमेंट व कमिशन', 'Refund नियम', 'ऑफिस वेळा' किंवा 'संपर्क' असे निवडा.";
-      }
-
-      function addChatMsg(text, who) {
-        if (!chatBody) return;
-        const d = document.createElement("div");
-        d.className = "ks-msg " + who;
-        d.textContent = text;
-        chatBody.appendChild(d);
-        chatBody.scrollTop = chatBody.scrollHeight;
-      }
-
-      function sendQuestion(text) {
-        const clean = text.trim();
-        if (!clean) return;
-        addChatMsg(clean, "user");
-        setTimeout(() => addChatMsg(findBestReply(clean), "bot"), 200);
-      }
-
-      QUICK_PROMPTS.forEach((label) => {
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "ks-chip";
-        chip.textContent = label;
-        chip.addEventListener("click", () => {
-          if (!chatPanel?.classList.contains("open")) chatPanel?.classList.add("open");
-          sendQuestion(label);
-        });
-        quickBar?.appendChild(chip);
-      });
-
-      chatBtn?.addEventListener("click", () => {
-        chatPanel?.classList.toggle("open");
-        if (chatPanel?.classList.contains("open")) chatInput?.focus();
-      });
-      chatClose?.addEventListener("click", () => chatPanel?.classList.remove("open"));
-      chatForm?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const q = chatInput?.value.trim();
-        if (!q) return;
-        chatInput.value = "";
-        sendQuestion(q);
-      });
-    })();
-  </script>
+  <p class="copy">© 2027 Krishna Infotech (रोजगार माझा, kamsetu.online). सर्व हक्क राखीव.</p>
+</div></div>
+<script>
+document.documentElement.classList.add('js');
+const nav=document.querySelector('nav'),btn=document.querySelector('.toggle');
+btn.onclick=()=>btn.setAttribute('aria-expanded',nav.classList.toggle('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;document.querySelector('.bar').style.transform=`scaleX(${m>0?scrollY/m:0})`});
+const $=id=>document.getElementById(id),mail='support.krishnainfotech@gmail.com';
+$('copy').onclick=e=>navigator.clipboard.writeText(mail).then(()=>e.target.textContent='कॉपी झाला ✓');
+$('msg').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
+const text=encodeURIComponent(`नाव: ${d.get('n')}\nमोबाईल: ${d.get('p')}\nविषय: ${d.get('s')}\n\n${d.get('m')}`);
+if(e.submitter?.value==='wa')open('https://wa.me/917620273910?text='+text,'_blank','noopener');
+else location.href=`mailto:${mail}?subject=${encodeURIComponent('Rojgar Majha: '+d.get('s'))}&body=${text}`;};
+const faq={'अ‍ॅप कसे चालते?':'मालक कामाची नोंद करतो, कामगार अर्ज करतो आणि मालक निवड करतो.',
+'पैसे लागतात का?':'सध्या अ‍ॅप मोफत आहे.',
+'OTP येत नाही':'नंबर आणि नेटवर्क तपासून पुन्हा प्रयत्न करा. OTP कोणालाही सांगू नका.',
+'खाते कसे हटवावे?':'फॉर्ममध्ये “खाते हटवण्याची विनंती” निवडा किंवा '+mail+' वर ईमेल करा.',
+'पत्ता व फोन':'Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513. फोन: 7620273910, 7058987821.'};
+const say=(t,c)=>{const p=document.createElement('p');p.textContent=t;p.className=c||'';$('log').append(p);$('log').scrollTop=$('log').scrollHeight};
+for(const q in faq){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=q;b.onclick=()=>{say(q,'me');say(faq[q])};$('chips').append(b)}
+$('open').onclick=()=>$('chat').hidden=!$('chat').hidden;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<14;i++){const s=document.createElement('span');s.className='fall';s.textContent=['🌸','🌼','✨'][i%3];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*3+'s';document.body.append(s);s.onanimationend=()=>s.remove()}
+</script>
 </body>
 </html>
