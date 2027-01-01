@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="logo.png">
+<meta name="theme-color" content="#4a1d6e">
 <title>रोजगार माझा (Rojgar Majha) | महाराष्ट्रातील रोजगार अ‍ॅप</title>
 <meta name="description" content="महाराष्ट्रातील कामगार आणि काम देणारे यांना थेट जोडणारे रोजगार माझा अ‍ॅप.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
@@ -86,7 +88,7 @@ footer a{display:block}
   <nav>
     <a href="index.html" aria-current="page">मुख्य पान</a>
     <a href="about.html">आमच्याबद्दल</a>
-    <a href="privacy.html">गोपनीयता धोरण</a>
+    <a href="privacy-policy/index.html">गोपनीयता धोरण</a>
     <a href="terms.html">अटी व शर्ती</a>
     <a href="contact.html">संपर्क</a>
   </nav>
@@ -95,7 +97,7 @@ footer a{display:block}
 <main>
 <div class="hero"><div class="wrap">
   <div>
-    <h1>महाराष्ट्रात हवं आहे <span class="swap">गवंडी काम</span></h1>
+    <h1>महाराष्ट्रात शोधा <span class="swap">गवंडी काम</span></h1>
     <p>काम शोधणारे आणि काम देणारे यांना थेट जोडणारे अ‍ॅप. सध्या वापर पूर्णपणे मोफत. Play Store वर लवकरच.</p>
     <a class="btn" href="#how">अ‍ॅप कसे चालते</a>
     <a class="btn line" href="contact.html">आमच्याशी बोला</a>
@@ -131,20 +133,20 @@ footer a{display:block}
 <section class="block"><div class="wrap">
   <h2>नेहमीचे प्रश्न</h2>
   <details><summary>अ‍ॅप वापरण्यासाठी पैसे लागतात का?</summary><p>सध्या नाही. पुढे सशुल्क सदस्यत्व आल्यास त्याची माहिती आधी दिली जाईल.</p></details>
-  <details><summary>माझे खाते हटवता येते का?</summary><p>होय. <a href="privacy.html#delete"><u>खाते हटवण्याची विनंती इथे करा.</u></a></p></details>
+  <details><summary>माझे खाते हटवता येते का?</summary><p>होय. <a href="privacy-policy/index.html#delete-account"><u>खाते हटवण्याची विनंती इथे करा.</u></a></p></details>
 </div></section>
 </main>
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><h3>Krishna Infotech</h3><p>Proprietor: Jagan Aban Wayandeshkar<br>Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513, Maharashtra</p></div>
+    <div><h3>Krishna Infotech</h3><p>Proprietor: Jagan Aban Wayandeshkar<br>Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513, Maharashtra<br>Udyam: UDYAM-MH-12-0051500</p></div>
     <div><h3>पाने</h3>
     <a href="index.html" aria-current="page">मुख्य पान</a>
     <a href="about.html">आमच्याबद्दल</a>
-    <a href="privacy.html">गोपनीयता धोरण</a>
+    <a href="privacy-policy/index.html">गोपनीयता धोरण</a>
     <a href="terms.html">अटी व शर्ती</a>
     <a href="contact.html">संपर्क</a>
-    <a href="privacy.html#delete">खाते हटवा</a></div>
+    <a href="privacy-policy/index.html#delete-account">खाते हटवा</a></div>
     <div><h3>संपर्क</h3><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a><a href="tel:7620273910">7620273910</a><a href="tel:7058987821">7058987821</a></div>
   </div>
   <p class="copy">© 2027 Krishna Infotech. सर्व हक्क राखीव.</p>
@@ -163,6 +165,7 @@ if(swap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 addEventListener('scroll',()=>{const h=document.documentElement,m=h.scrollHeight-h.clientHeight;const b=document.querySelector('.bar');if(b)b.style.transform=`scaleX(${m?h.scrollTop/m:0})`});
+addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('nav').classList.remove('open');document.querySelector('.toggle').setAttribute('aria-expanded','false')}});
 </script>
 </body>
 </html>
