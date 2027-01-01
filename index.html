@@ -3,26 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>काम सेतू (KamSetu) — पारदर्शक सेवा व डिजिटल पेमेंट पोर्टल</title>
-  <meta name="description" content="Krishna Infotech, Hingoli द्वारे संचालित काम सेतू — स्थानिक सेवा, रोजगार संधी, नागरिक सहाय्य आणि सुरक्षित ऑनलाइन व्यवहार." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <title>रोजगार माझा (Rojgar Majha) — Krishna Infotech, Hingoli</title>
+  <meta name="description" content="Krishna Infotech, Hingoli द्वारे संचालित रोजगार माझा (Rojgar Majha) — स्थानिक रोजगार व सेवा जोडणी प्लॅटफॉर्म. पहिल्या आवृत्तीत इन-अ‍ॅप पेमेंट गेटवे नाही." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #14081f;
-      --purple-deep: #2e1047;
+      --bg-dark: #12061c;
+      --purple-deep: #2b0e44;
       --purple-main: #4a1d6e;
       --orange-deep: #c2410c;
       --orange-main: #ea580c;
       --orange-bright: #f97316;
-      --text-main: #1f1629;
-      --text-muted: #5e546b;
+      --gold-soft: #fbbf24;
+      --text-main: #1d1427;
+      --text-muted: #5a5068;
       --text-light: #f8f5fc;
       --border-soft: rgba(74, 29, 110, 0.14);
-      --shadow-sm: 0 6px 20px rgba(46, 16, 71, 0.07);
-      --shadow-lg: 0 22px 52px rgba(46, 16, 71, 0.18);
-      --radius: 18px;
+      --shadow-sm: 0 8px 24px rgba(43, 14, 68, 0.08);
+      --shadow-lg: 0 24px 60px rgba(43, 14, 68, 0.2);
+      --radius: 20px;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -31,13 +32,12 @@
 
     body {
       font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
-      background-color: #faf8fc;
+      background-color: #faf7fd;
       color: var(--text-main);
       line-height: 1.65;
       overflow-x: hidden;
     }
 
-    /* Scroll Progress Bar */
     .scroll-progress {
       position: fixed;
       top: 0;
@@ -45,9 +45,9 @@
       height: 4px;
       width: 0%;
       z-index: 2000;
-      background: linear-gradient(90deg, var(--purple-main), var(--orange-bright), #fbbf24);
-      box-shadow: 0 0 12px rgba(249, 115, 22, 0.7);
-      transition: width 0.12s linear;
+      background: linear-gradient(90deg, var(--purple-main), var(--orange-bright), var(--gold-soft));
+      box-shadow: 0 0 14px rgba(249, 115, 22, 0.65);
+      transition: width 0.1s linear;
     }
 
     .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
@@ -60,7 +60,7 @@
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-soft);
-      box-shadow: 0 4px 20px rgba(46, 16, 71, 0.06);
+      box-shadow: 0 4px 20px rgba(43, 14, 68, 0.06);
     }
     .nav-wrapper { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 16px; }
     .brand-logo { display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--purple-deep); }
@@ -71,9 +71,10 @@
       border: 1px solid var(--border-soft);
       display: inline-flex;
       align-items: center;
-      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.18);
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.16);
     }
-    .brand-logo-img { height: 38px; width: auto; object-fit: contain; }
+    .brand-logo-img { height: 38px; width: auto; object-fit: contain; display: block; }
+    .logo-fallback { display: none; color: var(--purple-deep); font-weight: 800; padding: 0 6px; font-family: 'Plus Jakarta Sans', sans-serif; }
     .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
     .brand-text .mr-name {
       font-size: 1.25rem;
@@ -82,55 +83,81 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .brand-text .en-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--orange-deep); text-transform: uppercase; }
+    .brand-text .en-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--orange-deep);
+      text-transform: uppercase;
+    }
     .nav-menu { display: flex; align-items: center; list-style: none; gap: 6px; }
-    .nav-menu a { display: inline-block; padding: 8px 13px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; color: var(--text-main); transition: 0.25s ease; }
-    .nav-menu a:hover, .nav-menu a.active { color: var(--orange-main); background: rgba(234, 88, 12, 0.09); transform: translateY(-1px); }
-    .nav-menu a.btn-nav { background: linear-gradient(135deg, var(--orange-main), var(--orange-deep)); color: #fff; padding: 9px 18px; margin-left: 6px; box-shadow: 0 6px 18px rgba(234, 88, 12, 0.3); }
-    .menu-toggle { display: none; background: none; border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px 10px; cursor: pointer; color: var(--purple-deep); font-size: 1.35rem; }
+    .nav-menu a { display: inline-block; padding: 8px 13px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; transition: 0.25s ease; }
+    .nav-menu a:hover, .nav-menu a.active { color: var(--orange-main); background: rgba(234, 88, 12, 0.09); }
+    .nav-menu a.btn-nav {
+      background: linear-gradient(135deg, var(--orange-main), var(--orange-deep));
+      color: #fff;
+      padding: 9px 18px;
+      margin-left: 6px;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.3);
+    }
+    .menu-toggle {
+      display: none;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      color: var(--purple-deep);
+      font-size: 1.35rem;
+    }
 
-    /* Hero + Animated Orbs */
+    /* Hero */
     .hero {
       position: relative;
-      background: linear-gradient(135deg, #1b092c 0%, #361356 55%, #662411 100%);
+      background: linear-gradient(135deg, #180728 0%, #341154 55%, #682310 100%);
       color: var(--text-light);
-      padding: 76px 0 84px;
+      padding: 82px 0 90px;
       overflow: hidden;
     }
     .hero-orb {
       position: absolute;
       border-radius: 50%;
-      filter: blur(65px);
+      filter: blur(70px);
       pointer-events: none;
       animation: orbFloat 10s ease-in-out infinite alternate;
     }
-    .hero-orb.one { width: 420px; height: 420px; background: rgba(249, 115, 22, 0.34); top: -120px; right: -80px; }
-    .hero-orb.two { width: 320px; height: 320px; background: rgba(168, 85, 247, 0.32); bottom: -110px; left: -60px; animation-delay: -4s; }
+    .hero-orb.one { width: 430px; height: 430px; background: rgba(249, 115, 22, 0.35); top: -120px; right: -90px; }
+    .hero-orb.two { width: 340px; height: 340px; background: rgba(168, 85, 247, 0.32); bottom: -120px; left: -70px; animation-delay: -4s; }
     @keyframes orbFloat {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-28px, 24px) scale(1.12); }
+      100% { transform: translate(-26px, 24px) scale(1.12); }
     }
 
-    .hero-grid { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 44px; align-items: center; position: relative; z-index: 1; }
+    .hero-grid { display: grid; grid-template-columns: 1.16fr 0.84fr; gap: 44px; align-items: center; position: relative; z-index: 1; }
     .hero-badge {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(249, 115, 22, 0.18); border: 1px solid rgba(249, 115, 22, 0.5);
+      background: rgba(249, 115, 22, 0.2); border: 1px solid rgba(249, 115, 22, 0.55);
       color: #ffd8be; padding: 7px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px;
-      animation: pulseBadge 2.6s ease-in-out infinite;
+      animation: pulseBadge 2.8s ease-in-out infinite;
     }
     @keyframes pulseBadge {
       0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45); }
       50% { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); }
     }
-    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.25; margin-bottom: 18px; color: #fff; }
-    .hero p.lead { font-size: 1.08rem; color: #e4d8f2; margin-bottom: 28px; max-width: 620px; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3.05rem); font-weight: 800; line-height: 1.24; margin-bottom: 18px; color: #fff; }
+    .hero p.lead { font-size: 1.08rem; color: #e6daf4; margin-bottom: 28px; max-width: 620px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 13px 26px; border-radius: 12px; font-weight: 700; font-size: 0.98rem;
       cursor: pointer; transition: all 0.25s ease; border: none;
     }
-    .btn-primary { background: linear-gradient(135deg, var(--orange-bright), var(--orange-deep)); color: #fff; box-shadow: 0 10px 26px rgba(234, 88, 12, 0.4); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--orange-bright), var(--orange-deep));
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(234, 88, 12, 0.38);
+    }
     .btn-primary:hover { transform: translateY(-3px) scale(1.02); }
     .btn-outline { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.35); }
     .btn-outline:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-3px); }
@@ -139,41 +166,36 @@
     .meta-pill { background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.18); padding: 7px 14px; border-radius: 10px; font-size: 0.86rem; color: #f3ecfa; }
     .meta-pill strong { color: #ffb884; }
 
-    /* Hero Card + Rotating Ring */
     .hero-card {
-      position: relative;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.11);
       backdrop-filter: blur(18px);
       border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 28px;
-      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.32);
-      animation: cardFloat 5s ease-in-out infinite;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.34);
+      animation: cardFloat 5.2s ease-in-out infinite;
     }
     @keyframes cardFloat {
-      0%, 100% { transform: translateY(0px); }
+      0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-8px); }
     }
-    .hero-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
-    .hero-card-header span.title { font-size: 1.15rem; font-weight: 800; color: #fff; }
-    .fee-tag { background: linear-gradient(135deg, var(--orange-main), var(--orange-deep)); color: #fff; font-size: 0.82rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
-    .plan-mini-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
-    .plan-mini { background: rgba(20, 8, 31, 0.48); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 14px; padding: 14px 10px; text-align: center; transition: transform 0.25s ease; }
-    .plan-mini:hover { transform: translateY(-4px) scale(1.03); border-color: var(--orange-bright); }
-    .plan-mini .price { font-size: 1.35rem; font-weight: 800; color: #ffb884; }
-    .plan-mini .name { font-size: 0.82rem; color: #e6dbf2; margin-top: 2px; }
+    .hero-card-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+    .status-tag { background: rgba(134, 239, 172, 0.18); color: #bbf7d0; border: 1px solid rgba(134, 239, 172, 0.45); font-size: 0.8rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; white-space: nowrap; }
+    .hero-card p { color: #ece3f6; font-size: 0.95rem; margin-bottom: 16px; }
+    .card-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-tile { background: rgba(18, 6, 28, 0.45); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 14px; padding: 14px; }
+    .stat-tile .val { font-size: 1.15rem; font-weight: 800; color: #ffb884; }
+    .stat-tile .lbl { font-size: 0.82rem; color: #e2d6f0; margin-top: 2px; }
     .pg-badge { display: flex; align-items: center; justify-content: space-between; background: rgba(255, 255, 255, 0.09); border-radius: 12px; padding: 12px 16px; font-size: 0.9rem; }
-    .pg-badge span.ok { color: #86efac; font-weight: 700; }
 
-    /* Sections & Reveal */
-    section { padding: 68px 0; }
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    /* Sections */
+    section { padding: 72px 0; }
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.65s ease, transform 0.65s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
-    .section-head { text-align: center; margin-bottom: 42px; }
-    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--purple-deep); margin-bottom: 8px; }
+    .section-head { text-align: center; margin-bottom: 44px; }
+    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 800; color: var(--purple-deep); margin-bottom: 8px; }
     .section-head p { color: var(--text-muted); font-size: 1.02rem; }
 
-    /* Tilt Feature Cards */
     .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .feature-card {
       position: relative;
@@ -183,7 +205,8 @@
       border-radius: var(--radius);
       padding: 30px 26px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transform-style: preserve-3d;
     }
     .feature-card::after {
       content: "";
@@ -195,64 +218,64 @@
       pointer-events: none;
     }
     .feature-card:hover::after { transform: translateX(120%); }
-    .feature-card:hover { box-shadow: var(--shadow-lg); border-color: rgba(234, 88, 12, 0.38); }
+    .feature-card:hover { box-shadow: var(--shadow-lg); border-color: rgba(234, 88, 12, 0.35); }
     .feature-icon {
       width: 56px; height: 56px; border-radius: 16px;
       background: linear-gradient(135deg, rgba(74, 29, 110, 0.12), rgba(234, 88, 12, 0.16));
-      display: flex; align-items: center; justify-content: center; font-size: 1.7rem; margin-bottom: 18px;
-      animation: iconBounce 3.5s ease-in-out infinite;
+      display: flex; align-items: center; justify-content: center; font-size: 1.65rem; margin-bottom: 18px;
     }
-    @keyframes iconBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
     .feature-card h3 { font-size: 1.2rem; font-weight: 700; color: var(--purple-deep); margin-bottom: 10px; }
     .feature-card p { color: var(--text-muted); font-size: 0.96rem; }
 
-    /* Interactive Tools */
-    .tools-section { background: linear-gradient(180deg, #f3eef9 0%, #faf8fc 100%); }
-    .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-    .panel-card { background: #fff; border: 1px solid var(--border-soft); border-radius: 22px; padding: 30px; box-shadow: var(--shadow-sm); }
-    .panel-card h3 { font-size: 1.3rem; font-weight: 800; color: var(--purple-deep); margin-bottom: 18px; }
-    .plan-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
-    .plan-tab { padding: 12px 8px; border-radius: 12px; border: 1.5px solid var(--border-soft); background: #faf8fc; color: var(--text-main); font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: 0.22s ease; }
-    .plan-tab.active { background: linear-gradient(135deg, var(--purple-deep), var(--purple-main)); color: #fff; border-color: var(--purple-deep); transform: translateY(-2px); }
-    .plan-detail-box { background: linear-gradient(135deg, #fdf8f4, #f6f1fc); border: 1px solid rgba(234, 88, 12, 0.22); border-radius: 16px; padding: 22px; }
-    .plan-detail-box .plan-title { font-size: 1.15rem; font-weight: 800; color: var(--purple-deep); }
-    .plan-detail-box .plan-price { font-size: 2rem; font-weight: 800; color: var(--orange-main); margin: 6px 0 10px; }
-    .plan-detail-box .plan-price span { font-size: 0.95rem; color: var(--text-muted); font-weight: 600; }
-    .plan-detail-box p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 16px; }
+    /* Interactive Workflow Tabs */
+    .workflow-section { background: linear-gradient(180deg, #f3edf9 0%, #faf7fd 100%); }
+    .panel-card { background: #fff; border: 1px solid var(--border-soft); border-radius: 24px; padding: 34px; box-shadow: var(--shadow-sm); }
+    .role-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .role-tab {
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-soft);
+      background: #faf7fd;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.22s ease;
+    }
+    .role-tab.active {
+      background: linear-gradient(135deg, var(--purple-deep), var(--purple-main));
+      color: #fff;
+      border-color: var(--purple-deep);
+    }
+    .role-box {
+      background: linear-gradient(135deg, #fff9f5, #f6f0fc);
+      border: 1px solid rgba(234, 88, 12, 0.22);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .role-box h3 { font-size: 1.22rem; color: var(--purple-deep); margin-bottom: 8px; }
+    .role-box p { color: var(--text-muted); font-size: 0.98rem; }
 
-    .calc-input-group { margin-bottom: 18px; }
-    .calc-input-group label { display: block; font-size: 0.94rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
-    .calc-input-row { display: flex; align-items: center; gap: 10px; background: #f6f2fa; border: 1.5px solid var(--border-soft); border-radius: 12px; padding: 10px 14px; }
-    .calc-input-row span { font-size: 1.2rem; font-weight: 800; color: var(--purple-deep); }
-    .calc-input-row input { width: 100%; border: none; background: transparent; font-size: 1.2rem; font-weight: 800; color: var(--orange-deep); outline: none; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .calc-slider { width: 100%; margin-top: 12px; accent-color: var(--orange-main); cursor: pointer; }
-    .calc-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
-    .calc-box { background: #faf8fc; border: 1px solid var(--border-soft); border-radius: 14px; padding: 14px 10px; text-align: center; }
-    .calc-box .lbl { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
-    .calc-box .val { font-size: 1.15rem; font-weight: 800; color: var(--purple-deep); }
-    .calc-box.highlight .val { color: var(--orange-main); }
-
-    /* Partner Marquee with Brand Logos */
-    .partners-section { padding: 62px 0; overflow: hidden; background: linear-gradient(180deg, #faf8fc 0%, #f1eaf8 100%); }
+    /* Marquee */
+    .partners-section { padding: 66px 0; overflow: hidden; background: linear-gradient(180deg, #faf7fd 0%, #f0e8f8 100%); }
     .marquee-wrapper { position: relative; width: 100%; overflow: hidden; padding: 14px 0; }
-    .marquee-track { display: flex; gap: 20px; width: max-content; animation: scrollRTL 28s linear infinite; }
+    .marquee-track { display: flex; gap: 20px; width: max-content; animation: scrollRTL 26s linear infinite; }
     .marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
     @keyframes scrollRTL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
     .partner-card {
       width: 268px; flex-shrink: 0;
       background: #fff; border: 1px solid var(--border-soft); border-radius: 18px;
       padding: 20px; box-shadow: var(--shadow-sm);
       transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
     }
-    .partner-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: var(--shadow-lg); border-color: var(--orange-main); }
+    .partner-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--orange-main); }
     .partner-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .partner-logo-box {
-      width: 48px; height: 48px; border-radius: 12px;
-      background: #faf8fc; border: 1px solid var(--border-soft);
-      display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+    .partner-badge {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple-deep), var(--orange-main));
+      color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
     }
-    .partner-logo-box svg { width: 38px; height: 38px; }
     .partner-tag { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(74, 29, 110, 0.1); color: var(--purple-main); }
     .partner-card h4 { font-size: 1.05rem; font-weight: 800; color: var(--purple-deep); margin-bottom: 4px; }
     .partner-card p { font-size: 0.88rem; color: var(--text-muted); }
@@ -265,12 +288,12 @@
     .footer ul a:hover { color: var(--orange-bright); }
     .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.86rem; color: #b4a3c7; }
 
-    @media (max-width: 992px) { .hero-grid, .tools-grid { grid-template-columns: 1fr; } .features-grid, .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 992px) { .hero-grid { grid-template-columns: 1fr; } .features-grid, .footer-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 768px) {
       .menu-toggle { display: block; }
       .nav-menu { display: none; position: absolute; top: 76px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 16px 20px 24px; border-bottom: 2px solid var(--orange-main); }
       .nav-menu.open { display: flex; }
-      .features-grid, .footer-grid, .calc-results, .plan-mini-grid { grid-template-columns: 1fr; }
+      .features-grid, .footer-grid, .card-stats { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -280,23 +303,27 @@
 
   <header class="navbar">
     <div class="container nav-wrapper">
-      <a href="index.html" class="brand-logo" aria-label="KamSetu Home">
+      <a href="index.html" class="brand-logo" aria-label="Rojgar Majha Home">
         <span class="logo-frame">
-          <img class="brand-logo-img" src="logo.png" alt="काम सेतू लोगो" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<strong style=&quot;color:#2e1047;padding:0 4px;&quot;>KS</strong>');" />
+          <img
+            class="brand-logo-img"
+            src="logo.png"
+            alt="रोजगार माझा लोगो"
+            onerror="this.style.display='none';document.getElementById('logoFallback').style.display='inline-flex';"
+          />
+          <span id="logoFallback" class="logo-fallback">RM</span>
         </span>
         <div class="brand-text">
-          <span class="mr-name">काम सेतू</span>
-          <span class="en-name">KamSetu</span>
+          <span class="mr-name">रोजगार माझा</span>
+          <span class="en-name">Rojgar Majha</span>
         </div>
       </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="मेनू उघडा">☰</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="मेनू उघडा" aria-expanded="false">☰</button>
       <nav aria-label="मुख्य मेनू">
         <ul class="nav-menu" id="navMenu">
           <li><a href="index.html" class="active">Home</a></li>
           <li><a href="about.html">About Us</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="privacy.html">Privacy</a></li>
-          <li><a href="refund.html">Refund</a></li>
+          <li><a href="privacy-policy/index.html">Privacy Policy</a></li>
           <li><a href="terms.html">Terms</a></li>
           <li><a href="contact.html" class="btn-nav">Contact Us</a></li>
         </ul>
@@ -310,32 +337,38 @@
     <div class="container hero-grid">
       <div>
         <div class="hero-badge">Krishna Infotech • Hingoli</div>
-        <h1>काम सेतू — पारदर्शक सेवा व डिजिटल पेमेंट पोर्टल</h1>
-        <p class="lead">स्थानिक सेवा, रोजगार संधी, नागरिक सहाय्य आणि सुरक्षित ऑनलाइन व्यवहार एकाच ठिकाणी. सर्व दर, कमाल 10% सुविधा शुल्क व परतावा नियम पेमेंटपूर्वी स्पष्ट.</p>
+        <h1>रोजगार माझा (Rojgar Majha) — स्थानिक रोजगार व सेवा जोडणी</h1>
+        <p class="lead">स्थानिक कामगार, सेवा प्रदाते आणि काम देणारे मालक यांना थेट जोडणारे अ‍ॅप. पहिल्या आवृत्तीत इन-अ‍ॅप पेमेंट गेटवे, सबस्क्रिप्शन प्लॅन किंवा कार्ड/UPI साठवणूक नाही.</p>
         <div class="hero-actions">
-          <a href="pricing.html" class="btn btn-primary">प्लॅन्स व दर पहा</a>
-          <a href="contact.html" class="btn btn-outline">संपर्क साधा</a>
+          <a href="privacy-policy/index.html" class="btn btn-primary">गोपनीयता धोरण पहा</a>
+          <a href="contact.html" class="btn btn-outline">संपर्क व डिलीशन</a>
         </div>
         <div class="hero-meta-strip">
-          <div class="meta-pill">Domain: <strong>kamsetu.online</strong></div>
-          <div class="meta-pill">Plans: <strong>₹49 – ₹299</strong></div>
-          <div class="meta-pill">Refund: <strong>5–7 दिवस</strong></div>
+          <div class="meta-pill">App: <strong>Rojgar Majha (v1)</strong></div>
+          <div class="meta-pill">Payments: <strong>None in v1</strong></div>
+          <div class="meta-pill">Policy Host: <strong>kamsetu.online</strong></div>
         </div>
       </div>
 
       <div class="hero-card">
         <div class="hero-card-header">
-          <span class="title">KamSetu</span>
-          <span class="fee-tag">≤ 10% Fee</span>
+          <strong>Rojgar Majha Status</strong>
+          <span class="status-tag">No Payment Gateway</span>
         </div>
-        <div class="plan-mini-grid">
-          <div class="plan-mini"><div class="price">₹49</div><div class="name">Starter</div></div>
-          <div class="plan-mini"><div class="price">₹99</div><div class="name">Standard</div></div>
-          <div class="plan-mini"><div class="price">₹299</div><div class="name">Extended</div></div>
+        <p>Google Play Data Safety व प्रत्यक्ष अ‍ॅप कार्यपद्धतीशी सुसंगत पारदर्शक माहिती.</p>
+        <div class="card-stats">
+          <div class="stat-tile">
+            <div class="val">OTP Login</div>
+            <div class="lbl">फोन पडताळणी</div>
+          </div>
+          <div class="stat-tile">
+            <div class="val">0% PG Fee</div>
+            <div class="lbl">पहिल्या आवृत्तीत</div>
+          </div>
         </div>
         <div class="pg-badge">
-          <span>पेमेंट गेटवे भागीदार: <strong>Easebuzz PG</strong></span>
-          <span class="ok">● सुरक्षित</span>
+          <span>खाते व डेटा हटवणे</span>
+          <a href="contact.html" style="color:#ffb884;font-weight:700;">विनंती करा →</a>
         </div>
       </div>
     </div>
@@ -345,220 +378,65 @@
     <div class="container">
       <div class="section-head">
         <h2>प्रमुख वैशिष्ट्ये</h2>
-        <p> पारदर्शकता व सुरक्षितता.</p>
+        <p>स्पष्टता, विश्वास आणि स्थानिक गरजांसाठी तयार केलेली रचना.</p>
       </div>
       <div class="features-grid">
-        <div class="feature-card" data-tilt><div class="feature-icon">⚡</div><h3>त्वरित सेवा जोडणी</h3><p>कुशल व अकुशल कामगार, स्थानिक सेवा आणि ग्राहकांमध्ये थेट व स्पष्ट संवाद.</p></div>
-        <div class="feature-card" data-tilt><div class="feature-icon">🛡️</div><h3>अनुपालन व सुरक्षा</h3><p>स्पष्ट Privacy, Refund, Terms आणि Grievance धोरणे सर्व वापरकर्त्यांसाठी उपलब्ध.</p></div>
-        <div class="feature-card" data-tilt><div class="feature-icon">💳</div><h3>स्पष्ट सेटलमेंट</h3><p>काम पूर्ण व पुष्टी झाल्यानंतरच लागू शुल्क व डिजिटल पावतीची खात्री.</p></div>
+        <div class="feature-card" data-tilt>
+          <div class="feature-icon">📋</div>
+          <h3>सोपी कामाची नोंद</h3>
+          <p>मालक स्वतःच्या कामाची नोंद करू शकतात आणि आवश्यकतेनुसार कामगारांची निवड करू शकतात.</p>
+        </div>
+        <div class="feature-card" data-tilt>
+          <div class="feature-icon">🛡️</div>
+          <h3>स्पष्ट गोपनीयता</h3>
+          <p>वापरकर्त्यांची माहिती मर्यादित व सुरक्षित ठेवली जाते; कोणताही आर्थिक डेटा अ‍ॅपमध्ये साठवला जात नाही.</p>
+        </div>
+        <div class="feature-card" data-tilt>
+          <div class="feature-icon">🗑️</div>
+          <h3>डेटा नियंत्रण</h3>
+          <p>खाते किंवा नोंदणीकृत माहिती हटवण्याची स्पष्ट विनंती सपोर्टद्वारे करता येते.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="tools-section reveal">
+  <section class="workflow-section reveal">
     <div class="container">
-      <div class="tools-grid">
-        <div class="panel-card">
-          <h3>त्वरित प्लॅन तपासणी</h3>
-          <div class="plan-tabs">
-            <button class="plan-tab active" onclick="selectPlan('starter', this)">Starter ₹49</button>
-            <button class="plan-tab" onclick="selectPlan('standard', this)">Standard ₹99</button>
-            <button class="plan-tab" onclick="selectPlan('extended', this)">Extended ₹299</button>
-          </div>
-          <div class="plan-detail-box">
-            <div class="plan-title" id="planTitle">Starter Access Plan</div>
-            <div class="plan-price" id="planPrice">₹49 <span>/ प्लॅन</span></div>
-            <p id="planDesc">प्राथमिक प्लॅटफॉर्म प्रवेश आणि ऑनलाइन पावती. लागू असल्यास कमाल 10% सुविधा शुल्क स्पष्ट.</p>
-            <a href="pricing.html" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">संपूर्ण तपशील पहा</a>
-          </div>
+      <div class="section-head">
+        <h2>कार्यपद्धती तपासणी</h2>
+        <p>मालक, कामगार आणि समीक्षकांसाठी मुख्य भूमिका.</p>
+      </div>
+      <div class="panel-card">
+        <div class="role-tabs">
+          <button type="button" class="role-tab active" data-role="owner">मालक (Employer)</button>
+          <button type="button" class="role-tab" data-role="worker">कामगार (Worker)</button>
+          <button type="button" class="role-tab" data-role="reviewer">रिव्ह्यू अनुपालन</button>
         </div>
-
-        <div class="panel-card">
-          <h3>10% सुविधा शुल्क कॅल्क्युलेटर</h3>
-          <div class="calc-input-group">
-            <label for="bidAmount">मान्य कामाची रक्कम (Accepted Bid):</label>
-            <div class="calc-input-row">
-              <span>₹</span>
-              <input type="number" id="bidAmount" value="2000" min="100" max="100000" step="100" oninput="updateFeeCalc(this.value)" />
-            </div>
-            <input type="range" class="calc-slider" id="bidSlider" min="100" max="20000" step="100" value="2000" oninput="updateFeeCalc(this.value)" />
-          </div>
-          <div class="calc-results">
-            <div class="calc-box highlight"><div class="lbl">सुविधा शुल्क (10%)</div><div class="val" id="feeValue">₹200</div></div>
-            <div class="calc-box"><div class="lbl">प्रदात्यास (90%)</div><div class="val" id="providerValue">₹1,800</div></div>
-            <div class="calc-box"><div class="lbl">परतावा कालावधी</div><div class="val">5–7 दिवस</div></div>
-          </div>
+        <div class="role-box">
+          <h3 id="roleTitle">मालक (Employer) प्रवाह</h3>
+          <p id="roleDesc">कामाची नोंद करणे, स्वतःची नोंद हटवणे, योग्य कामगारांची निवड करणे आणि काम पूर्ण झाल्यानंतर रेटिंग देणे.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Partner Network Marquee with Brand Logos -->
   <section class="partners-section reveal">
     <div class="container">
       <div class="section-head">
-        <h2>सेवा व भागीदार नेटवर्क</h2>
-        <p>ज्या विश्वासार्ह सेवांसोबत आम्ही कार्य करतो.</p>
+        <h2>संस्था व सहाय्य नेटवर्क</h2>
+        <p>Krishna Infotech, Hingoli अंतर्गत कार्यरत सेवा संदर्भ.</p>
       </div>
     </div>
-
     <div class="marquee-wrapper">
       <div class="marquee-track">
-        <!-- Set 1 -->
-        <div class="partner-card">
-          <div class="partner-top">
-            <div class="partner-logo-box" aria-hidden="true">
-              <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#1d4ed8"/><text x="20" y="25" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">CSC</text></svg>
-            </div>
-            <span class="partner-tag">CSC</span>
-          </div>
-          <h4>CSC Services</h4>
-          <p>नागरिक व डिजिटल केंद्र सेवा</p>
-        </div>
-
-        <div class="partner-card">
-          <div class="partner-top">
-            <div class="partner-logo-box" aria-hidden="true">
-              <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#7c2d12"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fb923c" stroke-width="3"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">BoM</text></svg>
-            </div>
-            <span class="partner-tag">Banking</span>
-          </div>
-          <h4>Bank BC</h4>
-          <p>Bank of Maharashtra अधिकृत प्रतिनिधी सहाय्य</p>
-        </div>
-
-        <div class="partner-card">
-          <div class="partner-top">
-            <div class="partner-logo-box" aria-hidden="true">
-              <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0f766e"/><path d="M20 8 L30 13 V21 C30 27.5 25.6 31.8 20 34 C14.4 31.8 10 27.5 10 21 V13 Z" fill="#5eead4"/></svg>
-            </div>
-            <span class="partner-tag">Protection</span>
-          </div>
-          <h4>Insurance Services</h4>
-          <p>विमा माहिती व सहाय्य</p>
-        </div>
-
-        <div class="partner-card">
-          <div class="partner-top">
-            <div class="partner-logo-box" aria-hidden="true">
-              <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#991b1b"/><circle cx="20" cy="15" r="5" fill="#fecaca"/><path d="M11 30 C11 24.5 15 22 20 22 C25 22 29 24.5 29 30" fill="#fecaca"/></svg>
-            </div>
-            <span class="partner-tag">Identity</span>
-          </div>
-          <h4>Aadhaar Services</h4>
-          <p>पडताळणी व सहाय्य मार्गदर्शन</p>
-        </div>
-
-        <div class="partner-card">
-          <div class="partner-top">
-            <div class="partner-logo-box" aria-hidden="true">
-              <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#4a1d6e"/><text x="20" y="24" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">AF</text></svg>
-            </div>
-            <span class="partner-tag">PAN</span>
-          </div>
-          <h4>Aadiyogi Fintech PAN</h4>
-          <p>आदियोगी फिनटेक पॅन सेवा</p>
-        </div>
-
-        <div class="partner-card">
-          <div class="partner-top">
-            <div class="partner-logo-box" aria-hidden="true">
-              <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0369a1"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">UTI</text></svg>
-            </div>
-            <span class="partner-tag">PAN</span>
-          </div>
-          <h4>UTI PAN Seva</h4>
-          <p>UTI पॅन कार्ड सेवा सहाय्य</p>
-        </div>
-
-        <div class="partner-card">
-          <div class="partner-top">
-            <div class="partner-logo-box" aria-hidden="true">
-              <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ea580c"/><path d="M12 20 L20 12 L28 20 L20 28 Z" fill="#fff"/></svg>
-            </div>
-            <span class="partner-tag">Gateway</span>
-          </div>
-          <h4>Easebuzz PG</h4>
-          <p>सुरक्षित ऑनलाइन पेमेंट गेटवे</p>
-        </div>
-
-        <!-- Set 2 (Seamless Loop) -->
-        <div class="partner-card">
-          <div class="partner-top">
-            <div class="partner-logo-box" aria-hidden="true">
-              <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#1d4ed8"/><text x="20" y="25" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">CSC</text></svg>
-            </div>
-            <span class="partner-tag">CSC</span>
-          </div>
-          <h4>CSC Services</h4>
-          <p>नागरिक व डिजिटल केंद्र सेवा</p>
-        </div>
-
-        <div class="partner-card">
-          <div class="partner-top">
-            <div class="partner-logo-box" aria-hidden="true">
-              <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#7c2d12"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fb923c" stroke-width="3"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">BoM</text></svg>
-            </div>
-            <span class="partner-tag">Banking</span>
-          </div>
-          <h4>Bank BC</h4>
-          <p>Bank of Maharashtra अधिकृत प्रतिनिधी सहाय्य</p>
-        </div>
-
-        <div class="partner-card">
-          <div class="partner-top">
-            <div class="partner-logo-box" aria-hidden="true">
-              <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0f766e"/><path d="M20 8 L30 13 V21 C30 27.5 25.6 31.8 20 34 C14.4 31.8 10 27.5 10 21 V13 Z" fill="#5eead4"/></svg>
-            </div>
-            <span class="partner-tag">Protection</span>
-          </div>
-          <h4>Insurance Services</h4>
-          <p>विमा माहिती व सहाय्य</p>
-        </div>
-
-        <div class="partner-card">
-          <div class="partner-top">
-            <div class="partner-logo-box" aria-hidden="true">
-              <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#991b1b"/><circle cx="20" cy="15" r="5" fill="#fecaca"/><path d="M11 30 C11 24.5 15 22 20 22 C25 22 29 24.5 29 30" fill="#fecaca"/></svg>
-            </div>
-            <span class="partner-tag">Identity</span>
-          </div>
-          <h4>Aadhaar Services</h4>
-          <p>पडताळणी व सहाय्य मार्गदर्शन</p>
-        </div>
-
-        <div class="partner-card">
-          <div class="partner-top">
-            <div class="partner-logo-box" aria-hidden="true">
-              <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#4a1d6e"/><text x="20" y="24" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">AF</text></svg>
-            </div>
-            <span class="partner-tag">PAN</span>
-          </div>
-          <h4>Aadiyogi Fintech PAN</h4>
-          <p>आदियोगी फिनटेक पॅन सेवा</p>
-        </div>
-
-        <div class="partner-card">
-          <div class="partner-top">
-            <div class="partner-logo-box" aria-hidden="true">
-              <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0369a1"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">UTI</text></svg>
-            </div>
-            <span class="partner-tag">PAN</span>
-          </div>
-          <h4>UTI PAN Seva</h4>
-          <p>UTI पॅन कार्ड सेवा सहाय्य</p>
-        </div>
-
-        <div class="partner-card">
-          <div class="partner-top">
-            <div class="partner-logo-box" aria-hidden="true">
-              <svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ea580c"/><path d="M12 20 L20 12 L28 20 L20 28 Z" fill="#fff"/></svg>
-            </div>
-            <span class="partner-tag">Gateway</span>
-          </div>
-          <h4>Easebuzz PG</h4>
-          <p>सुरक्षित ऑनलाइन पेमेंट गेटवे</p>
-        </div>
+        <div class="partner-card"><div class="partner-top"><span class="partner-badge">RM</span><span class="partner-tag">App</span></div><h4>Rojgar Majha</h4><p>स्थानिक रोजगार व सेवा जोडणी</p></div>
+        <div class="partner-card"><div class="partner-top"><span class="partner-badge">KI</span><span class="partner-tag">Center</span></div><h4>Krishna Infotech</h4><p>हिंगोली येथील अधिकृत सहाय्य केंद्र</p></div>
+        <div class="partner-card"><div class="partner-top"><span class="partner-badge">CSC</span><span class="partner-tag">Citizen</span></div><h4>CSC Services</h4><p>नागरिक व डिजिटल सेवा मार्गदर्शन</p></div>
+        <div class="partner-card"><div class="partner-top"><span class="partner-badge">DPDP</span><span class="partner-tag">Privacy</span></div><h4>Consent First</h4><p>मर्यादित व पारदर्शक डेटा हाताळणी</p></div>
+        <div class="partner-card"><div class="partner-top"><span class="partner-badge">RM</span><span class="partner-tag">App</span></div><h4>Rojgar Majha</h4><p>स्थानिक रोजगार व सेवा जोडणी</p></div>
+        <div class="partner-card"><div class="partner-top"><span class="partner-badge">KI</span><span class="partner-tag">Center</span></div><h4>Krishna Infotech</h4><p>हिंगोली येथील अधिकृत सहाय्य केंद्र</p></div>
+        <div class="partner-card"><div class="partner-top"><span class="partner-badge">CSC</span><span class="partner-tag">Citizen</span></div><h4>CSC Services</h4><p>नागरिक व डिजिटल सेवा मार्गदर्शन</p></div>
+        <div class="partner-card"><div class="partner-top"><span class="partner-badge">DPDP</span><span class="partner-tag">Privacy</span></div><h4>Consent First</h4><p>मर्यादित व पारदर्शक डेटा हाताळणी</p></div>
       </div>
     </div>
   </section>
@@ -566,71 +444,104 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
-        <div><h4>Krishna Infotech</h4><p><strong>Proprietor:</strong> Jagan Aban Wayandeshkar</p><p>Opposite Abhijeet Plaza, Near Old Panchayat Samiti, Shivaji Nagar, Hingoli, Maharashtra</p></div>
-        <div><h4>महत्त्वाची पृष्ठे</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="pricing.html">Pricing &amp; Plans</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
-        <div><h4>धोरणे व अनुपालन</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Refund &amp; Cancellation</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li></ul></div>
-        <div><h4>सपोर्ट संपर्क</h4><ul><li><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a></li><li>Phone: <a href="tel:7620273910">7620273910</a></li><li>Phone: <a href="tel:7058987821">7058987821</a></li></ul></div>
+        <div>
+          <h4>Krishna Infotech</h4>
+          <p><strong>Proprietor:</strong> Jagan Aban Wayandeshkar</p>
+          <p>Opposite Abhijeet Plaza, Near Old Panchayat Samiti, Shivaji Nagar, Hingoli, Maharashtra</p>
+        </div>
+        <div>
+          <h4>महत्त्वाची पृष्ठे</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>धोरणे व अनुपालन</h4>
+          <ul>
+            <li><a href="privacy-policy/index.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>सपोर्ट संपर्क</h4>
+          <ul>
+            <li><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a></li>
+            <li>Phone: <a href="tel:7620273910">7620273910</a></li>
+            <li>Phone: <a href="tel:7058987821">7058987821</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-bottom">© 2026 Krishna Infotech (KamSetu — kamsetu.online). All rights reserved.</div>
+      <div class="footer-bottom">© 2027 Krishna Infotech (Rojgar Majha — hosted via kamsetu.online). All rights reserved.</div>
     </div>
   </footer>
 
   <script>
     const menuToggle = document.getElementById('menuToggle');
     const navMenu = document.getElementById('navMenu');
-    menuToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+    menuToggle.addEventListener('click', () => {
+      const open = navMenu.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
 
-    const plans = {
-      starter: { title: "Starter Access Plan", price: "₹49", desc: "प्राथमिक प्लॅटफॉर्म प्रवेश आणि ऑनलाइन पावती. लागू असल्यास कमाल 10% सुविधा शुल्क स्पष्ट." },
-      standard: { title: "Standard Access Plan", price: "₹99", desc: "नियमित सेवा जोडणी, प्राधान्य सहाय्य व पारदर्शक डिजिटल व्यवहार पावती." },
-      extended: { title: "Extended Business Plan", price: "₹299", desc: "मोठ्या कामांसाठी विस्तारित प्रवेश, समर्पित सपोर्ट आणि पूर्ण सेटलमेंट ट्रॅकिंग." }
+    const roleData = {
+      owner: {
+        title: 'मालक (Employer) प्रवाह',
+        desc: 'कामाची नोंद करणे, स्वतःची नोंद हटवणे, योग्य कामगारांची निवड करणे आणि काम पूर्ण झाल्यानंतर रेटिंग देणे.'
+      },
+      worker: {
+        title: 'कामगार (Worker) प्रवाह',
+        desc: 'उपलब्ध कामांची माहिती पाहणे, अर्ज करणे, स्थिती तपासणे आणि खाते/डेटा हटवण्याची विनंती करणे.'
+      },
+      reviewer: {
+        title: 'रिव्ह्यू अनुपालन',
+        desc: 'पहिल्या आवृत्तीत इन-अ‍ॅप पेमेंट गेटवे नाही; Privacy Policy व Data Safety नोंदी पूर्णपणे जुळत्या आहेत.'
+      }
     };
-    function selectPlan(key, btn) {
-      document.querySelectorAll('.plan-tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('planTitle').textContent = plans[key].title;
-      document.getElementById('planPrice').innerHTML = plans[key].price + ' <span>/ प्लॅन</span>';
-      document.getElementById('planDesc').textContent = plans[key].desc;
-    }
-
-    function updateFeeCalc(val) {
-      const amount = Math.max(0, Number(val) || 0);
-      document.getElementById('bidAmount').value = amount;
-      if (amount <= 20000) document.getElementById('bidSlider').value = amount;
-      const fee = Math.round(amount * 0.10);
-      document.getElementById('feeValue').textContent = '₹' + fee.toLocaleString('en-IN');
-      document.getElementById('providerValue').textContent = '₹' + (amount - fee).toLocaleString('en-IN');
-    }
-
-    // Scroll Progress + Reveal
-    const progressEl = document.getElementById('scrollProgress');
-    window.addEventListener('scroll', () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progressEl.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    const roleTitle = document.getElementById('roleTitle');
+    const roleDesc = document.getElementById('roleDesc');
+    document.querySelectorAll('.role-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.role-tab').forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const item = roleData[tab.dataset.role] || roleData.owner;
+        roleTitle.textContent = item.title;
+        roleDesc.textContent = item.desc;
+      });
     });
 
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e, i) => {
-        if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('visible'), i * 70);
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-    // Tilt Cards
-    document.querySelectorAll('[data-tilt]').forEach(card => {
+    document.querySelectorAll('[data-tilt]').forEach((card) => {
       card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-4px)`;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(700px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
       });
-      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
     });
 
-    updateFeeCalc(2000);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = `${pct}%`;
+    });
   </script>
 </body>
 </html>
