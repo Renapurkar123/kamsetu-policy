@@ -3,38 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="logo.png">
-<meta name="theme-color" content="#4a1d6e">
 <title>रोजगार माझा (Rojgar Majha) | महाराष्ट्रातील रोजगार अ‍ॅप</title>
 <meta name="description" content="महाराष्ट्रातील कामगार आणि काम देणारे यांना थेट जोडणारे रोजगार माझा अ‍ॅप.">
+<link rel="canonical" href="https://kamsetu.online/">
+<link rel="icon" href="logo.png">
+<meta name="theme-color" content="#4a1d6e">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1e0b33;--plum:#4a1d6e;--orange:#ea580c;--marigold:#ffb627;--paper:#fbf8ff;--muted:#5d5170}
+:root{--ink:#1e0b33;--plum:#4a1d6e;--orange:#ea580c;--marigold:#ffb627;--gold:#ffb627;--paper:#fbf8ff;--muted:#5d5170}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Mukta',sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:1.06rem;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Mukta',sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:1.06rem;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
 h1,h2,h3,.brand{font-family:'Baloo 2','Mukta',sans-serif;line-height:1.3}
-a{color:inherit;text-decoration:none}
+a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
 :focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
 .wrap{width:min(1140px,100% - 40px);margin:auto}
 .bar{position:fixed;top:0;left:0;height:4px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--orange),var(--marigold));z-index:20}
 header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(12px)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px}
-.brand{display:flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:800;color:var(--plum)}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:800;color:var(--plum);white-space:nowrap}
 .brand img{height:40px}
-nav{display:flex;gap:22px;font-weight:600}
+nav{display:flex;gap:20px;font-weight:600}
 nav a{border-bottom:3px solid transparent;transition:border-color .2s}
 nav a:hover,nav a[aria-current]{border-color:var(--orange)}
 .toggle{display:none;font-size:1.5rem;background:none;border:0;color:var(--plum);cursor:pointer}
-.hero{background:linear-gradient(125deg,#1a0730,#43146a,#8a2f0d,#1a0730);background-size:300% 300%;animation:sky 16s ease infinite;color:#fff;padding:72px 0}
+.hero,.top{background:linear-gradient(125deg,#1a0730,#43146a,#8a2f0d,#1a0730);background-size:300% 300%;animation:sky 16s ease infinite;color:#fff;padding:72px 0}
+.top{padding:46px 0}.top p{color:#eadcf7}
 @keyframes sky{50%{background-position:100% 50%}}
 .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
 h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800}
+.top h1{font-size:clamp(2rem,5vw,3rem)}
 .swap{display:block;color:var(--marigold);min-height:1.3em}
 .swap.in{animation:up .5s ease}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
 .hero p{max-width:34em;margin:16px 0 28px;color:#eadcf7}
-.btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:700;background:var(--orange);color:#fff;margin:0 10px 10px 0;transition:transform .2s,box-shadow .2s}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;font:700 1rem 'Mukta',sans-serif;background:var(--orange);color:#fff;border:0;cursor:pointer;margin:0 10px 10px 0;transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px #ea580c66}
 .btn.line{background:none;border:2px solid #ffffff66}
 .phone{width:min(300px,100%);margin:auto;border:10px solid #0e0419;border-radius:40px;background:var(--paper);color:var(--ink);padding:20px 14px;box-shadow:0 30px 70px #0008;animation:float 6s ease-in-out infinite}
@@ -64,107 +68,92 @@ summary{cursor:pointer;font-weight:700}
 details[open] p{animation:up .4s}
 .js .reveal{opacity:0;transform:translateY(30px);transition:.7s}
 .js .reveal.show{opacity:1;transform:none}
+.page{max-width:820px;padding-top:48px;padding-bottom:64px}
+.page h2{font-size:1.5rem;margin:32px 0 8px}
+.page p+p{margin-top:10px}
+.page ul,.page ol:not(.steps){padding-left:22px;margin-top:8px}
+.page ol.steps{margin-top:16px}
+.page a:not(.btn){text-decoration:underline;text-underline-offset:3px}
+form{background:#fff;padding:28px;border-radius:28px;border-top:8px solid var(--orange);box-shadow:0 18px 44px #4a1d6e18;margin-top:16px}
+label{display:block;font-weight:700;margin-bottom:16px}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:11px 14px;font:400 1rem 'Mukta',sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid #4a1d6e55;border-radius:12px}
+label.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--orange)}
+.fallback{margin-top:20px}
+.fallback textarea{min-height:200px}
 footer{background:var(--ink);color:#d9cce8;padding:52px 0 24px;border-top:5px solid var(--orange)}
 footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
 footer a{display:block}
-footer a:hover{color:var(--marigold)}
+footer a:hover,footer a[aria-current]{color:var(--marigold)}
 footer .copy{margin-top:28px;font-size:.9rem;text-align:center}
-.page{max-width:780px;padding:56px 0}
-.page h2{font-size:1.5rem;margin:28px 0 8px}
-@media(max-width:820px){
-.hero .wrap,.split,footer .cols{grid-template-columns:1fr}
+@media(max-width:980px){
 .toggle{display:block}
-nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 24px}
+nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 24px;box-shadow:0 18px 30px #1e0b3322;max-height:calc(100vh - 72px);overflow:auto}
 nav.open{display:flex}}
+@media(max-width:820px){.hero .wrap,.split,footer .cols{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-footer a{display:block}
 </style>
 </head>
 <body>
 <div class="bar"></div>
 <header><div class="wrap">
-  <a class="brand" href="index.html"><img src="logo.png" alt="" onerror="this.remove()">रोजगार माझा</a>
-  <button class="toggle" aria-label="मेनू" aria-expanded="false">☰</button>
-  <nav>
-    <a href="index.html" aria-current="page">मुख्य पान</a>
-    <a href="about.html">आमच्याबद्दल</a>
-    <a href="privacy-policy/index.html">गोपनीयता धोरण</a>
-    <a href="terms.html">अटी व शर्ती</a>
-    <a href="contact.html">संपर्क</a>
-  </nav>
+<a class="brand" href="index.html"><img src="logo.png" alt="" onerror="this.remove()">रोजगार माझा</a>
+<button type="button" class="toggle" aria-label="मेनू" aria-expanded="false">☰</button>
+<nav aria-label="मुख्य मेनू">
+<a href="index.html" aria-current="page">मुख्य पान</a>
+<a href="about.html">आमच्याबद्दल</a>
+<a href="privacy.html">गोपनीयता धोरण</a>
+<a href="terms.html">अटी व शर्ती</a>
+<a href="delete-account.html">खाते हटवा</a>
+<a href="contact.html">संपर्क</a>
+</nav>
 </div></header>
-
 <main>
 <div class="hero"><div class="wrap">
-  <div>
-    <h1>महाराष्ट्रात शोधा <span class="swap">गवंडी काम</span></h1>
-    <p>काम शोधणारे आणि काम देणारे यांना थेट जोडणारे अ‍ॅप. सध्या वापर पूर्णपणे मोफत. Play Store वर लवकरच.</p>
-    <a class="btn" href="#how">अ‍ॅप कसे चालते</a>
-    <a class="btn line" href="contact.html">आमच्याशी बोला</a>
-  </div>
-  <div class="phone" aria-label="अ‍ॅपमधील कामांचा नमुना">
-    <strong>आजची कामे (नमुना)</strong>
-    <div class="job"><strong>गवंडी पाहिजे</strong><small>कुशल काम, पुणे</small></div>
-    <div class="job"><strong>संगणक दुरुस्ती</strong><small>कुशल काम, नागपूर</small></div>
-    <div class="job"><strong>बांधकाम मजूर</strong><small>अकुशल काम, हिंगोली</small></div>
-  </div>
+<div><h1>महाराष्ट्रात शोधा <span class="swap">गवंडी काम</span></h1>
+<p>काम शोधणारे आणि काम देणारे यांना थेट जोडणारे अ‍ॅप. सध्या वापर पूर्णपणे मोफत. Play Store वर लवकरच.</p>
+<a class="btn" href="#how">अ‍ॅप कसे चालते</a><a class="btn line" href="contact.html">आमच्याशी बोला</a></div>
+<div class="phone" aria-label="अ‍ॅपमधील कामांचा नमुना"><strong>आजची कामे (नमुना)</strong><div class="job"><strong>गवंडी पाहिजे</strong><small>कुशल काम, पुणे</small></div><div class="job"><strong>संगणक दुरुस्ती</strong><small>कुशल काम, नागपूर</small></div><div class="job"><strong>बांधकाम मजूर</strong><small>अकुशल काम, हिंगोली</small></div></div>
 </div></div>
-
 <div class="strip" aria-hidden="true"><div class="track"><span>गवंडी</span><span>सुतार</span><span>प्लंबर</span><span>इलेक्ट्रिशियन</span><span>रंगकाम</span><span>संगणक तंत्रज्ञ</span><span>ऑफिस सहाय्यक</span><span>बांधकाम मजूर</span></div></div>
-
-<section class="block"><div class="wrap">
-  <h2>तुम्ही कोण आहात?</h2>
-  <div class="split">
-    <div class="side reveal"><h3>मला काम हवे आहे</h3><ul><li>उपलब्ध कामे पहा</li><li>योग्य कामासाठी अर्ज करा</li><li>अर्जाची स्थिती तपासा</li></ul></div>
-    <div class="side reveal"><h3>मला कामगार हवा आहे</h3><ul><li>कामाची नोंद करा</li><li>अर्ज पाहून कामगार निवडा</li><li>काम झाल्यावर रेटिंग द्या</li></ul></div>
-  </div>
-</div></section>
-
-<section class="block" id="how"><div class="wrap">
-  <h2>चार पायऱ्यांत काम</h2>
-  <ol class="steps">
-    <li class="reveal">मोबाईल नंबर आणि OTP ने नोंदणी करा.</li>
-    <li class="reveal">मालक किंवा कामगार अशी भूमिका निवडा.</li>
-    <li class="reveal">कामाची नोंद करा किंवा कामासाठी अर्ज करा.</li>
-    <li class="reveal">काम पूर्ण करा आणि रेटिंग द्या.</li>
-  </ol>
-</div></section>
-
-<section class="block"><div class="wrap">
-  <h2>नेहमीचे प्रश्न</h2>
-  <details><summary>अ‍ॅप वापरण्यासाठी पैसे लागतात का?</summary><p>सध्या नाही. पुढे सशुल्क सदस्यत्व आल्यास त्याची माहिती आधी दिली जाईल.</p></details>
-  <details><summary>माझे खाते हटवता येते का?</summary><p>होय. <a href="privacy-policy/index.html#delete-account"><u>खाते हटवण्याची विनंती इथे करा.</u></a></p></details>
+<section class="block"><div class="wrap"><h2>तुम्ही कोण आहात?</h2><div class="split">
+<div class="side reveal"><h3>मला काम हवे आहे</h3><ul><li>उपलब्ध कामे पहा</li><li>योग्य कामासाठी अर्ज करा</li><li>अर्जाची स्थिती तपासा</li></ul></div>
+<div class="side reveal"><h3>मला कामगार हवा आहे</h3><ul><li>कामाची नोंद करा</li><li>अर्ज पाहून कामगार निवडा</li><li>काम झाल्यावर रेटिंग द्या</li></ul></div>
+</div></div></section>
+<section class="block" id="how"><div class="wrap"><h2>चार पायऱ्यांत काम</h2><ol class="steps"><li class="reveal">मोबाईल नंबर आणि OTP ने नोंदणी करा.</li><li class="reveal">मालक किंवा कामगार अशी भूमिका निवडा.</li><li class="reveal">कामाची नोंद करा किंवा कामासाठी अर्ज करा.</li><li class="reveal">काम पूर्ण करा आणि रेटिंग द्या.</li></ol></div></section>
+<section class="block"><div class="wrap"><h2>नेहमीचे प्रश्न</h2>
+<details><summary>अ‍ॅप वापरण्यासाठी पैसे लागतात का?</summary><p>सध्या नाही. पुढे सशुल्क सदस्यत्व आल्यास त्याची माहिती आधी दिली जाईल.</p></details>
+<details><summary>माझे खाते हटवता येते का?</summary><p>होय. <a href="delete-account.html"><u>खाते हटवण्याची विनंती इथे करा.</u></a></p></details>
 </div></section>
 </main>
-
 <footer><div class="wrap">
-  <div class="cols">
-    <div><h3>Krishna Infotech</h3><p>Proprietor: Jagan Aban Wayandeshkar<br>Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513, Maharashtra<br>Udyam: UDYAM-MH-12-0051500</p></div>
-    <div><h3>पाने</h3>
-    <a href="index.html" aria-current="page">मुख्य पान</a>
-    <a href="about.html">आमच्याबद्दल</a>
-    <a href="privacy-policy/index.html">गोपनीयता धोरण</a>
-    <a href="terms.html">अटी व शर्ती</a>
-    <a href="contact.html">संपर्क</a>
-     <div><h3>संपर्क</h3><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a><a href="tel:7620273910">7620273910</a><a href="tel:7058987821">7058987821</a></div>
-  </div>
-  <p class="copy">© 2027 Krishna Infotech. सर्व हक्क राखीव.</p>
+<div class="cols">
+<div><h3>Krishna Infotech</h3><p>Proprietor: Jagan Aban Wayandeshkar<br>Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513, Maharashtra<br>Udyam: UDYAM-MH-12-0051500</p></div>
+<div><h3>पाने</h3>
+<a href="index.html" aria-current="page">मुख्य पान</a>
+<a href="about.html">आमच्याबद्दल</a>
+<a href="privacy.html">गोपनीयता धोरण</a>
+<a href="terms.html">अटी व शर्ती</a>
+<a href="delete-account.html">खाते हटवा</a>
+<a href="contact.html">संपर्क</a>
+</div>
+<div><h3>संपर्क</h3><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a><a href="tel:+917620273910">7620273910</a><a href="tel:+917058987821">7058987821</a></div>
+</div>
+<p class="copy">© 2027 Krishna Infotech. सर्व हक्क राखीव.</p>
 </div></footer>
 <script>
 document.documentElement.classList.add('js');
 const nav=document.querySelector('nav'),btn=document.querySelector('.toggle');
-btn?.addEventListener('click',()=>btn.setAttribute('aria-expanded',nav.classList.toggle('open')));
-const track=document.querySelector('.track');
-if(track) track.innerHTML+=track.innerHTML;
-const swap=document.querySelector('.swap');
-if(swap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const words=['गवंडी काम','संगणक दुरुस्ती','इलेक्ट्रिशियन','ऑफिस काम','प्लंबिंग'];let i=0;
-  setInterval(()=>{i=(i+1)%words.length;swap.textContent=words[i];swap.classList.remove('in');void swap.offsetWidth;swap.classList.add('in')},2200);
-}
+btn.addEventListener('click',()=>btn.setAttribute('aria-expanded',nav.classList.toggle('open')));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-addEventListener('scroll',()=>{const h=document.documentElement,m=h.scrollHeight-h.clientHeight;const b=document.querySelector('.bar');if(b)b.style.transform=`scaleX(${m?h.scrollTop/m:0})`});
-addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('nav').classList.remove('open');document.querySelector('.toggle').setAttribute('aria-expanded','false')}});
+addEventListener('scroll',()=>{const h=document.documentElement,m=h.scrollHeight-h.clientHeight;document.querySelector('.bar').style.transform=`scaleX(${m?h.scrollTop/m:0})`},{passive:true});
+const track=document.querySelector('.track');track.innerHTML+=track.innerHTML;
+const swap=document.querySelector('.swap');
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const words=['गवंडी काम','संगणक दुरुस्ती','इलेक्ट्रिशियन','ऑफिस काम','प्लंबिंग'];let i=0;
+setInterval(()=>{i=(i+1)%words.length;swap.textContent=words[i];swap.classList.remove('in');void swap.offsetWidth;swap.classList.add('in')},2200)}
 </script>
 </body>
 </html>
