@@ -18,11 +18,11 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--gold)}
 .wrap{width:min(1120px,100% - 40px);margin:auto}
 .bar{position:fixed;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--orange),var(--gold));transform:scaleX(0);transform-origin:left;z-index:20}
-header{position:sticky;top:0;z-index:10;background:#fffffff2}
-header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px}
-.brand{display:flex;gap:10px;align-items:center;font-size:1.4rem;font-weight:800;color:var(--plum)}
+header{position:sticky;top:0;z-index:10;background:#fffffff2;backdrop-filter:blur(10px)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:16px}
+.brand{display:flex;gap:10px;align-items:center;font-size:1.4rem;font-weight:800;color:var(--plum);white-space:nowrap}
 .brand img{height:40px}
-nav{display:flex;gap:22px;font-weight:600}
+nav{display:flex;gap:18px;font-weight:600;flex-wrap:wrap}
 nav a{border-bottom:3px solid transparent;transition:.2s}
 nav a:hover,nav a[aria-current]{border-color:var(--orange);color:var(--orange)}
 .toggle{display:none;background:none;border:0;font-size:1.5rem;color:var(--plum);cursor:pointer}
@@ -42,34 +42,16 @@ h2{color:var(--plum);font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:24px}
 .card h3{color:var(--plum);font-size:1.3rem;margin-bottom:8px}
 .card p,.card ul{color:var(--muted)}
 .card ul{padding-left:20px}
-blockquote{background:var(--ink);color:#fff;border-radius:28px;padding:44px 32px;font-size:1.25rem;text-align:center}
-blockquote footer{color:var(--gold);margin-top:14px;font-weight:700;font-size:1rem}
-.line{position:relative;padding-left:36px}
-.line::before{content:"";position:absolute;left:8px;top:0;width:4px;height:0;background:linear-gradient(var(--orange),var(--plum));transition:height 1.6s}
-.line.show::before{height:100%}
-.line div{position:relative;margin-bottom:26px}
-.line div::before{content:"";position:absolute;left:-36px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #ffb627aa}100%{box-shadow:0 0 0 14px #ffb62700}}
-.team{text-align:center}
-.face{position:relative;width:130px;height:130px;margin:0 auto 18px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:2rem;font-weight:800}
-.face::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px dashed var(--orange);animation:spin 14s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.face img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top}
-.role{color:var(--orange);font-weight:700}
-.strip{overflow:hidden;background:var(--gold);padding:14px 0;white-space:nowrap;font-weight:700;font-size:1.2rem}
-.track{display:inline-block;animation:slide 24s linear infinite}
-.track span{margin-right:52px}
-.strip:hover .track{animation-play-state:paused}
-@keyframes slide{to{transform:translateX(-50%)}}
 .end{background:var(--ink);color:#d9cce8;padding:48px 0 24px;border-top:5px solid var(--orange)}
-.end a{display:block}
-.end h3{color:#fff}
+.end a{display:block;margin-bottom:6px}
+.end a:hover{color:var(--gold)}
+.end h3{color:#fff;margin-bottom:10px}
 .copy{text-align:center;margin-top:28px;font-size:.9rem}
 .js .reveal{opacity:0;translate:0 36px;transition:opacity .7s,translate .7s,transform .2s,box-shadow .2s}
 .js .reveal.show{opacity:1;translate:0}
 @media(max-width:900px){
 .toggle{display:block}
-nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 24px}
+nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 24px;box-shadow:0 12px 24px #1e0b331c}
 nav.open{display:flex}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .layout{display:grid;grid-template-columns:270px 1fr;gap:30px;align-items:start;padding:56px 0}
@@ -88,13 +70,14 @@ aside a:hover,aside a.on{background:var(--plum);color:#fff;transform:translateX(
 <body>
 <div class="bar"></div>
 <header><div class="wrap">
-  <a class="brand" href="../index.html"><img src="../logo.png" alt="" onerror="this.remove()">रोजगार माझा</a>
+  <a class="brand" href="../index.html"><img src="../logo.png" alt="रोजगार माझा लोगो" onerror="this.remove()">रोजगार माझा</a>
   <button class="toggle" aria-label="मेनू" aria-expanded="false">☰</button>
   <nav>
     <a href="../index.html">मुख्य पान</a>
     <a href="../about.html">आमच्याबद्दल</a>
     <a href="index.html" aria-current="page">गोपनीयता धोरण</a>
     <a href="../terms.html">अटी व शर्ती</a>
+    <a href="../delete-account.html">खाते हटवा</a>
     <a href="../contact.html">संपर्क</a>
   </nav>
 </div></header>
@@ -104,13 +87,13 @@ aside a:hover,aside a.on{background:var(--plum);color:#fff;transform:translateX(
   <div class="wrap"><h1>गोपनीयता धोरण</h1><p>Privacy Policy, रोजगार माझा (Rojgar Majha). अद्ययावत: १ जानेवारी २०२७</p></div></div>
 <div class="wrap layout"><aside><a href="#intro">प्रस्तावना</a><a href="#data">आम्ही घेत असलेली माहिती</a><a href="#use">माहितीचा वापर</a><a href="#share">माहिती कोणाला दिली जाते</a><a href="#pay">पेमेंट</a><a href="#safe">सुरक्षा आणि साठवण</a><a href="#delete-account">खाते आणि डेटा हटवणे</a><a href="#rights">तुमचे अधिकार</a><a href="#age">वयोमर्यादा आणि बदल</a><a href="#contact">तक्रार निवारण संपर्क</a><button class="print" onclick="print()">प्रिंट / PDF</button></aside>
 <div class="docs">
-<article class="card reveal" id="intro"><h2>प्रस्तावना</h2><p>Krishna Infotech (Proprietor: Jagan Aban Wayandeshkar) हे “रोजगार माझा (Rojgar Majha)” अ‍ॅप आणि kamsetu.online वेबसाइट चालवते. तुमची माहिती कशी घेतली, वापरली आणि जपली जाते ते या धोरणात दिले आहे.</p></article>
-<article class="card reveal" id="data"><h2>आम्ही घेत असलेली माहिती</h2><ul><li>नाव आणि मोबाईल क्रमांक</li><li>OTP पडताळणीची नोंद</li><li>भूमिका (मालक किंवा कामगार)</li><li>कामाची नोंद, अर्ज आणि रेटिंग</li><li>सपोर्टला पाठवलेले संदेश</li></ul></article>
-<article class="card reveal" id="use"><h2>माहितीचा वापर</h2><ul><li>खाते तयार करणे व पडताळणी</li><li>मालक आणि कामगार यांना जोडणे</li><li>सूचना पाठवणे आणि मदत करणे</li><li>गैरवापर व फसवणूक रोखणे</li></ul></article>
+<article class="card reveal" id="intro"><h2>प्रस्तावना</h2><p>Krishna Infotech (Proprietor: Jagan Aban Wayandeshkar, UDYAM-MH-12-0051500) हे “रोजगार माझा (Rojgar Majha)” अ‍ॅप आणि kamsetu.online वेबसाइट चालवते. तुमची माहिती कशी घेतली, वापरली आणि जपली जाते ते या धोरणात दिले आहे.</p></article>
+<article class="card reveal" id="data"><h2>आम्ही घेत असलेली माहिती</h2><ul><li>नाव आणि मोबाईल क्रमांक</li><li>OTP पडताळणीची नोंद</li><li>भूमिका (मालक किंवा कामगार)</li><li>कामाची नोंद, अर्ज/बोली आणि रेटिंग</li><li>सपोर्टला पाठवलेले संदेश</li></ul></article>
+<article class="card reveal" id="use"><h2>माहितीचा वापर</h2><ul><li>खाते तयार करणे व पडताळणी</li><li>मालक आणि कामगार यांना थेट जोडणे</li><li>सूचना पाठवणे आणि मदत करणे</li><li>गैरवापर व फसवणूक रोखणे</li></ul></article>
 <article class="card reveal" id="share"><h2>माहिती कोणाला दिली जाते</h2><p>आम्ही तुमची वैयक्तिक माहिती विकत नाही. ती पुढील परिस्थितीत शेअर होऊ शकते:</p><ul><li>काम जुळवण्यासाठी संबंधित मालक किंवा कामगाराला</li><li>OTP, होस्टिंग यांसारख्या सेवा पुरवठादारांना, आवश्यक तेवढीच</li><li>कायद्याने आवश्यक असल्यास सरकारी प्राधिकरणांना</li></ul></article>
-<article class="card reveal" id="pay"><h2>पेमेंट</h2><p>अ‍ॅप सध्या मोफत आहे आणि आम्ही कोणतीही पेमेंट माहिती घेत नाही. सशुल्क सदस्यत्व सुरू करण्यापूर्वी हे धोरण अद्ययावत केले जाईल.</p></article>
+<article class="card reveal" id="pay"><h2>पेमेंट</h2><p>अ‍ॅपमधील थेट संपर्क सध्या मोफत आहे आणि आम्ही कोणतीही नवीन पेमेंट गेटवे माहिती घेत नाही. जुने पैसे-रेकॉर्ड केवळ लेखापरीक्षण/वाचण्यासाठी राखीव असू शकतात. भविष्यात सशुल्क सुविधा सुरू करण्यापूर्वी हे धोरण अद्ययावत केले जाईल.</p></article>
 <article class="card reveal" id="safe"><h2>सुरक्षा आणि साठवण</h2><p>माहिती सुरक्षित ठेवण्यासाठी आम्ही वाजवी उपाय करतो, पण कोणतीही इंटरनेट सेवा पूर्णपणे जोखीममुक्त नसते. खाते चालू असेपर्यंत माहिती ठेवली जाते. OTP कोणालाही सांगू नका.</p></article>
-<article class="card reveal" id="delete-account"><h2>खाते आणि डेटा हटवणे</h2><p>रोजगार माझा खाते हटवण्यासाठी <a href="mailto:support.krishnainfotech@gmail.com?subject=Rojgar%20Majha%20account%20delete"><u>support.krishnainfotech@gmail.com</u></a> वर “खाते हटवा” असा ईमेल नोंदणीकृत मोबाईल क्रमांकासह पाठवा.</p><ul><li>पडताळणीनंतर ३० दिवसांत खाते, प्रोफाइल, कामाच्या नोंदी व अर्ज हटवले जातील.</li><li>कायद्याने ठेवणे आवश्यक असलेल्या नोंदी त्या मुदतीपर्यंतच ठेवल्या जातील.</li></ul></article>
+<article class="card reveal" id="delete-account"><h2>खाते आणि डेटा हटवणे</h2><p>रोजगार माझा खाते हटवण्यासाठी <a href="../delete-account.html"><u>खाते हटवा पानावरून</u></a> विनंती पाठवा किंवा <a href="mailto:support.krishnainfotech@gmail.com?subject=Rojgar%20Majha%20account%20delete"><u>support.krishnainfotech@gmail.com</u></a> वर “खाते हटवा” असा ईमेल नोंदणीकृत मोबाईल क्रमांकासह पाठवा.</p><ul><li>पडताळणीनंतर नाव, नंबर, फोटो व लॉगिन रेकॉर्ड हटवले जातात (सर्वसाधारणपणे ७ ते १५ कामकाजाच्या दिवसांत किंवा नियमांनुसार).</li><li>कायद्याने ठेवणे आवश्यक असलेल्या नोंदी त्या मुदतीपर्यंतच ठेवल्या जातील.</li></ul></article>
 <article class="card reveal" id="rights"><h2>तुमचे अधिकार</h2><p>तुम्ही तुमची माहिती पाहण्याची, दुरुस्त करण्याची, हटवण्याची किंवा संमती मागे घेण्याची विनंती करू शकता.</p></article>
 <article class="card reveal" id="age"><h2>वयोमर्यादा आणि बदल</h2><p>हे अ‍ॅप १८ वर्षांवरील व्यक्तींसाठी आहे. धोरण बदलल्यास नवीन आवृत्ती या पानावर तारखेसह दिली जाईल.</p></article>
 <article class="card reveal" id="contact"><h2>तक्रार निवारण संपर्क</h2><p>Jagan Aban Wayandeshkar, Krishna Infotech<br>Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513, Maharashtra<br>ईमेल: support.krishnainfotech@gmail.com<br>फोन: 7620273910, 7058987821</p></article>
@@ -124,6 +107,7 @@ aside a:hover,aside a.on{background:var(--plum);color:#fff;transform:translateX(
     <a href="../about.html">आमच्याबद्दल</a>
     <a href="index.html" aria-current="page">गोपनीयता धोरण</a>
     <a href="../terms.html">अटी व शर्ती</a>
+    <a href="../delete-account.html">खाते हटवा</a>
     <a href="../contact.html">संपर्क</a></div>
     <div><h3>संपर्क</h3><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a><a href="tel:7620273910">7620273910</a><a href="tel:7058987821">7058987821</a></div>
   </div>
@@ -132,14 +116,14 @@ aside a:hover,aside a.on{background:var(--plum);color:#fff;transform:translateX(
 <script>
 document.documentElement.classList.add('js');
 const nav=document.querySelector('nav'),btn=document.querySelector('.toggle');
-btn.onclick=()=>btn.setAttribute('aria-expanded',nav.classList.toggle('open'));
+btn?.addEventListener('click',()=>btn.setAttribute('aria-expanded',nav.classList.toggle('open')));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;document.querySelector('.bar').style.transform=`scaleX(${m>0?scrollY/m:0})`});
 const links=document.querySelectorAll('aside a');
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.hash==='#'+e.target.id))}),{rootMargin:'-20% 0px -70% 0px'});
 document.querySelectorAll('.docs article').forEach(s=>spy.observe(s));
-addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('nav').classList.remove('open');document.querySelector('.toggle').setAttribute('aria-expanded','false')}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){nav?.classList.remove('open');btn?.setAttribute('aria-expanded','false')}});
 </script>
 </body>
 </html>
