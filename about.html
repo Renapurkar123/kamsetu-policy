@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="logo.png">
+<meta name="theme-color" content="#4a1d6e">
 <title>आमच्याबद्दल | रोजगार माझा (Rojgar Majha) | Krishna Infotech</title>
 <meta name="description" content="Krishna Infotech, Hingoli चे रोजगार माझा अ‍ॅप: पार्श्वभूमी, उद्देश आणि टीम.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
@@ -54,11 +56,8 @@ blockquote footer{color:var(--gold);margin-top:14px;font-weight:700;font-size:1r
 @keyframes spin{to{transform:rotate(360deg)}}
 .face img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top}
 .role{color:var(--orange);font-weight:700}
-.strip{overflow:hidden;background:var(--gold);padding:14px 0;white-space:nowrap;font-weight:700;font-size:1.2rem}
-.track{display:inline-block;animation:slide 24s linear infinite}
-.track span{margin-right:52px}
-.strip:hover .track{animation-play-state:paused}
-@keyframes slide{to{transform:translateX(-50%)}}
+.strip{background:var(--gold);padding:14px 20px;font-weight:700;font-size:1.2rem}
+.track{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 48px}
 .end{background:var(--ink);color:#d9cce8;padding:48px 0 24px;border-top:5px solid var(--orange)}
 .end a{display:block}
 .end h3{color:#fff}
@@ -80,7 +79,7 @@ nav.open{display:flex}}
   <nav>
     <a href="index.html">मुख्य पान</a>
     <a href="about.html" aria-current="page">आमच्याबद्दल</a>
-    <a href="privacy.html">गोपनीयता धोरण</a>
+    <a href="privacy-policy/index.html">गोपनीयता धोरण</a>
     <a href="terms.html">अटी व शर्ती</a>
     <a href="contact.html">संपर्क</a>
   </nav>
@@ -136,14 +135,14 @@ nav.open{display:flex}}
 
 <div class="end"><div class="wrap">
   <div class="grid">
-    <div><h3>Krishna Infotech</h3><p>Proprietor: Jagan Aban Wayandeshkar<br>Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513, Maharashtra</p></div>
+    <div><h3>Krishna Infotech</h3><p>Proprietor: Jagan Aban Wayandeshkar<br>Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513, Maharashtra<br>Udyam: UDYAM-MH-12-0051500</p></div>
     <div><h3>पाने</h3>
     <a href="index.html">मुख्य पान</a>
     <a href="about.html" aria-current="page">आमच्याबद्दल</a>
-    <a href="privacy.html">गोपनीयता धोरण</a>
+    <a href="privacy-policy/index.html">गोपनीयता धोरण</a>
     <a href="terms.html">अटी व शर्ती</a>
     <a href="contact.html">संपर्क</a>
-    <a href="privacy.html#delete">खाते हटवा</a></div>
+    <a href="privacy-policy/index.html#delete-account">खाते हटवा</a></div>
     <div><h3>संपर्क</h3><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a><a href="tel:7620273910">7620273910</a><a href="tel:7058987821">7058987821</a></div>
   </div>
   <p class="copy">© 2027 Krishna Infotech (रोजगार माझा, kamsetu.online). सर्व हक्क राखीव.</p>
@@ -152,7 +151,6 @@ nav.open{display:flex}}
 document.documentElement.classList.add('js');
 const nav=document.querySelector('nav'),btn=document.querySelector('.toggle');
 btn.onclick=()=>btn.setAttribute('aria-expanded',nav.classList.toggle('open'));
-const t=document.querySelector('.track');t.innerHTML+=t.innerHTML+t.innerHTML+t.innerHTML;
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;document.querySelector('.bar').style.transform=`scaleX(${m>0?scrollY/m:0})`});
@@ -160,6 +158,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelecto
   c.onmousemove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(900px) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg)`};
   c.onmouseleave=()=>c.style.transform='';
 });
+addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('nav').classList.remove('open');document.querySelector('.toggle').setAttribute('aria-expanded','false')}});
 </script>
 </body>
 </html>
