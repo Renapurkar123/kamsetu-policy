@@ -92,6 +92,48 @@ nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-
 nav.open{display:flex}}
 @media(max-width:820px){.hero .wrap,.split,footer .cols{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* about page */
+.top{position:relative;overflow:hidden;padding:84px 0;text-align:center}
+.top .wrap{position:relative;z-index:1}
+.top h1{animation:up .8s both}
+.top p{animation:up .8s .25s both;font-size:1.2rem}
+.dot{position:absolute;bottom:-20px;width:var(--s);height:var(--s);left:var(--x);border-radius:50%;background:var(--marigold);box-shadow:0 0 14px 4px #ffb62788;opacity:0;animation:rise var(--t) var(--d) linear infinite}
+@keyframes rise{15%{opacity:.8}to{transform:translate(30px,-320px);opacity:0}}
+.center{text-align:center}
+.lead{max-width:44em;margin:0 auto;text-align:center;font-size:1.15rem}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.team>div{display:flex}
+.member{flex:1;text-align:center;background:#fff;padding:32px 22px;border-radius:28px;border-top:8px solid var(--orange);box-shadow:0 18px 44px #4a1d6e18;transition:transform .35s,box-shadow .35s,border-color .35s}
+.member:hover{transform:translateY(-10px);border-color:var(--plum);box-shadow:0 26px 54px #4a1d6e40,0 8px 30px #ea580c40}
+.face{position:relative;width:170px;height:170px;margin:0 auto 18px}
+.face::before{content:"";position:absolute;inset:0;border:3px dashed var(--orange);border-radius:50%;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.face span,.face img{position:absolute;top:10px;left:10px;width:150px;height:150px;border-radius:50%}
+.face span{display:grid;place-items:center;background:linear-gradient(135deg,var(--plum),var(--orange));color:#fff;font:800 3rem 'Baloo 2',sans-serif}
+.face img{object-fit:cover;object-position:top}
+.member h3{font-size:1.3rem;color:var(--plum)}
+.member .en{display:block;color:var(--muted);font-size:.95rem}
+.role{display:inline-block;margin:12px 0;padding:4px 14px;border-radius:999px;background:#ffb62733;border:1px solid var(--marigold);font-weight:700;font-size:.95rem}
+.soft{background:#f3ebfc}
+.line{position:relative;max-width:760px;margin:auto;list-style:none;padding-left:52px}
+.line::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:5px;border-radius:5px;background:linear-gradient(var(--marigold),var(--orange),var(--plum));box-shadow:0 0 16px #ea580c88;transform-origin:top}
+.js .line::before{transform:scaleY(0);transition:transform 2s ease}
+.js .line.show::before{transform:none}
+.line li{position:relative;background:#fff;border-radius:18px;padding:18px 22px;margin-bottom:24px;box-shadow:0 12px 30px #4a1d6e18}
+.line li::before{content:"";position:absolute;left:-46px;top:26px;width:18px;height:18px;border-radius:50%;background:var(--gold);border:3px solid #fff;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ffb627cc}100%{box-shadow:0 0 0 16px #ffb62700}}
+.line h3{color:var(--plum)}
+.side{transition:transform .35s,box-shadow .35s}
+.side:hover{box-shadow:0 26px 54px #4a1d6e30}
+.js .side.reveal.show:hover{transform:translateY(-8px)}
+.icon{display:inline-block;font-size:2.4rem;transition:transform .35s}
+.side:hover .icon{transform:scale(1.2) rotate(-8deg)}
+blockquote{position:relative;overflow:hidden;background:var(--ink);color:#fff;border-left:8px solid var(--gold);border-radius:28px;padding:44px 32px;text-align:center;font:600 clamp(1.3rem,3vw,2rem)/1.5 'Baloo 2','Mukta',sans-serif}
+blockquote::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-40%;background:linear-gradient(100deg,transparent,#ffb62726,transparent);animation:shine 6s ease-in-out infinite}
+@keyframes shine{60%,100%{left:110%}}
+blockquote cite{display:block;margin-top:14px;color:var(--gold);font:600 1rem 'Mukta',sans-serif}
+@media(max-width:820px){.team{grid-template-columns:1fr;max-width:420px;margin:auto}}
+@media(prefers-reduced-motion:reduce){.dot,blockquote::after{display:none}.js .line::before{transform:none}.member:hover,.js .side.reveal.show:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -109,13 +151,48 @@ nav.open{display:flex}}
 </nav>
 </div></header>
 <main>
-<div class="top"><div class="wrap"><h1>आमच्याबद्दल</h1><p>हिंगोलीतून, महाराष्ट्रातील कामगार आणि काम देणाऱ्यांसाठी.</p></div></div>
-<div class="wrap page">
-<section><h2>आम्ही कोण</h2><p>रोजगार माझा (Rojgar Majha) हे Krishna Infotech, हिंगोली यांचे अ‍ॅप आहे. महाराष्ट्रातील कामगार आणि काम देणारे यांना एकमेकांपर्यंत थेट पोहोचता यावे, हा त्याचा उद्देश आहे.</p></section>
-<div class="split" style="margin-top:28px"><div class="side reveal"><h3>कामगारांसाठी</h3><p>कुशल आणि अकुशल कामगारांना जवळची कामे शोधता यावीत, अर्ज करता यावा आणि चांगल्या कामातून रेटिंगद्वारे ओळख निर्माण करता यावी.</p></div><div class="side reveal"><h3>काम देणाऱ्यांसाठी</h3><p>घरमालक, दुकानदार, ठेकेदार आणि कार्यालयांना कामाची नोंद करून योग्य कामगार निवडता यावा.</p></div></div><section><h2>आमची तत्त्वे</h2><ul><li>थेट संपर्क: मजुरी आणि कामाच्या अटी दोन्ही बाजू स्वतः ठरवतात.</li><li>सोपी मराठी भाषा.</li><li>सध्या वापर मोफत; अ‍ॅपमध्ये कोणतेही पेमेंट घेतले जात नाही.</li></ul></section>
-<section><h2>व्यवसाय तपशील</h2><p>व्यवसाय: Krishna Infotech<br>Proprietor: Jagan Aban Wayandeshkar<br>Udyam नोंदणी: UDYAM-MH-12-0051500<br>पत्ता: Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513, Maharashtra</p><p><a href="contact.html">आमच्याशी संपर्क साधा</a></p></section>
+<div class="top"><span class="dot" aria-hidden="true" style="--x:5%;--s:7px;--t:7s;--d:0s"></span><span class="dot" aria-hidden="true" style="--x:14%;--s:5px;--t:9s;--d:2s"></span><span class="dot" aria-hidden="true" style="--x:23%;--s:9px;--t:8s;--d:4s"></span><span class="dot" aria-hidden="true" style="--x:32%;--s:5px;--t:10s;--d:1s"></span><span class="dot" aria-hidden="true" style="--x:41%;--s:7px;--t:7s;--d:3s"></span><span class="dot" aria-hidden="true" style="--x:50%;--s:4px;--t:9s;--d:5s"></span><span class="dot" aria-hidden="true" style="--x:59%;--s:8px;--t:8s;--d:0.5s"></span><span class="dot" aria-hidden="true" style="--x:68%;--s:5px;--t:11s;--d:2.5s"></span><span class="dot" aria-hidden="true" style="--x:77%;--s:9px;--t:9s;--d:4.5s"></span><span class="dot" aria-hidden="true" style="--x:86%;--s:6px;--t:7s;--d:1.5s"></span><span class="dot" aria-hidden="true" style="--x:94%;--s:5px;--t:10s;--d:3.5s"></span><div class="wrap"><h1>आमच्याबद्दल</h1><p>हिंगोलीतून, महाराष्ट्रातील कामगार आणि काम देणाऱ्यांसाठी.</p></div></div>
 
-</div>
+<section class="block"><div class="wrap">
+<h2 class="center">आम्ही कोण</h2>
+<p class="lead reveal">रोजगार माझा (Rojgar Majha) हे Krishna Infotech, हिंगोली यांचे अ‍ॅप आहे. महाराष्ट्रातील कामगार आणि काम देणारे यांना एकमेकांपर्यंत थेट पोहोचता यावे, हा त्याचा उद्देश आहे.</p>
+<div class="split" style="margin-top:36px">
+<div class="side reveal"><span class="icon" aria-hidden="true">👷</span><h3>कामगारांसाठी</h3><p>कुशल आणि अकुशल कामगारांना जवळची कामे शोधता यावीत, अर्ज करता यावा आणि चांगल्या कामातून रेटिंगद्वारे ओळख निर्माण करता यावी.</p></div>
+<div class="side reveal" style="transition-delay:.15s"><span class="icon" aria-hidden="true">🤝</span><h3>काम देणाऱ्यांसाठी</h3><p>घरमालक, दुकानदार, ठेकेदार आणि कार्यालयांना कामाची नोंद करून योग्य कामगार निवडता यावा.</p></div>
+</div></div></section>
+
+<section class="block soft"><div class="wrap">
+<h2 class="center">आमची टीम (Our Team)</h2>
+<div class="team">
+<div class="reveal" style="transition-delay:0.0s"><article class="member">
+<div class="face"><span aria-hidden="true">ज</span><img src="team-jagan.jpg" alt="जगन अबन वायंदेशकर" onerror="this.remove()"></div>
+<h3>जगन अबन वायंदेशकर</h3><span class="en">Jagan Aban Wayandeshkar</span><span class="role">संस्थापक व संचालक (Founder &amp; Proprietor)</span><p>Krishna Infotech, Hingoli चे संस्थापक. रोजगार माझा उपक्रमाचे नेतृत्व करतात.</p>
+</article></div>
+<div class="reveal" style="transition-delay:0.2s"><article class="member">
+<div class="face"><span aria-hidden="true">वे</span><img src="team-vedant.jpg" alt="वेदांत  वायंदेशकर" onerror="this.remove()"></div>
+<h3>वेदांत वयंदेशकर</h3><span class="en">Vedant Jagan Wayandeshkar</span><span class="role">सह-संस्थापक / तंत्रज्ञान व ऑपरेशन्स</span><p>अ‍ॅपचे तंत्रज्ञान, दैनंदिन कामकाज आणि तांत्रिक मदत सांभाळतात.</p>
+</article></div>
+<div class="reveal" style="transition-delay:0.4s"><article class="member">
+<div class="face"><span aria-hidden="true">द</span><img src="team-datta.jpg" alt="दत्ता मापारी" onerror="this.remove()"></div>
+<h3>दत्ता मापारी </h3><span class="en">Datta मापारी</span><span class="role">समन्वयक व फील्ड सपोर्ट</span><p>कामगार आणि काम देणाऱ्यांशी समन्वय साधून त्यांना प्रत्यक्ष मदत करतात.</p>
+</article></div>
+</div></div></section>
+
+<section class="block"><div class="wrap">
+<h2 class="center">आमचा प्रवास</h2>
+<ol class="line">
+<li class="reveal"><h3>आमचा उद्देश</h3><p>कामगार आणि काम देणारे यांना एकमेकांपर्यंत थेट पोहोचता यावे.</p></li>
+<li class="reveal"><h3>थेट संपर्क</h3><p>मजुरी आणि कामाच्या अटी दोन्ही बाजू स्वतः ठरवतात.</p></li>
+<li class="reveal"><h3>सोपी मराठी भाषा</h3><p>प्रत्येकाला सहज समजेल आणि वापरता येईल असे अ‍ॅप.</p></li>
+<li class="reveal"><h3>सध्या वापर मोफत</h3><p>अ‍ॅपमध्ये कोणतेही पेमेंट घेतले जात नाही.</p></li>
+<li class="reveal"><h3>पुढचा टप्पा</h3><p>रोजगार माझा लवकरच Play Store वर.</p></li>
+</ol></div></section>
+
+<div class="wrap"><blockquote class="reveal">“प्रत्येक हाताला काम आणि प्रत्येक कामाला योग्य हात.”<cite>आमचे ध्येय</cite></blockquote></div>
+
+<section class="block"><div class="wrap page">
+<h2>व्यवसाय तपशील</h2><p>व्यवसाय: Krishna Infotech<br>Proprietor: Jagan Aban Wayandeshkar<br>Udyam नोंदणी: UDYAM-MH-12-0051500<br>पत्ता: Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513, Maharashtra</p><p><a href="contact.html">आमच्याशी संपर्क साधा</a></p>
+</div></section>
 </main>
 <footer><div class="wrap">
 <div class="cols">
@@ -137,8 +214,8 @@ document.documentElement.classList.add('js');
 const nav=document.querySelector('nav'),btn=document.querySelector('.toggle');
 btn.addEventListener('click',()=>btn.setAttribute('aria-expanded',nav.classList.toggle('open')));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');if(e.target.matches('.side'))setTimeout(()=>e.target.style.transitionDelay='0s',900);io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.reveal,.line').forEach(el=>io.observe(el));
 addEventListener('scroll',()=>{const h=document.documentElement,m=h.scrollHeight-h.clientHeight;document.querySelector('.bar').style.transform=`scaleX(${m?h.scrollTop/m:0})`},{passive:true});
 </script>
 </body>
