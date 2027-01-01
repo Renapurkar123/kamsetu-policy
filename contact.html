@@ -3,177 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>संपर्क | रोजगार माझा</title>
+<meta name="description" content="Krishna Infotech, हिंगोली यांच्याशी संपर्क साधा.">
+<link rel="canonical" href="https://kamsetu.online/contact.html">
 <link rel="icon" href="logo.png">
 <meta name="theme-color" content="#4a1d6e">
-<title>संपर्क व तक्रार निवारण | रोजगार माझा (Rojgar Majha) | Krishna Infotech</title>
-<meta name="description" content="Krishna Infotech, Hingoli चे रोजगार माझा अ‍ॅप: संपर्क, WhatsApp सपोर्ट आणि तक्रार निवारण.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1e0b33;--plum:#4a1d6e;--orange:#ea580c;--gold:#ffb627;--muted:#5d5170}
+:root{--ink:#1e0b33;--plum:#4a1d6e;--orange:#ea580c;--marigold:#ffb627;--gold:#ffb627;--paper:#fbf8ff;--muted:#5d5170}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Mukta',sans-serif;background:#fbf8ff;color:var(--ink);line-height:1.7;overflow-x:hidden}
-h1,h2,h3,.brand{font-family:'Baloo 2','Mukta',sans-serif;line-height:1.35}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:3px solid var(--gold)}
-.wrap{width:min(1120px,100% - 40px);margin:auto}
-.bar{position:fixed;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--orange),var(--gold));transform:scaleX(0);transform-origin:left;z-index:20}
-header{position:sticky;top:0;z-index:10;background:#fffffff2}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Mukta',sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:1.06rem;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+h1,h2,h3,.brand{font-family:'Baloo 2','Mukta',sans-serif;line-height:1.3}
+a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+.wrap{width:min(1140px,100% - 40px);margin:auto}
+.bar{position:fixed;top:0;left:0;height:4px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--orange),var(--marigold));z-index:20}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(12px)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px}
-.brand{display:flex;gap:10px;align-items:center;font-size:1.4rem;font-weight:800;color:var(--plum)}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:800;color:var(--plum);white-space:nowrap}
 .brand img{height:40px}
-nav{display:flex;gap:22px;font-weight:600}
-nav a{border-bottom:3px solid transparent;transition:.2s}
-nav a:hover,nav a[aria-current]{border-color:var(--orange);color:var(--orange)}
-.toggle{display:none;background:none;border:0;font-size:1.5rem;color:var(--plum);cursor:pointer}
-.hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:90px 0;background:linear-gradient(125deg,#1a0730,#43146a,#8a2f0d,#1a0730);background-size:300% 300%;animation:sky 15s ease infinite}
+nav{display:flex;gap:20px;font-weight:600}
+nav a{border-bottom:3px solid transparent;transition:border-color .2s}
+nav a:hover,nav a[aria-current]{border-color:var(--orange)}
+.toggle{display:none;font-size:1.5rem;background:none;border:0;color:var(--plum);cursor:pointer}
+.hero,.top{background:linear-gradient(125deg,#1a0730,#43146a,#8a2f0d,#1a0730);background-size:300% 300%;animation:sky 16s ease infinite;color:#fff;padding:72px 0}
+.top{padding:46px 0}.top p{color:#eadcf7}
 @keyframes sky{50%{background-position:100% 50%}}
-.hero .wrap{position:relative}
-.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);animation:up .8s both}
-.hero p{max-width:640px;margin:12px auto;color:#eadcf7;animation:up .8s .25s both}
-@keyframes up{from{opacity:0;transform:translateY(30px)}}
-.dot{position:absolute;bottom:-20px;width:12px;height:12px;border-radius:50%;background:var(--gold);opacity:.6;animation:rise 9s linear infinite}
-@keyframes rise{to{transform:translateY(-440px);opacity:0}}
-section.block{padding:64px 0}
-h2{color:var(--plum);font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:24px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}
-.card{background:#fff;border-radius:22px;padding:28px;border-top:6px solid var(--orange);box-shadow:0 14px 36px #4a1d6e18;transition:transform .2s,box-shadow .2s}
-.card:hover{box-shadow:0 24px 50px #4a1d6e33}
-.card h3{color:var(--plum);font-size:1.3rem;margin-bottom:8px}
-.card p,.card ul{color:var(--muted)}
-.card ul{padding-left:20px}
-blockquote{background:var(--ink);color:#fff;border-radius:28px;padding:44px 32px;font-size:1.25rem;text-align:center}
-blockquote footer{color:var(--gold);margin-top:14px;font-weight:700;font-size:1rem}
-.line{position:relative;padding-left:36px}
-.line::before{content:"";position:absolute;left:8px;top:0;width:4px;height:0;background:linear-gradient(var(--orange),var(--plum));transition:height 1.6s}
-.line.show::before{height:100%}
-.line div{position:relative;margin-bottom:26px}
-.line div::before{content:"";position:absolute;left:-36px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 #ffb627aa}100%{box-shadow:0 0 0 14px #ffb62700}}
-.team{text-align:center}
-.face{position:relative;width:130px;height:130px;margin:0 auto 18px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:2rem;font-weight:800}
-.face::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px dashed var(--orange);animation:spin 14s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.face img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top}
-.role{color:var(--orange);font-weight:700}
-.strip{overflow:hidden;background:var(--gold);padding:14px 0;white-space:nowrap;font-weight:700;font-size:1.2rem}
-.track{display:inline-block;animation:slide 24s linear infinite}
-.track span{margin-right:52px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800}
+.top h1{font-size:clamp(2rem,5vw,3rem)}
+.swap{display:block;color:var(--marigold);min-height:1.3em}
+.swap.in{animation:up .5s ease}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.hero p{max-width:34em;margin:16px 0 28px;color:#eadcf7}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;font:700 1rem 'Mukta',sans-serif;background:var(--orange);color:#fff;border:0;cursor:pointer;margin:0 10px 10px 0;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 28px #ea580c66}
+.btn.line{background:none;border:2px solid #ffffff66}
+.phone{width:min(300px,100%);margin:auto;border:10px solid #0e0419;border-radius:40px;background:var(--paper);color:var(--ink);padding:20px 14px;box-shadow:0 30px 70px #0008;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.job{background:#fff;border-left:6px solid var(--orange);border-radius:12px;padding:12px;margin-top:12px;box-shadow:0 6px 16px #1e0b3318;animation:in .7s both}
+.job:nth-of-type(2){animation-delay:.6s;border-color:var(--plum)}
+.job:nth-of-type(3){animation-delay:1.2s;border-color:var(--marigold)}
+@keyframes in{from{opacity:0;transform:translateX(60px)}}
+.job small{display:block;color:var(--muted)}
+.strip{background:var(--marigold);overflow:hidden;white-space:nowrap;padding:12px 0;font-weight:700;font-size:1.2rem}
+.track{display:inline-block;animation:slide 28s linear infinite}
+.track span{margin:0 26px}
 .strip:hover .track{animation-play-state:paused}
 @keyframes slide{to{transform:translateX(-50%)}}
-.end{background:var(--ink);color:#d9cce8;padding:48px 0 24px;border-top:5px solid var(--orange)}
-.end a{display:block}
-.end h3{color:#fff}
-.copy{text-align:center;margin-top:28px;font-size:.9rem}
-.js .reveal{opacity:0;translate:0 36px;transition:opacity .7s,translate .7s,transform .2s,box-shadow .2s}
-.js .reveal.show{opacity:1;translate:0}
-@media(max-width:900px){
+section.block{padding:76px 0}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--plum);margin-bottom:28px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.side{padding:32px;border-radius:28px;background:#fff;border-top:8px solid var(--orange);box-shadow:0 18px 44px #4a1d6e18}
+.side+.side{border-color:var(--plum)}
+.side h3{font-size:1.5rem}
+.side ul{padding-left:20px;margin-top:10px;color:var(--muted)}
+.steps{list-style:none;counter-reset:s;border-left:4px solid var(--marigold);margin-left:20px}
+.steps li{counter-increment:s;position:relative;padding:0 0 28px 40px}
+.steps li::before{content:counter(s);position:absolute;left:-22px;width:40px;height:40px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-weight:800}
+details{border-bottom:1px solid #4a1d6e33;padding:16px 0}
+summary{cursor:pointer;font-weight:700}
+details[open] p{animation:up .4s}
+.js .reveal{opacity:0;transform:translateY(30px);transition:.7s}
+.js .reveal.show{opacity:1;transform:none}
+.page{max-width:820px;padding-top:48px;padding-bottom:64px}
+.page h2{font-size:1.5rem;margin:32px 0 8px}
+.page p+p{margin-top:10px}
+.page ul,.page ol:not(.steps){padding-left:22px;margin-top:8px}
+.page ol.steps{margin-top:16px}
+.page a:not(.btn){text-decoration:underline;text-underline-offset:3px}
+form{background:#fff;padding:28px;border-radius:28px;border-top:8px solid var(--orange);box-shadow:0 18px 44px #4a1d6e18;margin-top:16px}
+label{display:block;font-weight:700;margin-bottom:16px}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:11px 14px;font:400 1rem 'Mukta',sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid #4a1d6e55;border-radius:12px}
+label.check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.check input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--orange)}
+.fallback{margin-top:20px}
+.fallback textarea{min-height:200px}
+footer{background:var(--ink);color:#d9cce8;padding:52px 0 24px;border-top:5px solid var(--orange)}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer a{display:block}
+footer a:hover,footer a[aria-current]{color:var(--marigold)}
+footer .copy{margin-top:28px;font-size:.9rem;text-align:center}
+@media(max-width:980px){
 .toggle{display:block}
-nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 24px}
+nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 24px;box-shadow:0 18px 30px #1e0b3322;max-height:calc(100vh - 72px);overflow:auto}
 nav.open{display:flex}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.kv{padding:10px 0;border-bottom:1px solid #4a1d6e22;overflow-wrap:anywhere}
-.kv b{display:block;color:var(--plum)}
-.btn{display:inline-block;border:0;border-radius:999px;padding:11px 22px;margin:12px 8px 0 0;background:var(--orange);color:#fff;font:700 1rem Mukta,sans-serif;cursor:pointer;transition:transform .2s}
-.btn:hover{transform:translateY(-3px)}
-.wa{background:#0f7a63}
-form{display:grid;gap:12px}
-input,select,textarea{width:100%;padding:12px 14px;border:2px solid #4a1d6e22;border-radius:12px;font:inherit;background:#fbf8ff}
-input:focus,textarea:focus{border-color:var(--orange)}
-.fab{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 10px 28px #0005;margin:0;animation:bob 3s ease-in-out infinite}
-@keyframes bob{50%{translate:0 -8px}}
-.chat{position:fixed;right:16px;bottom:76px;z-index:31;width:min(360px,100% - 32px);background:#fff;border:2px solid var(--orange);border-radius:18px;padding:14px;box-shadow:0 20px 50px #0004}
-.chat[hidden]{display:none}
-.log{max-height:230px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-.log p{padding:8px 12px;border-radius:12px;background:#efe6fa;animation:up .3s}
-.log .me{align-self:flex-end;background:var(--orange);color:#fff}
-.chip{border:1px solid var(--plum);background:#fff;border-radius:999px;padding:4px 10px;margin:0 4px 8px 0;cursor:pointer;font:inherit}
-.fall{position:fixed;top:-30px;z-index:25;pointer-events:none;animation:fall 6s linear forwards}
-@keyframes fall{to{transform:translate(60px,110vh) rotate(500deg)}}
-.end{padding-bottom:90px}
+@media(max-width:820px){.hero .wrap,.split,footer .cols{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <div class="bar"></div>
 <header><div class="wrap">
-  <a class="brand" href="index.html"><img src="logo.png" alt="" onerror="this.remove()">रोजगार माझा</a>
-  <button class="toggle" aria-label="मेनू" aria-expanded="false">☰</button>
-  <nav>
-    <a href="index.html">मुख्य पान</a>
-    <a href="about.html">आमच्याबद्दल</a>
-    <a href="privacy-policy/index.html">गोपनीयता धोरण</a>
-    <a href="terms.html">अटी व शर्ती</a>
-    <a href="contact.html" aria-current="page">संपर्क</a>
-  </nav>
+<a class="brand" href="index.html"><img src="logo.png" alt="" onerror="this.remove()">रोजगार माझा</a>
+<button type="button" class="toggle" aria-label="मेनू" aria-expanded="false">☰</button>
+<nav aria-label="मुख्य मेनू">
+<a href="index.html">मुख्य पान</a>
+<a href="about.html">आमच्याबद्दल</a>
+<a href="privacy.html">गोपनीयता धोरण</a>
+<a href="terms.html">अटी व शर्ती</a>
+<a href="delete-account.html">खाते हटवा</a>
+<a href="contact.html" aria-current="page">संपर्क</a>
+</nav>
 </div></header>
-
 <main>
-<div class="hero"><i class="dot" style="left:8%"></i><i class="dot" style="left:27%;animation-delay:3s"></i><i class="dot" style="left:52%;animation-delay:1s"></i><i class="dot" style="left:74%;animation-delay:5s"></i><i class="dot" style="left:91%;animation-delay:2s"></i>
-  <div class="wrap"><h1>संपर्क व तक्रार निवारण</h1><p>आम्ही तुमच्या मदतीला तत्पर आहोत. प्राथमिक प्रतिसाद साधारण २४ ते ४८ तासांत.</p></div></div>
-<section class="block"><div class="wrap grid">
-<article class="card reveal"><h3>अधिकृत माहिती</h3>
-<div class="kv"><b>Proprietor / तक्रार निवारण अधिकारी</b>Jagan Aban Wayandeshkar</div>
-<div class="kv"><b>व्यवसाय</b>Krishna Infotech (Proprietorship)</div>
-<div class="kv"><b>Udyam Reg. No.</b>UDYAM-MH-12-0051500</div>
-<div class="kv"><b>पत्ता</b>Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513, Maharashtra</div></article>
-<article class="card reveal"><h3>थेट संपर्क</h3>
-<div class="kv"><b>ईमेल</b><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a></div>
-<div class="kv"><b>फोन</b><a href="tel:+917620273910">7620273910</a>, <a href="tel:+917058987821">7058987821</a></div>
-<a class="btn" href="mailto:support.krishnainfotech@gmail.com?subject=Rojgar%20Majha%20Support">ईमेल पाठवा</a>
-<button class="btn" type="button" id="copy">ईमेल कॉपी करा</button></article>
-</div></section>
-<section class="block"><div class="wrap grid">
-<article class="card reveal"><h2>संदेश पाठवा</h2>
-<form id="msg">
-<input name="n" placeholder="पूर्ण नाव" aria-label="पूर्ण नाव" required>
-<input name="p" type="tel" pattern="[0-9]{10}" maxlength="10" placeholder="१० अंकी मोबाईल (0-9)" aria-label="मोबाईल" required>
-<select name="s" aria-label="विषय"><option>खाते / OTP मदत</option><option>खाते हटवण्याची विनंती</option><option>काम किंवा अर्ज</option><option>तक्रार</option></select>
-<textarea name="m" rows="4" placeholder="तुमचा संदेश" aria-label="संदेश" required></textarea>
-<div><button class="btn wa" value="wa">WhatsApp वर पाठवा</button><button class="btn" value="mail">ईमेलने पाठवा</button></div>
-</form></article>
-</div></section>
+<div class="top"><div class="wrap"><h1>संपर्क</h1><p>प्रश्न, सूचना किंवा तक्रार असल्यास आम्हाला कळवा.</p></div></div>
+<div class="wrap page">
+<div class="split"><div class="side"><h3>पत्ता</h3><p>Krishna Infotech<br>Proprietor: Jagan Aban Wayandeshkar<br>Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513, Maharashtra</p></div><div class="side"><h3>थेट संपर्क</h3><p>ई-मेल: <a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a><br>फोन: <a href="tel:+917620273910">7620273910</a>, <a href="tel:+917058987821">7058987821</a></p></div></div><section><h2>चौकशी पाठवा</h2><form data-subject="Rojgar Majha - चौकशी">
+<label>नाव<input data-label="नाव" autocomplete="name" required></label>
+<label>मोबाईल नंबर<input data-label="मोबाईल" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" title="१० अंकी मोबाईल नंबर" required></label>
+<label>विषय<select data-label="विषय"><option>सामान्य चौकशी</option><option>कामगार मदत</option><option>मालक मदत</option><option>तक्रार</option></select></label>
+<label>संदेश<textarea data-label="संदेश" rows="5" maxlength="1500" required></textarea></label>
+<button class="btn">ई-मेल तयार करा</button>
+</form><div class="fallback" hidden role="status"><p><strong>विनंती अजून पाठवली गेलेली नाही.</strong> ई-मेल अ‍ॅपमध्ये “Send” दाबा. ई-मेल अ‍ॅप उघडले नाही तर खालील मजकूर कॉपी करून <a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a> वर पाठवा.</p>
+<label>संदेश<textarea readonly></textarea></label><button type="button" class="btn" id="copy">मजकूर कॉपी करा</button></div></section>
+
+</div>
 </main>
-<button class="btn fab" type="button" id="open">💬 मदत</button>
-<div class="chat" id="chat" hidden role="dialog" aria-label="मदत सहाय्यक">
-<div class="log" id="log" aria-live="polite"><p>नमस्कार! खालील प्रश्न निवडा.</p></div>
-<div id="chips"></div></div>
-<div class="end"><div class="wrap">
-  <div class="grid">
-    <div><h3>Krishna Infotech</h3><p>Proprietor: Jagan Aban Wayandeshkar<br>Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513, Maharashtra<br>Udyam: UDYAM-MH-12-0051500</p></div>
-    <div><h3>पाने</h3>
-    <a href="index.html">मुख्य पान</a>
-    <a href="about.html">आमच्याबद्दल</a>
-    <a href="privacy-policy/index.html">गोपनीयता धोरण</a>
-    <a href="terms.html">अटी व शर्ती</a>
-    <a href="contact.html" aria-current="page">संपर्क</a>
-    <a href="privacy-policy/index.html#delete-account">खाते हटवा</a></div>
-    <div><h3>संपर्क</h3><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a><a href="tel:7620273910">7620273910</a><a href="tel:7058987821">7058987821</a></div>
-  </div>
-  <p class="copy">© 2027 Krishna Infotech (रोजगार माझा, kamsetu.online). सर्व हक्क राखीव.</p>
-</div></div>
+<footer><div class="wrap">
+<div class="cols">
+<div><h3>Krishna Infotech</h3><p>Proprietor: Jagan Aban Wayandeshkar<br>Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513, Maharashtra<br>Udyam: UDYAM-MH-12-0051500</p></div>
+<div><h3>पाने</h3>
+<a href="index.html">मुख्य पान</a>
+<a href="about.html">आमच्याबद्दल</a>
+<a href="privacy.html">गोपनीयता धोरण</a>
+<a href="terms.html">अटी व शर्ती</a>
+<a href="delete-account.html">खाते हटवा</a>
+<a href="contact.html" aria-current="page">संपर्क</a>
+</div>
+<div><h3>संपर्क</h3><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a><a href="tel:+917620273910">7620273910</a><a href="tel:+917058987821">7058987821</a></div>
+</div>
+<p class="copy">© 2027 Krishna Infotech. सर्व हक्क राखीव.</p>
+</div></footer>
 <script>
 document.documentElement.classList.add('js');
 const nav=document.querySelector('nav'),btn=document.querySelector('.toggle');
-btn.onclick=()=>btn.setAttribute('aria-expanded',nav.classList.toggle('open'));
+btn.addEventListener('click',()=>btn.setAttribute('aria-expanded',nav.classList.toggle('open')));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.focus()}});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;document.querySelector('.bar').style.transform=`scaleX(${m>0?scrollY/m:0})`});
-const $=id=>document.getElementById(id),mail='support.krishnainfotech@gmail.com';
-$('copy').onclick=e=>navigator.clipboard.writeText(mail).then(()=>e.target.textContent='कॉपी झाला ✓');
-$('msg').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
-const text=encodeURIComponent(`नाव: ${d.get('n')}\nमोबाईल: ${d.get('p')}\nविषय: ${d.get('s')}\n\n${d.get('m')}`);
-if(e.submitter?.value==='wa')open('https://wa.me/917620273910?text='+text,'_blank','noopener');
-else location.href=`mailto:${mail}?subject=${encodeURIComponent('Rojgar Majha: '+d.get('s'))}&body=${text}`;};
-const faq={'अ‍ॅप कसे चालते?':'मालक कामाची नोंद करतो, कामगार अर्ज करतो आणि मालक निवड करतो.',
-'पैसे लागतात का?':'सध्या अ‍ॅप मोफत आहे.',
-'OTP येत नाही':'नंबर आणि नेटवर्क तपासून पुन्हा प्रयत्न करा. OTP कोणालाही सांगू नका.',
-'खाते कसे हटवावे?':'फॉर्ममध्ये “खाते हटवण्याची विनंती” निवडा किंवा '+mail+' वर ईमेल करा.',
-'पत्ता व फोन':'Infront Abhijeet Plaza, Shivaji Nagar, Hingoli 431513. फोन: 7620273910, 7058987821.'};
-const say=(t,c)=>{const p=document.createElement('p');p.textContent=t;p.className=c||'';$('log').append(p);$('log').scrollTop=$('log').scrollHeight};
-for(const q in faq){const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=q;b.onclick=()=>{say(q,'me');say(faq[q])};$('chips').append(b)}
-$('open').onclick=()=>$('chat').hidden=!$('chat').hidden;
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<14;i++){const s=document.createElement('span');s.className='fall';s.textContent=['🌸','🌼','✨'][i%3];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*3+'s';document.body.append(s);s.onanimationend=()=>s.remove()}
-addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelector('nav').classList.remove('open');document.querySelector('.toggle').setAttribute('aria-expanded','false')}});
+addEventListener('scroll',()=>{const h=document.documentElement,m=h.scrollHeight-h.clientHeight;document.querySelector('.bar').style.transform=`scaleX(${m?h.scrollTop/m:0})`},{passive:true});
+const f=document.querySelector('form');
+f.addEventListener('submit',e=>{e.preventDefault();
+const lines=[...f.querySelectorAll('[data-label]')].map(x=>x.dataset.label+': '+(x.value.trim()||'-'));
+if(f.dataset.confirm)lines.push('',f.dataset.confirm);
+const subject=f.dataset.subject,body=lines.join('\n');
+const box=document.querySelector('.fallback');box.hidden=false;
+box.querySelector('textarea').value='To: support.krishnainfotech@gmail.com\nSubject: '+subject+'\n\n'+body;
+location.href='mailto:support.krishnainfotech@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)});
+document.querySelector('#copy').addEventListener('click',async e=>{const t=document.querySelector('.fallback textarea');
+try{await navigator.clipboard.writeText(t.value);e.target.textContent='कॉपी झाले'}catch{t.select();e.target.textContent='मजकूर निवडला आहे, कॉपी करा'}});
 </script>
 </body>
 </html>
