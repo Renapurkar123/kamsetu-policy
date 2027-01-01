@@ -1,412 +1,159 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="mr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>About Us — काम सेतू (KamSetu) | Krishna Infotech</title>
-  <meta name="description" content="Krishna Infotech, Hingoli द्वारे संचालित काम सेतू (KamSetu) — पार्श्वभूमी, उद्देश, संचालकांचे मनोगत व टीम." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-dark: #14081f;
-      --purple-deep: #2e1047;
-      --purple-main: #4a1d6e;
-      --orange-deep: #c2410c;
-      --orange-main: #ea580c;
-      --orange-bright: #f97316;
-      --text-main: #1f1629;
-      --text-muted: #5e546b;
-      --text-light: #f8f5fc;
-      --border-soft: rgba(74, 29, 110, 0.14);
-      --shadow-sm: 0 6px 20px rgba(46, 16, 71, 0.07);
-      --shadow-lg: 0 22px 52px rgba(46, 16, 71, 0.18);
-      --radius: 18px;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    a { text-decoration: none; color: inherit; }
-
-    body {
-      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
-      background-color: #faf8fc;
-      color: var(--text-main);
-      line-height: 1.72;
-      overflow-x: hidden;
-    }
-
-    /* Scroll Progress Bar */
-    .scroll-progress {
-      position: fixed; top: 0; left: 0; height: 4px; width: 0%; z-index: 2000;
-      background: linear-gradient(90deg, var(--purple-main), var(--orange-bright), #fbbf24);
-      box-shadow: 0 0 12px rgba(249, 115, 22, 0.7);
-      transition: width 0.12s linear;
-    }
-
-    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-
-    /* Navbar (Same as index.html) */
-    .navbar {
-      position: sticky; top: 0; z-index: 1000;
-      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-soft); box-shadow: 0 4px 20px rgba(46, 16, 71, 0.06);
-    }
-    .nav-wrapper { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 16px; }
-    .brand-logo { display: flex; align-items: center; gap: 12px; font-weight: 800; color: var(--purple-deep); }
-    .logo-frame {
-      background: #fff; padding: 4px 8px; border-radius: 12px;
-      border: 1px solid var(--border-soft); display: inline-flex; align-items: center;
-      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.18);
-    }
-    .brand-logo-img { height: 38px; width: auto; object-fit: contain; }
-    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
-    .brand-text .mr-name {
-      font-size: 1.25rem; font-weight: 800;
-      background: linear-gradient(135deg, var(--purple-deep), var(--orange-main));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
-    .brand-text .en-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; color: var(--orange-deep); text-transform: uppercase; }
-    .nav-menu { display: flex; align-items: center; list-style: none; gap: 6px; }
-    .nav-menu a { display: inline-block; padding: 8px 13px; border-radius: 10px; font-size: 0.92rem; font-weight: 600; color: var(--text-main); transition: 0.25s ease; }
-    .nav-menu a:hover, .nav-menu a.active { color: var(--orange-main); background: rgba(234, 88, 12, 0.09); transform: translateY(-1px); }
-    .nav-menu a.btn-nav { background: linear-gradient(135deg, var(--orange-main), var(--orange-deep)); color: #fff; padding: 9px 18px; margin-left: 6px; box-shadow: 0 6px 18px rgba(234, 88, 12, 0.3); }
-    .menu-toggle { display: none; background: none; border: 1px solid var(--border-soft); border-radius: 10px; padding: 8px 10px; cursor: pointer; color: var(--purple-deep); font-size: 1.35rem; }
-
-    /* Hero Banner */
-    .hero-banner {
-      position: relative;
-      background: linear-gradient(135deg, #1b092c 0%, #361356 55%, #662411 100%);
-      color: var(--text-light); padding: 68px 0; text-align: center; overflow: hidden;
-    }
-    .hero-orb {
-      position: absolute; border-radius: 50%; filter: blur(65px); pointer-events: none;
-      animation: orbFloat 10s ease-in-out infinite alternate;
-    }
-    .hero-orb.one { width: 400px; height: 400px; background: rgba(249, 115, 22, 0.34); top: -120px; right: -80px; }
-    .hero-orb.two { width: 320px; height: 320px; background: rgba(168, 85, 247, 0.32); bottom: -110px; left: -60px; animation-delay: -4s; }
-    @keyframes orbFloat { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(-24px, 22px) scale(1.1); } }
-    .hero-inner { position: relative; z-index: 1; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(249, 115, 22, 0.18); border: 1px solid rgba(249, 115, 22, 0.5);
-      color: #ffd8be; padding: 6px 16px; border-radius: 999px; font-size: 0.88rem; font-weight: 600; margin-bottom: 14px;
-      animation: pulseBadge 2.6s ease-in-out infinite;
-    }
-    @keyframes pulseBadge { 0%,100% { box-shadow: 0 0 0 0 rgba(249,115,22,0.45); } 50% { box-shadow: 0 0 0 10px rgba(249,115,22,0); } }
-    .hero-banner h1 { font-size: clamp(2rem, 4vw, 2.9rem); font-weight: 800; margin-bottom: 12px; color: #fff; }
-    .hero-banner p { max-width: 820px; margin: 0 auto; color: #e6dcf2; font-size: 1.05rem; }
-
-    /* Sections & Reveal */
-    section { padding: 60px 0; }
-    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.65s ease, transform 0.65s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .section-title { font-size: 1.6rem; font-weight: 800; color: var(--purple-deep); margin-bottom: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-
-    .card {
-      position: relative; overflow: hidden; background: #fff; border: 1px solid var(--border-soft);
-      border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-sm);
-      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-    }
-    .card::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(120deg, transparent 35%, rgba(249, 115, 22, 0.12) 50%, transparent 65%);
-      transform: translateX(-120%); transition: transform 0.65s ease; pointer-events: none;
-    }
-    .card:hover::after { transform: translateX(120%); }
-    .card:hover { box-shadow: var(--shadow-lg); border-color: rgba(234, 88, 12, 0.38); }
-    .card h2, .card h3 { color: var(--purple-deep); margin-bottom: 12px; font-size: 1.22rem; }
-    .card p { color: var(--text-muted); margin-bottom: 10px; }
-
-    .feature-list { list-style: none; display: grid; gap: 8px; margin-top: 8px; }
-    .feature-list li { padding-left: 24px; position: relative; color: var(--text-muted); }
-    .feature-list li::before { content: "✔"; position: absolute; left: 0; color: var(--orange-main); font-weight: 800; }
-
-    .quote-box {
-      border-left: 4px solid var(--orange-main);
-      background: linear-gradient(135deg, #fdf8f4, #f6f1fc);
-      padding: 22px 24px; border-radius: 0 16px 16px 0; margin-top: 12px;
-    }
-    .quote-box p { color: var(--text-main); margin-bottom: 10px; }
-    .director-meta { color: var(--orange-deep); font-weight: 800; }
-
-    .timeline { display: grid; gap: 14px; }
-    .timeline-item {
-      display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: start;
-      padding: 18px 20px; border-radius: 14px; background: #faf8fc; border: 1px solid var(--border-soft);
-      transition: transform 0.22s ease;
-    }
-    .timeline-item:hover { transform: translateX(5px); border-color: rgba(234, 88, 12, 0.35); }
-    .t-badge { background: linear-gradient(135deg, var(--purple-deep), var(--orange-main)); color: #fff; text-align: center; padding: 6px 10px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; }
-    .timeline-item h4 { color: var(--purple-deep); margin-bottom: 4px; }
-    .timeline-item p { color: var(--text-muted); font-size: 0.94rem; margin: 0; }
-
-    /* Team Cards with Orbit & Tilt */
-    .team-card { text-align: center; display: flex; flex-direction: column; align-items: center; }
-    .avatar-wrapper { position: relative; width: 132px; height: 132px; margin-bottom: 16px; }
-    .orbit-ring {
-      position: absolute; inset: -7px; border-radius: 50%;
-      border: 2px dashed var(--orange-main); animation: spinRing 14s linear infinite;
-    }
-    @keyframes spinRing { to { transform: rotate(360deg); } }
-    .team-img {
-      width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: top center;
-      border: 3px solid #fff; box-shadow: 0 8px 22px rgba(46, 16, 71, 0.2);
-    }
-    .role-badge {
-      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
-      background: rgba(234, 88, 12, 0.12); color: var(--orange-deep); margin-bottom: 8px;
-    }
-    .member-exp { font-size: 0.85rem; color: var(--purple-main); font-weight: 700; margin-bottom: 8px; }
-    .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; border-top: 1px solid var(--border-soft); padding-top: 12px; margin-top: auto; }
-    .spec-box { background: #faf8fc; padding: 8px; border-radius: 10px; font-size: 0.78rem; }
-    .spec-label { color: var(--text-muted); display: block; font-size: 0.72rem; }
-    .spec-val { color: var(--purple-deep); font-weight: 700; }
-
-    /* Partner Marquee with Brand Logos (Right to Left) */
-    .partners-section { padding: 62px 0; overflow: hidden; background: linear-gradient(180deg, #faf8fc 0%, #f1eaf8 100%); }
-    .section-head { text-align: center; margin-bottom: 24px; }
-    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--purple-deep); margin-bottom: 6px; }
-    .section-head p { color: var(--text-muted); font-size: 1rem; }
-    .marquee-wrapper { position: relative; width: 100%; overflow: hidden; padding: 14px 0; }
-    .marquee-track { display: flex; gap: 20px; width: max-content; animation: scrollRTL 28s linear infinite; }
-    .marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
-    @keyframes scrollRTL { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-    .partner-card {
-      width: 268px; flex-shrink: 0; background: #fff; border: 1px solid var(--border-soft);
-      border-radius: 18px; padding: 20px; box-shadow: var(--shadow-sm);
-      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
-    }
-    .partner-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: var(--shadow-lg); border-color: var(--orange-main); }
-    .partner-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .partner-logo-box {
-      width: 48px; height: 48px; border-radius: 12px; background: #faf8fc;
-      border: 1px solid var(--border-soft); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
-    }
-    .partner-logo-box svg { width: 38px; height: 38px; }
-    .partner-tag { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: rgba(74, 29, 110, 0.1); color: var(--purple-main); }
-    .partner-card h4 { font-size: 1.05rem; font-weight: 800; color: var(--purple-deep); margin-bottom: 4px; }
-    .partner-card p { font-size: 0.88rem; color: var(--text-muted); }
-
-    /* Footer */
-    .footer { background: var(--bg-dark); color: #d9cce8; padding: 58px 0 24px; border-top: 4px solid var(--orange-main); }
-    .footer-grid { display: grid; grid-template-columns: 1.35fr 0.8fr 0.85fr 1fr; gap: 32px; margin-bottom: 36px; }
-    .footer h4 { color: #fff; font-size: 1.06rem; font-weight: 700; margin-bottom: 14px; }
-    .footer p, .footer li { font-size: 0.92rem; color: #c8bad9; margin-bottom: 8px; list-style: none; }
-    .footer ul a:hover { color: var(--orange-bright); }
-    .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.86rem; color: #b4a3c7; }
-
-    @media (max-width: 992px) { .grid-2, .grid-3, .footer-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 768px) {
-      .menu-toggle { display: block; }
-      .nav-menu { display: none; position: absolute; top: 76px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 16px 20px 24px; border-bottom: 2px solid var(--orange-main); }
-      .nav-menu.open { display: flex; }
-      .timeline-item { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>आमच्याबद्दल | रोजगार माझा (Rojgar Majha) | Krishna Infotech</title>
+<meta name="description" content="Krishna Infotech, Hingoli चे रोजगार माझा अ‍ॅप: पार्श्वभूमी, उद्देश आणि टीम.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1e0b33;--plum:#4a1d6e;--orange:#ea580c;--gold:#ffb627;--muted:#5d5170}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Mukta',sans-serif;background:#fbf8ff;color:var(--ink);line-height:1.7;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:'Baloo 2','Mukta',sans-serif;line-height:1.35}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--gold)}
+.wrap{width:min(1120px,100% - 40px);margin:auto}
+.bar{position:fixed;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--orange),var(--gold));transform:scaleX(0);transform-origin:left;z-index:20}
+header{position:sticky;top:0;z-index:10;background:#fffffff2}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px}
+.brand{display:flex;gap:10px;align-items:center;font-size:1.4rem;font-weight:800;color:var(--plum)}
+.brand img{height:40px}
+nav{display:flex;gap:22px;font-weight:600}
+nav a{border-bottom:3px solid transparent;transition:.2s}
+nav a:hover,nav a[aria-current]{border-color:var(--orange);color:var(--orange)}
+.toggle{display:none;background:none;border:0;font-size:1.5rem;color:var(--plum);cursor:pointer}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:90px 0;background:linear-gradient(125deg,#1a0730,#43146a,#8a2f0d,#1a0730);background-size:300% 300%;animation:sky 15s ease infinite}
+@keyframes sky{50%{background-position:100% 50%}}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);animation:up .8s both}
+.hero p{max-width:640px;margin:12px auto;color:#eadcf7;animation:up .8s .25s both}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+.dot{position:absolute;bottom:-20px;width:12px;height:12px;border-radius:50%;background:var(--gold);opacity:.6;animation:rise 9s linear infinite}
+@keyframes rise{to{transform:translateY(-440px);opacity:0}}
+section.block{padding:64px 0}
+h2{color:var(--plum);font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px}
+.card{background:#fff;border-radius:22px;padding:28px;border-top:6px solid var(--orange);box-shadow:0 14px 36px #4a1d6e18;transition:transform .2s,box-shadow .2s}
+.card:hover{box-shadow:0 24px 50px #4a1d6e33}
+.card h3{color:var(--plum);font-size:1.3rem;margin-bottom:8px}
+.card p,.card ul{color:var(--muted)}
+.card ul{padding-left:20px}
+blockquote{background:var(--ink);color:#fff;border-radius:28px;padding:44px 32px;font-size:1.25rem;text-align:center}
+blockquote footer{color:var(--gold);margin-top:14px;font-weight:700;font-size:1rem}
+.line{position:relative;padding-left:36px}
+.line::before{content:"";position:absolute;left:8px;top:0;width:4px;height:0;background:linear-gradient(var(--orange),var(--plum));transition:height 1.6s}
+.line.show::before{height:100%}
+.line div{position:relative;margin-bottom:26px}
+.line div::before{content:"";position:absolute;left:-36px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ffb627aa}100%{box-shadow:0 0 0 14px #ffb62700}}
+.team{text-align:center}
+.face{position:relative;width:130px;height:130px;margin:0 auto 18px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-size:2rem;font-weight:800}
+.face::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px dashed var(--orange);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.face img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top}
+.role{color:var(--orange);font-weight:700}
+.strip{overflow:hidden;background:var(--gold);padding:14px 0;white-space:nowrap;font-weight:700;font-size:1.2rem}
+.track{display:inline-block;animation:slide 24s linear infinite}
+.track span{margin-right:52px}
+.strip:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.end{background:var(--ink);color:#d9cce8;padding:48px 0 24px;border-top:5px solid var(--orange)}
+.end a{display:block}
+.end h3{color:#fff}
+.copy{text-align:center;margin-top:28px;font-size:.9rem}
+.js .reveal{opacity:0;translate:0 36px;transition:opacity .7s,translate .7s,transform .2s,box-shadow .2s}
+.js .reveal.show{opacity:1;translate:0}
+@media(max-width:820px){
+.toggle{display:block}
+nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 24px}
+nav.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
+<div class="bar"></div>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="logo.png" alt="" onerror="this.remove()">रोजगार माझा</a>
+  <button class="toggle" aria-label="मेनू" aria-expanded="false">☰</button>
+  <nav>
+    <a href="index.html">मुख्य पान</a>
+    <a href="about.html" aria-current="page">आमच्याबद्दल</a>
+    <a href="privacy.html">गोपनीयता</a>
+    <a href="terms.html">अटी</a>
+    <a href="contact.html">संपर्क</a>
+  </nav>
+</div></header>
 
-  <div class="scroll-progress" id="scrollProgress"></div>
+<main>
+<div class="hero">
+  <i class="dot" style="left:8%"></i><i class="dot" style="left:27%;animation-delay:3s"></i><i class="dot" style="left:52%;animation-delay:1s"></i><i class="dot" style="left:74%;animation-delay:5s"></i><i class="dot" style="left:91%;animation-delay:2s"></i>
+  <div class="wrap">
+    <h1>आमच्याबद्दल</h1>
+    <p>स्थानिक कामगार आणि काम देणारे यांना तंत्रज्ञानाच्या मदतीने जोडणे, हा Krishna Infotech च्या रोजगार माझा अ‍ॅपचा ध्यास आहे.</p>
+  </div>
+</div>
 
-  <header class="navbar">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="brand-logo" aria-label="KamSetu Home">
-        <span class="logo-frame">
-          <img class="brand-logo-img" src="logo.png" alt="काम सेतू लोगो" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<strong style=&quot;color:#2e1047;padding:0 4px;&quot;>KS</strong>');" />
-        </span>
-        <div class="brand-text">
-          <span class="mr-name">काम सेतू</span>
-          <span class="en-name">KamSetu</span>
-        </div>
-      </a>
-      <button class="menu-toggle" id="menuToggle" aria-label="मेनू उघडा">☰</button>
-      <nav aria-label="मुख्य मेनू">
-        <ul class="nav-menu" id="navMenu">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html" class="active">About Us</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li><a href="privacy.html">Privacy</a></li>
-          <li><a href="refund.html">Refund</a></li>
-          <li><a href="terms.html">Terms</a></li>
-          <li><a href="contact.html" class="btn-nav">Contact Us</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+<section class="block"><div class="wrap grid">
+  <article class="card reveal"><h3>Krishna Infotech</h3><p>हिंगोलीतील डिजिटल व नागरिक सुविधा केंद्र. ऑनलाइन आणि बँकिंग सेवांमधून आम्ही नागरिकांना मदत करतो.</p></article>
+  <article class="card reveal"><h3>रोजगार माझा अ‍ॅपचा उद्देश</h3><ul><li>स्थानिक कामाच्या संधी उपलब्ध करणे</li><li>कामगार व मालक यांना थेट जोडणे</li><li>सोप्या मराठीत वापरता येणारा अनुभव</li></ul></article>
+</div></section>
 
-  <section class="hero-banner">
-    <div class="hero-orb one"></div>
-    <div class="hero-orb two"></div>
-    <div class="container hero-inner">
-      <div class="hero-badge">Krishna Infotech • Hingoli, Maharashtra</div>
-      <h1>आमच्याबद्दल (About Us)</h1>
-      <p>सामान्य नागरिक, शेतकरी, तरुण आणि छोटे उद्योजक यांच्या दैनंदिन अडचणी तंत्रज्ञानाच्या साहाय्याने सोप्या करणे हाच <strong>Krishna Infotech</strong> व <strong>काम सेतू (KamSetu)</strong> चा ध्यास आहे.</p>
-    </div>
-  </section>
+<section class="block"><div class="wrap">
+  <h2>ध्येय, दृष्टीकोन व उद्दिष्टे</h2>
+  <div class="grid">
+    <article class="card reveal"><h3>ध्येय</h3><p>ग्रामीण व शहरी नागरिकांसाठी सोपी, सुरक्षित आणि परवडणारी डिजिटल साधने देणे.</p></article>
+    <article class="card reveal"><h3>दृष्टीकोन</h3><p>महाराष्ट्रातील प्रत्येक गावात रोजगाराला मदत करणारे जाळे उभारणे.</p></article>
+    <article class="card reveal"><h3>उद्दिष्टे</h3><ul><li>अधिकाधिक नागरिकांपर्यंत पोहोचणे</li><li>गरजेनुसार उपयोगी अ‍ॅप्स बनवणे</li><li>पारदर्शक ग्राहक सहाय्य देणे</li></ul></article>
+  </div>
+</div></section>
 
-  <section class="reveal">
-    <div class="container grid-2">
-      <article class="card" data-tilt>
-        <h2>Krishna Infotech ची पार्श्वभूमी</h2>
-        <p><strong>Krishna Infotech</strong> ही हिंगोली (शिवाजी नगर, अभिजीत प्लाझा समोर) येथील विश्वासार्ह डिजिटल व नागरिक सुविधा संस्था आहे. ऑनलाइन सेवा केंद्र (CSC) आणि बँकिंग सेवांच्या माध्यमातून आम्ही हजारो नागरिकांना थेट सेवा देत आहोत.</p>
-        <p>कागदपत्रांची गुंतागुंत आणि योग्य प्लॅटफॉर्मचा अभाव दूर करण्यासाठी सोप्या ऑनलाइन सेवा सुरू केल्या.</p>
-      </article>
-      <article class="card" data-tilt>
-        <h2>काम सेतू (KamSetu) ॲपचा उद्देश</h2>
-        <p>“रोजगार युक्त महाराष्ट्र” या संकल्पनेवर आधारित आधुनिक डिजिटल प्लॅटफॉर्म.</p>
-        <ul class="feature-list">
-          <li>स्थानिक स्तरावर रोजगार व कामाच्या संधी थेट उपलब्ध करणे</li>
-          <li>कामगार आणि ग्राहक यांच्यात विश्वासार्ह डिजिटल सेतू</li>
-          <li>सोपी मराठी भाषा व वापरण्यास सुलभ अनुभव</li>
-        </ul>
-      </article>
-    </div>
-  </section>
+<section class="block"><div class="wrap">
+  <blockquote class="reveal">“डिजिटल सेवा केंद्रात रोज नागरिक, शेतकरी आणि तरुणांशी बोलताना, योग्य मार्गदर्शन आणि विश्वासार्ह माध्यमाची गरज जाणवली. रोजगार माझा ही सुरुवात आहे.”<footer>जगन आबाण वायंदेशकर, संचालक, Krishna Infotech</footer></blockquote>
+</div></section>
 
-  <section class="reveal" style="padding-top:0;">
-    <div class="container">
-      <h2 class="section-title">ध्येय, दृष्टीकोन व उद्दिष्टे</h2>
-      <div class="grid-3">
-        <article class="card" data-tilt><h3>Mission (ध्येय)</h3><p>ग्रामीण व शहरी भागातील नागरिकांसाठी सोपी, सुरक्षित आणि परवडणारी डिजिटल साधने उपलब्ध करणे.</p></article>
-        <article class="card" data-tilt><h3>Vision (दृष्टीकोन)</h3><p>महाराष्ट्रातील प्रत्येक गावात व शहरात डिजिटल साक्षरता आणि रोजगार निर्मिती करणारे नेटवर्क उभारणे.</p></article>
-        <article class="card" data-tilt><h3>Goals (उद्दिष्टे)</h3><ul class="feature-list"><li>लाखो नागरिकांना थेट सेवा</li><li>समस्या-आधारित स्वतंत्र ॲप्स</li><li>१००% पारदर्शक ग्राहक सपोर्ट</li></ul></article>
-      </div>
-    </div>
-  </section>
+<section class="block"><div class="wrap">
+  <h2>आमचा प्रवास</h2>
+  <div class="line reveal">
+    <div><h3>सुरुवात</h3><p>हिंगोलीत Krishna Infotech सेवा केंद्राची स्थापना.</p></div>
+    <div><h3>विस्तार</h3><p>डिजिटल व बँकिंग सेवांची जोड.</p></div>
+    <div><h3>नवा टप्पा</h3><p>रोजगार माझा अ‍ॅपची निर्मिती.</p></div>
+  </div>
+</div></section>
 
-  <section class="reveal" style="padding-top:0;">
-    <div class="container card">
-      <h2 class="section-title" style="margin-bottom:8px;">संचालकांचे मनोगत व माहिती</h2>
-      <p><strong>Jagan Aban Wayandeshkar</strong> — Founder, Krishna Infotech</p>
-      <div class="quote-box">
-        <p>“डिजिटल सेवा केंद्राच्या माध्यमातून रोज शेकडो नागरिक, शेतकरी आणि तरुणांशी संवाद साधताना योग्य मार्गदर्शन, वेळेत काम आणि विश्वासार्ह माध्यम हवे असते हे जाणवले. काम सेतू (KamSetu) ही केवळ सुरुवात आहे.”</p>
-        <div class="director-meta">— जगन आबाण वायंदेशकर, संचालक, Krishna Infotech</div>
-      </div>
-    </div>
-  </section>
+<section class="block"><div class="wrap">
+  <h2>आमची टीम</h2>
+  <div class="grid">
+    <article class="card team reveal"><div class="face">JW<img src="team-jagan.jpg" alt="" onerror="this.remove()"></div><h3>Jagan Aban Wayandeshkar</h3><div class="role">Founder &amp; CEO, १०+ वर्षे अनुभव</div><p>दिशा, धोरण आणि कायदेशीर अनुपालन.</p></article>
+    <article class="card team reveal"><div class="face">VW<img src="team-vedant.jpg" alt="" onerror="this.remove()"></div><h3>Vedant Wayandeshkar</h3><div class="role">Manager (Operation &amp; Support), ३+ वर्षे अनुभव</div><p>सेवा समन्वय, पडताळणी आणि ग्राहक सहाय्य.</p></article>
+    <article class="card team reveal"><div class="face">DM<img src="team-datta.jpg" alt="" onerror="this.remove()"></div><h3>Datta Mapari</h3><div class="role">Co-ordinator (Technical &amp; Support), ४+ वर्षे अनुभव</div><p>तांत्रिक विकास, सुरक्षा आणि तक्रार निवारण.</p></article>
+  </div>
+</div></section>
 
-  <section class="reveal" style="padding-top:0;">
-    <div class="container card">
-      <h2 class="section-title">आतापर्यंतचा प्रवास</h2>
-      <div class="timeline">
-        <div class="timeline-item"><div class="t-badge">सुरुवात</div><div><h4>Krishna Infotech ची स्थापना</h4><p>हिंगोली येथे ऑनलाइन सेवा केंद्र व नागरिक सुविधांमधून लोकसेवा.</p></div></div>
-        <div class="timeline-item"><div class="t-badge">विस्तार</div><div><h4>अधिकृत डिजिटल व बँकिंग सेवा</h4><p>CSC व बँकिंग सुविधा जोडून हजारो कुटुंबांना विश्वासार्ह सेवा.</p></div></div>
-        <div class="timeline-item"><div class="t-badge">नवा टप्पा</div><div><h4>काम सेतू (KamSetu) चा जन्म</h4><p>kamsetu.online प्लॅटफॉर्म विकसित करून सर्वांसाठी खुला केला.</p></div></div>
-      </div>
-    </div>
-  </section>
+<div class="strip" aria-label="Krishna Infotech च्या सेवा"><div class="track"><span>ऑनलाइन सेवा</span><span>बँकिंग सहाय्य</span><span>विमा माहिती</span><span>आधार मार्गदर्शन</span><span>पॅन कार्ड सहाय्य</span></div></div>
+</main>
 
-  <section class="reveal" style="padding-top:0;">
-    <div class="container">
-      <h2 class="section-title">आमची टीम (Our Team)</h2>
-      <div class="grid-3">
-        <article class="card team-card" data-tilt>
-          <div class="avatar-wrapper"><div class="orbit-ring"></div><img class="team-img" src="team-jagan.jpg" alt="Jagan Aban Wayandeshkar" onerror="this.src='logo.png';" /></div>
-          <span class="role-badge">Founder &amp; CEO</span>
-          <h3>Jagan Aban Wayandeshkar</h3>
-          <div class="member-exp">मुख्य संचालक • १०+ वर्षे अनुभव</div>
-          <p>दृष्टीकोन, धोरण व काम सेतू पोर्टलच्या कायदेशीर अनुपालनाचे नेतृत्व.</p>
-          <div class="spec-grid"><div class="spec-box"><span class="spec-label">Krishna Infotech</span><span class="spec-val">Founder</span></div><div class="spec-box"><span class="spec-label">Project Head</span><span class="spec-val">KamSetu</span></div></div>
-        </article>
-        <article class="card team-card" data-tilt>
-          <div class="avatar-wrapper"><div class="orbit-ring"></div><img class="team-img" src="team-vedant.jpg" alt="Vedant Wayandeshkar" onerror="this.src='logo.png';" /></div>
-          <span class="role-badge">Manager (Operation &amp; Support)</span>
-          <h3>Vedant Wayandeshkar</h3>
-          <div class="member-exp">ऑपरेशन्स व्यवस्थापक • ३+ वर्षे अनुभव</div>
-          <p>दैनिक सेवा समन्वय, पडताळणी आणि जलद ग्राहक सहाय्य व्यवस्थापन.</p>
-          <div class="spec-grid"><div class="spec-box"><span class="spec-label">विभाग</span><span class="spec-val">Operations</span></div><div class="spec-box"><span class="spec-label">सपोर्ट</span><span class="spec-val">Success</span></div></div>
-        </article>
-        <article class="card team-card" data-tilt>
-          <div class="avatar-wrapper"><div class="orbit-ring"></div><img class="team-img" src="team-datta.jpg" alt="Datta Mapari" onerror="this.src='logo.png';" /></div>
-          <span class="role-badge">Co-ordinator (Technical &amp; Support)</span>
-          <h3>Datta Mapari</h3>
-          <div class="member-exp">तांत्रिक समन्वयक • ४+ वर्षे अनुभव</div>
-          <p>पोर्टल तांत्रिक विकास, सुरक्षा, पेमेंट गेटवे समन्वय व तक्रार निवारण.</p>
-          <div class="spec-grid"><div class="spec-box"><span class="spec-label">विभाग</span><span class="spec-val">Technical</span></div><div class="spec-box"><span class="spec-label">कार्यक्षेत्र</span><span class="spec-val">Compliance</span></div></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Partner Network Marquee with Brand Logos -->
-  <section class="partners-section reveal">
-    <div class="container">
-      <div class="section-head">
-        <h2>सेवा व भागीदार नेटवर्क</h2>
-        <p>ज्या विश्वासार्ह सेवांसोबत आम्ही कार्य करतो.</p>
-      </div>
-    </div>
-
-    <div class="marquee-wrapper">
-      <div class="marquee-track">
-        <!-- Set 1 -->
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#1d4ed8"/><text x="20" y="25" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">CSC</text></svg></div><span class="partner-tag">CSC</span></div><h4>CSC Services</h4><p>नागरिक व डिजिटल केंद्र सेवा</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#7c2d12"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fb923c" stroke-width="3"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">BoM</text></svg></div><span class="partner-tag">Banking</span></div><h4>Bank BC</h4><p>Bank of Maharashtra अधिकृत प्रतिनिधी सहाय्य</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0f766e"/><path d="M20 8 L30 13 V21 C30 27.5 25.6 31.8 20 34 C14.4 31.8 10 27.5 10 21 V13 Z" fill="#5eead4"/></svg></div><span class="partner-tag">Protection</span></div><h4>Insurance Services</h4><p>विमा माहिती व सहाय्य</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#991b1b"/><circle cx="20" cy="15" r="5" fill="#fecaca"/><path d="M11 30 C11 24.5 15 22 20 22 C25 22 29 24.5 29 30" fill="#fecaca"/></svg></div><span class="partner-tag">Identity</span></div><h4>Aadhaar Services</h4><p>पडताळणी व सहाय्य मार्गदर्शन</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#4a1d6e"/><text x="20" y="24" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">AF</text></svg></div><span class="partner-tag">PAN</span></div><h4>Aadiyogi Fintech PAN</h4><p>आदियोगी फिनटेक पॅन सेवा</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0369a1"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">UTI</text></svg></div><span class="partner-tag">PAN</span></div><h4>UTI PAN Seva</h4><p>UTI पॅन कार्ड सेवा सहाय्य</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ea580c"/><path d="M12 20 L20 12 L28 20 L20 28 Z" fill="#fff"/></svg></div><span class="partner-tag">Gateway</span></div><h4>Easebuzz PG</h4><p>सुरक्षित ऑनलाइन पेमेंट गेटवे</p></div>
-
-        <!-- Set 2 (Seamless Loop) -->
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#1d4ed8"/><text x="20" y="25" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">CSC</text></svg></div><span class="partner-tag">CSC</span></div><h4>CSC Services</h4><p>नागरिक व डिजिटल केंद्र सेवा</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#7c2d12"/><circle cx="20" cy="20" r="12" fill="none" stroke="#fb923c" stroke-width="3"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">BoM</text></svg></div><span class="partner-tag">Banking</span></div><h4>Bank BC</h4><p>Bank of Maharashtra अधिकृत प्रतिनिधी सहाय्य</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0f766e"/><path d="M20 8 L30 13 V21 C30 27.5 25.6 31.8 20 34 C14.4 31.8 10 27.5 10 21 V13 Z" fill="#5eead4"/></svg></div><span class="partner-tag">Protection</span></div><h4>Insurance Services</h4><p>विमा माहिती व सहाय्य</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#991b1b"/><circle cx="20" cy="15" r="5" fill="#fecaca"/><path d="M11 30 C11 24.5 15 22 20 22 C25 22 29 24.5 29 30" fill="#fecaca"/></svg></div><span class="partner-tag">Identity</span></div><h4>Aadhaar Services</h4><p>पडताळणी व सहाय्य मार्गदर्शन</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#4a1d6e"/><text x="20" y="24" text-anchor="middle" fill="#fde047" font-size="11" font-weight="800">AF</text></svg></div><span class="partner-tag">PAN</span></div><h4>Aadiyogi Fintech PAN</h4><p>आदियोगी फिनटेक पॅन सेवा</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#0369a1"/><text x="20" y="24" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800">UTI</text></svg></div><span class="partner-tag">PAN</span></div><h4>UTI PAN Seva</h4><p>UTI पॅन कार्ड सेवा सहाय्य</p></div>
-        <div class="partner-card"><div class="partner-top"><div class="partner-logo-box" aria-hidden="true"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#ea580c"/><path d="M12 20 L20 12 L28 20 L20 28 Z" fill="#fff"/></svg></div><span class="partner-tag">Gateway</span></div><h4>Easebuzz PG</h4><p>सुरक्षित ऑनलाइन पेमेंट गेटवे</p></div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div><h4>Krishna Infotech</h4><p><strong>Proprietor:</strong> Jagan Aban Wayandeshkar</p><p>Opposite Abhijeet Plaza, Near Old Panchayat Samiti, Shivaji Nagar, Hingoli, Maharashtra</p></div>
-        <div><h4>महत्त्वाची पृष्ठे</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="pricing.html">Pricing &amp; Plans</a></li><li><a href="contact.html">Contact Us</a></li></ul></div>
-        <div><h4>धोरणे व अनुपालन</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="refund.html">Refund &amp; Cancellation</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li></ul></div>
-        <div><h4>सपोर्ट संपर्क</h4><ul><li><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a></li><li>Phone: <a href="tel:7620273910">7620273910</a></li><li>Phone: <a href="tel:7058987821">7058987821</a></li></ul></div>
-      </div>
-      <div class="footer-bottom">© 2026 Krishna Infotech (KamSetu — kamsetu.online). All rights reserved.</div>
-    </div>
-  </footer>
-
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navMenu = document.getElementById('navMenu');
-    if (menuToggle && navMenu) menuToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
-
-    const progressEl = document.getElementById('scrollProgress');
-    window.addEventListener('scroll', () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progressEl.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
-    });
-
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e, i) => {
-        if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('visible'), i * 70);
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-    document.querySelectorAll('[data-tilt]').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const r = card.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-4px)`;
-      });
-      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-    });
-  </script>
+<div class="end"><div class="wrap">
+  <div class="grid">
+    <div><h3>Krishna Infotech</h3><p>Proprietor: Jagan Aban Wayandeshkar<br>Opposite Abhijeet Plaza, Near Old Panchayat Samiti, Shivaji Nagar, Hingoli 431513, Maharashtra</p></div>
+    <div><h3>पाने</h3><a href="index.html">मुख्य पान</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="contact.html">Contact Us</a></div>
+    <div><h3>संपर्क</h3><a href="mailto:support.krishnainfotech@gmail.com">support.krishnainfotech@gmail.com</a><a href="tel:7620273910">7620273910</a><a href="tel:7058987821">7058987821</a></div>
+  </div>
+  <p class="copy">© 2027 Krishna Infotech (रोजगार माझा, kamsetu.online). सर्व हक्क राखीव.</p>
+</div></div>
+<script>
+document.documentElement.classList.add('js');
+const nav=document.querySelector('nav'),btn=document.querySelector('.toggle');
+btn.onclick=()=>btn.setAttribute('aria-expanded',nav.classList.toggle('open'));
+const t=document.querySelector('.track');t.innerHTML+=t.innerHTML+t.innerHTML+t.innerHTML;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;document.querySelector('.bar').style.transform=`scaleX(${m>0?scrollY/m:0})`});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.card').forEach(c=>{
+  c.onmousemove=e=>{const r=c.getBoundingClientRect();c.style.transform=`perspective(900px) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg)`};
+  c.onmouseleave=()=>c.style.transform='';
+});
+</script>
 </body>
 </html>
